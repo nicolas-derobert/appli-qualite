@@ -369,6 +369,78 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
 .sans-anim *,.sans-anim *::before,.sans-anim *::after{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
 
+/* Téléphone et tablette : confort tactile */
+button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.onglets{scroll-behavior:smooth;overscroll-behavior-x:contain}
+.pied{padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))}
+@media (pointer:coarse),(max-width:60rem){
+  .choix button,.sommaire button,.options button,.bascule,.ehg-btn,.ehg-btn--petit{min-height:44px}
+  .ehg-btn--petit{padding:.6rem .9rem}
+  .onglets button{padding:.95rem 0;min-height:44px}
+  .lien{padding:.6rem 0 .1rem;min-height:40px}
+  .fil button{padding:.4rem 0}
+  input[type="checkbox"]{width:1.5rem;height:1.5rem}
+  .case__champ{min-height:44px}
+  .case__champ label{padding:.6rem 0}
+  input[type="range"]{height:2.75rem}
+  input[type="range"]::-webkit-slider-thumb{width:1.75rem;height:1.75rem;margin-top:-12px}
+  input[type="range"]::-moz-range-thumb{width:1.5rem;height:1.5rem}
+  .pied summary{padding:.6rem 0}
+}
+@media (max-width:40rem){
+  .page{padding:0 .75rem}
+  .scene,.bloc{padding:.75rem}
+  .entete{padding-top:.6rem;padding-bottom:.6rem;gap:.5rem}
+  .entete__droite{gap:.5rem;flex-wrap:nowrap}
+  .bascule{font-size:.6875rem;letter-spacing:.03em;padding:.45rem .55rem;white-space:nowrap}
+  .titre{padding:1.25rem 0 .75rem}
+  .hero{flex:1 1 100%;align-items:center}
+  .hero svg{width:200px}
+  .onglets{margin:0 -.75rem;padding:0 .75rem;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 .75rem,#000 calc(100% - 2rem),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 .75rem,#000 calc(100% - 2rem),transparent 100%)}
+  .vue{padding-top:1.25rem;gap:1.25rem}
+  .scenes{gap:1rem}
+  .actions .ehg-btn{flex:1 1 auto;justify-content:center}
+  .suite .ehg-btn{width:100%;justify-content:center}
+  .choix button{flex:1 1 auto}
+  /* Les pieds à coulisse occupent toute la largeur de la carte */
+  #sc-pied,#sc-etalon{max-width:none;width:calc(100% + 1.5rem);margin:0 -.75rem}
+  .defile{margin:0 -.75rem;padding:0 .75rem;-webkit-overflow-scrolling:touch}
+  .experiences li{padding-left:1.9rem}
+  .verdict{font-size:1.0625rem}
+}
+@media (max-width:22.5rem){
+  .marque{font-size:.9375rem}
+  .entete__droite{width:100%}
+  .bascule{flex:1 1 0}
+}
+@media (max-height:30rem) and (orientation:landscape){
+  .onglets button{padding:.55rem 0}
+}
+
+/* Bouton « Théorie », en haut de page */
+.btn-theorie{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--ehg-font-titre);font-size:1.25rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;background:var(--ehg-noir);color:var(--ehg-blanc);border:2px solid var(--ehg-noir);border-radius:var(--ehg-radius);padding:.8rem 1.5rem;min-height:56px;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
+.btn-theorie svg{width:1.9rem;height:1.9rem;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.btn-theorie small{font-family:var(--ehg-font-texte);font-size:.875rem;font-weight:400;letter-spacing:0;text-transform:none;opacity:.85}
+.btn-theorie:hover{background:var(--ehg-graphite)}
+.btn-theorie[aria-pressed="true"]{background:var(--ehg-blanc);color:var(--ehg-noir)}
+#vue-theorie{scroll-margin-top:3.5rem}
+@media (max-width:60rem){.btn-theorie{order:3;width:100%;justify-content:center}}
+@media (max-width:22.5rem){.btn-theorie small{display:none}}
+
+/* Radar : compteur de vitesse et pédales */
+.bord{display:flex;align-items:flex-end;justify-content:center;gap:1rem 1.5rem;flex-wrap:wrap;background:var(--ehg-brume);border-radius:var(--ehg-radius-lg);padding:.75rem}
+.scene .bord svg#sc-compteur{width:180px;flex:0 1 180px}
+.pedales{display:flex;align-items:flex-end;gap:.75rem}
+.pedale{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;padding:.25rem;cursor:pointer;font-family:var(--ehg-font-titre);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ehg-noir);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.scene .pedale svg{width:64px;height:auto;fill:var(--ehg-blanc);stroke:var(--ehg-noir);stroke-width:1.6;stroke-linecap:round;transform-origin:50% 100%;transition:transform .12s ease-out}
+.pedale:hover svg{fill:var(--ehg-perle)}
+.pedale.appuyee svg{fill:var(--ehg-noir);stroke:var(--ehg-blanc);transform:perspective(140px) rotateX(38deg) scaleY(.92)}
+
+/* Plan de pièce de la situation « Résolution et incertitude » */
+.deux-col--plan{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media (max-width:60rem){.deux-col--plan{grid-template-columns:minmax(0,1fr)}}
+#sc-plan{width:100%;background:var(--ehg-blanc)}
+
 </style>
 </head>
 <body>
@@ -376,6 +448,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
 
 <header class="page entete">
   <div class="marque">École d’Horlo<span class="marque__g">g</span>erie Genève</div>
+  <button type="button" class="btn-theorie" id="tab-theorie" aria-controls="vue-theorie" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 7C11.5 5.2 8.2 4.7 4 5v16c4.200-.3 7.500.2 10 2 2.500-1.800 5.800-2.300 10-2V5c-4.200-.3-7.500.2-10 2zM14 7v16"/></svg><span>Théorie</span><small>Définitions et formules</small></button>
   <div class="entete__droite">
     <span class="entete__cours">Qualité et métrologie · PO+TH</span>
     <button type="button" class="bascule" id="btn-anim" aria-pressed="true">Animations : activées</button>
@@ -404,8 +477,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
     <button type="button" role="tab" id="tab-etalonner" data-vue="etalonner" aria-controls="vue-etalonner" aria-selected="false" tabindex="-1">4 · Étalonner</button>
     <button type="button" role="tab" id="tab-annoncer" data-vue="annoncer" aria-controls="vue-annoncer" aria-selected="false" tabindex="-1">5 · Annoncer</button>
     <button type="button" role="tab" id="tab-decider" data-vue="decider" aria-controls="vue-decider" aria-selected="false" tabindex="-1">6 · Décider</button>
-    <button type="button" role="tab" id="tab-theorie" data-vue="theorie" aria-controls="vue-theorie" aria-selected="false" tabindex="-1">7 · Théorie</button>
-    <button type="button" role="tab" id="tab-entrainement" data-vue="entrainement" aria-controls="vue-entrainement" aria-selected="false" tabindex="-1">8 · S’entraîner</button>
+    <button type="button" role="tab" id="tab-entrainement" data-vue="entrainement" aria-controls="vue-entrainement" aria-selected="false" tabindex="-1">7 · S’entraîner</button>
   </div>
 
   <!-- ===================== 1 · RESSENTIR ===================== -->
@@ -440,15 +512,20 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
       <article class="scene" id="scene-regle">
         <h3 tabindex="-1"><span class="scene__heure">6&nbsp;h&nbsp;55</span>La règle graduée</h3>
         <p class="recit">Noé prépare un bracelet pour l’atelier. Il reporte la longueur d’un brin sur une bande de papier. Il pose la bande contre sa règle : 87 ou 88 mm ?</p>
-        <p class="consigne"><strong>Réglez</strong> le grossissement de la loupe. <strong>Lisez</strong> la longueur de la bande de papier.</p>
+        <p class="consigne"><strong>Réglez</strong> le grossissement de la loupe. <strong>Choisissez</strong> le trait le plus proche du bout de la bande. <strong>Coupez</strong> ensuite une nouvelle bande.</p>
         <svg id="sc-regle" viewBox="0 0 360 236" role="img" aria-label="Bande de papier posée contre une règle graduée en millimètres, avec une loupe sur le bout de la bande."></svg>
         <div class="reglage">
           <div class="reglage__tete"><label for="rg-zoom">Grossissement de la loupe</label><output id="out-zoom" for="rg-zoom">× 6</output></div>
           <input type="range" id="rg-zoom" min="1" max="8" step="1" value="6">
         </div>
         <p class="lecture" id="lu-regle" aria-live="polite"></p>
+        <div class="actions">
+          <div class="choix" id="choix-regle" role="group" aria-label="Trait le plus proche du bout de la bande"></div>
+          <button type="button" class="ehg-btn ehg-btn--secondaire" id="btn-bande">Couper une nouvelle bande</button>
+        </div>
+        <p class="lecture" id="lu-lecture" aria-live="polite"></p>
         <p class="idee"><span class="idee__num">Idée 2</span>La lecture d’un instrument a une finesse limitée : sa résolution.</p>
-        <p class="note">Exemple fictif : bande découpée aux ciseaux.</p>
+        <p class="note">Exemple fictif : bandes découpées aux ciseaux, longueurs tirées au hasard.</p>
       </article>
 
       <article class="scene" id="scene-position">
@@ -472,14 +549,28 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
       <article class="scene" id="scene-radar">
         <h3 tabindex="-1"><span class="scene__heure">7&nbsp;h&nbsp;35</span>Le radar routier</h3>
         <p class="recit">Noé longe une rue limitée à 50 km/h. Une voiture passe devant un radar. Noé se demande quelle vitesse le radar retient.</p>
-        <p class="consigne"><strong>Réglez</strong> la vitesse mesurée. <strong>Lisez</strong> la vitesse retenue.</p>
+        <p class="consigne"><strong>Appuyez</strong> sur l’accélérateur ou sur le frein. <strong>Observez</strong> le compteur. <strong>Lisez</strong> la vitesse retenue par le radar.</p>
         <svg id="sc-radar" viewBox="0 0 360 236" role="img" aria-label="Voiture qui passe devant un radar. Axe des vitesses en kilomètres par heure avec la limite, la vitesse mesurée, la marge de sécurité et la vitesse retenue."></svg>
+        <div class="bord">
+          <svg id="sc-compteur" viewBox="0 0 180 128" role="img" aria-label="Compteur de vitesse de la voiture, gradué de 0 à 100 kilomètres par heure. Un secteur doré montre la marge de sécurité."></svg>
+          <div class="pedales">
+            <button type="button" class="pedale" id="btn-frein" aria-label="Freiner : maintenir appuyé">
+              <svg viewBox="0 0 56 60" aria-hidden="true"><rect x="5" y="14" width="46" height="34" rx="7"/><path d="M14 22h28M14 31h28M14 40h28"/><path d="M28 48v10"/></svg>
+              <span>Frein</span>
+            </button>
+            <button type="button" class="pedale" id="btn-accel" aria-label="Accélérer : maintenir appuyé">
+              <svg viewBox="0 0 56 60" aria-hidden="true"><rect x="16" y="3" width="24" height="50" rx="7"/><path d="M22 13h12M22 22h12M22 31h12M22 40h12"/><path d="M28 53v6"/></svg>
+              <span>Accélérateur</span>
+            </button>
+          </div>
+        </div>
         <div class="reglage">
           <div class="reglage__tete"><label for="rg-radar">Vitesse mesurée par le radar</label><output id="out-radar" for="rg-radar">54 km/h</output></div>
           <input type="range" id="rg-radar" min="48" max="66" step="1" value="54">
         </div>
         <p class="lecture" id="lu-radar" aria-live="polite"></p>
         <p class="idee"><span class="idee__num">Idée 4</span>Pour décider, on tient compte de l’incertitude de la mesure.</p>
+        <p class="note">Simplification : dans cette scène, le compteur et le radar indiquent la même vitesse.</p>
         <p class="note">En Suisse, la police déduit une marge de sécurité de la vitesse mesurée. La marge dépend du moyen de mesure et de la vitesse.</p>
         <div class="defile"><table class="ehg-tableau ehg-tableau--serre tab-marges">
           <caption>Marges de sécurité déduites, en km/h</caption>
@@ -559,6 +650,21 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
 
     <div class="bloc">
       <h3>Résolution et incertitude : deux valeurs différentes</h3>
+      <p class="recit"><span class="recit__heure">Situation fictive · À l’atelier</span>Noé contrôle la largeur d’un maillon de bracelet. Le plan demande 20,00 ± 0,05 mm. Son pied à coulisse numérique affiche 20,01 mm. Noé se dit : « L’afficheur donne le centième. Ma mesure est donc exacte au centième. »</p>
+      <div class="deux-col deux-col--plan">
+        <div class="colonne">
+          <svg id="sc-plan" viewBox="0 0 360 232" role="img" aria-label="Plan du maillon de bracelet : vue de dessus et vue de côté. Largeur 20 plus ou moins 0,05 millimètre, longueur 10, épaisseur 3,2, deux perçages de diamètre 1,2."></svg>
+        </div>
+        <div class="colonne">
+          <p class="consigne"><strong>Repérez</strong> sur le plan la cote contrôlée par Noé. <strong>Répondez</strong> à la question.</p>
+          <p class="quiz__question">Noé a-t-il raison ?</p>
+          <div class="choix" id="choix-noe" role="group" aria-label="Noé a-t-il raison ?">
+            <button type="button" data-rep="oui" aria-pressed="false">Oui : exacte au centième</button>
+            <button type="button" data-rep="non" aria-pressed="false">Non : le doute est plus grand</button>
+          </div>
+          <p class="lecture" id="lu-noe" aria-live="polite"></p>
+        </div>
+      </div>
       <p class="consigne"><strong>Réglez</strong> la cote réelle de la pièce. <strong>Relevez</strong> la valeur affichée.</p>
       <div class="cadre-svg"><svg id="sc-resolution" role="img" aria-label="Axe gradué au centième de millimètre avec la cote réelle, la valeur affichée et la zone d’incertitude."></svg></div>
       <div class="reglage">
@@ -570,7 +676,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
       </div>
       <p class="lecture" id="lu-resolution" aria-live="polite"></p>
       <p class="idee"><span class="idee__num">Pied à coulisse numérique</span>Résolution : 0,01 mm. Incertitude : ± 0,02 mm. La zone d’incertitude couvre 4 pas de l’afficheur.</p>
-      <p class="note">Valeurs du cours pour un pied à coulisse numérique.</p>
+      <p class="note">Valeurs du cours pour un pied à coulisse numérique. Situation et plan fictifs.</p>
     </div>
 
     <div class="suite">
@@ -876,13 +982,13 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
     </div>
 
     <div class="suite">
-      <p>Retrouvez les définitions et les formules de chaque notion.</p>
-      <button type="button" class="ehg-btn" data-vers="theorie">Onglet suivant : Théorie</button>
+      <p>Contrôlez vos acquis avec 10 questions. Le bouton « Théorie », en haut de la page, donne les définitions et les formules.</p>
+      <button type="button" class="ehg-btn" data-vers="entrainement">Onglet suivant : S’entraîner</button>
     </div>
   </section>
 
 
-  <!-- ===================== 7 · THÉORIE ===================== -->
+  <!-- ===================== THÉORIE (bouton en haut de page) ===================== -->
   <section class="vue" id="vue-theorie" role="tabpanel" aria-labelledby="tab-theorie" tabindex="-1" hidden>
     <h2>Théorie : les notions de la mesure</h2>
     <p>Chaque fiche donne les définitions, les formules et un exemple. Les définitions reformulent le Vocabulaire international de métrologie (VIM).</p>
@@ -1075,7 +1181,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
     </div>
   </section>
 
-  <!-- ===================== 8 · S’ENTRAÎNER ===================== -->
+  <!-- ===================== 7 · S’ENTRAÎNER ===================== -->
   <section class="vue" id="vue-entrainement" role="tabpanel" aria-labelledby="tab-entrainement" tabindex="-1" hidden>
     <h2>S’entraîner</h2>
     <p class="consigne"><strong>Répondez</strong> aux 10 questions. Chaque réponse affiche une explication.</p>
@@ -1098,7 +1204,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
   <footer class="pied">
     <div class="pied__ligne">
       <span>École d’Horlogerie de Genève – CFPT · PO+TH · Qualité et métrologie</span>
-      <span>Version 1.5 · décembre 2026</span>
+      <span>Version 1.9 · décembre 2026</span>
     </div>
     <details>
       <summary>Sources et éléments fictifs</summary>
@@ -1117,7 +1223,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
         <li>Aide Google Maps, « Déterminer votre position et en améliorer la précision dans Google Maps » : <a href="https://support.google.com/maps/answer/2839911?hl=fr">https://support.google.com/maps/answer/2839911?hl=fr</a>.</li>
         <li>Règle U ≤ IT / 3 : règle du cours PO+TH. Décision avec une zone de doute de largeur 2 × U : règle utilisée dans le cours.</li>
         <li>Simulation de l’onglet 3 : modèle pédagogique. Dispersion du geste et effet de la force de serrage : valeurs choisies pour l’exemple.</li>
-        <li>Éléments fictifs : histoire de Noé, pesées, bande de papier, carte et son échelle, maillon, questions. Onglet 4 : pieds à coulisse A, B et C, cales, erreurs, EMT et incertitude. Onglet 5 : diamètre. Onglet 7 : exemples chiffrés.</li>
+        <li>Éléments fictifs : histoire de Noé, pesées, bande de papier, carte et son échelle, maillon, questions. Onglet 4 : pieds à coulisse A, B et C, cales, erreurs, EMT et incertitude. Onglet 2 : situation de Noé à l’atelier et plan du maillon. Onglet 5 : diamètre. Théorie : exemples chiffrés.</li>
       </ul>
     </details>
     <p>Document élaboré avec l’assistance d’outils d’intelligence artificielle.</p>
@@ -1523,23 +1629,23 @@ function initRecit() {
   });
 }
 
-/* Scène 2 : la règle graduée et la loupe (bande de papier fictive de 87,4 mm) */
+/* Scène 2 : la règle graduée et la loupe (bandes de papier fictives ; la première mesure 87,4 mm) */
 function initRegle() {
   const s = $('#sc-regle'), rg = $('#rg-zoom');
-  const E = 3.32, FIN = 87.4, CENTRE = 87.5;
+  const E = 3.32;
   const X = function (mm) { return 14 + mm * E; };
   const DENTS = [0.05, -0.08, 0.10, -0.04, 0.07, -0.10, 0.03, -0.06, 0.09, -0.02, 0.04];
+  const DIXIEMES = [2, 3, 4, 6, 7, 8];                 // jamais 5 : le trait le plus proche reste sans ambiguïté
+  let FIN = 87.4, N = 87, CENTRE = 87.5, reponse = null, nbBandes = 1;
 
-  el('rect', { x: X(0), y: 36, width: X(FIN) - X(0), height: 22, class: 'tr f-brume' }, s);
-  el('text', { x: X(40), y: 51, class: 'txt-pt', 'text-anchor': 'middle' }, s, 'bande de papier');
+  const gB = el('g', {}, s);                           // bande : redessinée à chaque nouvelle bande
   el('rect', { x: 8, y: 58, width: 344, height: 34, class: 'tr f-blanc' }, s);
   for (let mm = 0; mm <= 100; mm++) {
     const h = mm % 10 === 0 ? 12 : mm % 5 === 0 ? 8 : 5;
     el('line', { x1: X(mm), y1: 58, x2: X(mm), y2: 58 + h, class: 'grad' }, s);
     if (mm % 10 === 0) el('text', { x: X(mm), y: 86, class: 'txt-mini', 'text-anchor': mm === 0 ? 'start' : mm === 100 ? 'end' : 'middle' }, s, String(mm));
   }
-  el('circle', { cx: X(CENTRE), cy: 58, r: 12, class: 'tr-tirets' }, s);
-  el('line', { x1: X(CENTRE) - 9, y1: 67, x2: 222, y2: 122, class: 'tr-fin' }, s);
+  const gV = el('g', {}, s);                           // viseur de la loupe : suit le bout de la bande
   const defs = el('defs', {}, s), clip = el('clipPath', { id: 'clip-loupe' }, defs);
   el('circle', { cx: 180, cy: 168, r: 60 }, clip);
   const gL = el('g', { 'clip-path': 'url(#clip-loupe)' }, s);
@@ -1547,12 +1653,24 @@ function initRegle() {
   el('path', { d: 'M223 211 L246 234', class: 'tr', 'stroke-width': 6 }, s);
   el('text', { x: 8, y: 104, class: 'txt-mini' }, s, 'règle graduée en mm');
 
+  function dessinerBande(anime) {
+    vide(gB); vide(gV);
+    const bande = el('rect', { x: X(0), y: 36, width: X(FIN) - X(0), height: 22, class: 'tr f-brume' }, gB);
+    el('text', { x: X(30), y: 51, class: 'txt-pt', 'text-anchor': 'middle' }, gB, 'bande de papier');
+    if (anime) { bande.style.transformOrigin = 'left center'; animerClasse(bande, 'a-etirer'); }
+    el('circle', { cx: X(CENTRE), cy: 58, r: 12, class: 'tr-tirets' }, gV);
+    const xc = X(CENTRE), dx = xc < 200 ? 9 : -9;
+    el('line', { x1: xc + dx, y1: 67, x2: xc < 200 ? 150 : 222, y2: xc < 200 ? 116 : 122, class: 'tr-fin' }, gV);
+  }
+
   /* Z peut être fractionnaire : le grossissement glisse d'une valeur à l'autre */
   function dessiner(Z) {
     vide(gL);
     const S = E * Z, yR = 160, f = Math.min(2.2, 0.7 + 0.45 * Z);
     const XL = function (mm) { return 180 + (mm - CENTRE) * S; };
     el('rect', { x: 110, y: 100, width: 140, height: 140, class: 'f-blanc' }, gL);
+    /* Après la réponse : la zone dorée montre l'intervalle qui contient le bout de la bande */
+    if (reponse != null) el('rect', { x: XL(N).toFixed(2), y: yR, width: S.toFixed(2), height: (5 * f).toFixed(1), class: 'or-zone' }, gL);
     const hB = Math.min(58, 6.6 * S);
     const p = [[100, yR - hB]];
     DENTS.forEach(function (d, j) { p.push([XL(FIN + d), yR - hB + hB * j / (DENTS.length - 1)]); });
@@ -1567,7 +1685,7 @@ function initRegle() {
       if (S >= 18 || (Z >= 3 && mm % 5 === 0)) el('text', { x: XL(mm).toFixed(1), y: (yR + 12 * f + 13).toFixed(1), class: 'txt-pt', 'text-anchor': 'middle' }, gL, String(mm));
     }
     /* Un intervalle entre deux traits : la résolution de la règle */
-    if (S >= 14) cote(gL, XL(88), XL(89), yR - 16, '1 mm', { h: 3 });
+    if (S >= 14) cote(gL, XL(N + 1), XL(N + 2), yR - 16, '1 mm', { h: 3 });
   }
   function textes(Z) {
     ecrire('#out-zoom', '× ' + Z);
@@ -1575,8 +1693,43 @@ function initRegle() {
       ? 'À cette échelle, la bande semble s’arrêter sur un trait.'
       : Z <= 5
         ? 'La bande s’arrête entre deux traits. La règle est graduée tous les millimètres.'
-        : 'La bande s’arrête entre 87 et 88 mm. Son bord est irrégulier et chaque trait a une épaisseur.');
+        : 'La bande s’arrête entre ' + N + ' et ' + (N + 1) + ' mm. Son bord est irrégulier et chaque trait a une épaisseur.');
   }
+
+  /* Lecture de l'élève : le trait le plus proche du bout de la bande */
+  const choix = $('#choix-regle');
+  function boutons() {
+    while (choix.firstChild) choix.removeChild(choix.firstChild);
+    [N, N + 1].forEach(function (v) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = v + ' mm'; b.setAttribute('aria-pressed', String(reponse === v));
+      b.addEventListener('click', function () { repondre(v); });
+      choix.appendChild(b);
+    });
+    typoNoeud(choix);
+  }
+  function repondre(v) {
+    const juste = Math.round(FIN);
+    reponse = v;
+    boutons();
+    ecrire('#lu-lecture', (v === juste
+      ? 'Exact : ' + juste + ' mm est le trait le plus proche.'
+      : 'Regardez à la loupe : le bout de la bande est plus près du trait ' + juste + ' mm.')
+      + ' La règle ne dit pas mieux : la longueur se trouve entre ' + N + ' et ' + (N + 1) + ' mm. Zone dorée dans la loupe.');
+    jouer(v, N - 1, N + 2);
+    dessiner(zVu);
+  }
+  function nouvelleBande() {
+    let n;
+    do { n = 62 + Math.floor(hasard() * 34); } while (n === N);
+    N = n; FIN = n + DIXIEMES[Math.floor(hasard() * DIXIEMES.length)] / 10; CENTRE = n + 0.5;
+    reponse = null; nbBandes++;
+    boutons();
+    ecrire('#lu-lecture', 'Bande n° ' + nbBandes + ' : lisez sa longueur.');
+    dessinerBande(true); textes(Number(rg.value)); dessiner(zVu);
+  }
+  $('#btn-bande').addEventListener('click', nouvelleBande);
+
   let zVu = Number(rg.value), arret = null;
   rg.addEventListener('input', function () {
     const z0 = zVu, z1 = Number(rg.value);
@@ -1584,7 +1737,7 @@ function initRegle() {
     if (arret) arret();
     arret = animer(300, function (p) { zVu = melange(z0, z1, p); dessiner(zVu); });
   });
-  textes(zVu); dessiner(zVu);
+  boutons(); dessinerBande(false); textes(zVu); dessiner(zVu);
 }
 
 /* Scène 3 : la position sur le téléphone */
@@ -1735,8 +1888,69 @@ function initRadar() {
       ? 'Décision : dépassement retenu de ' + depasse + ' km/h.'
       : 'Décision : aucun dépassement retenu.'));
   }
-  rg.addEventListener('input', function () { vm = Number(rg.value); dessiner(); });
-  garer(); dessiner();
+  /* Compteur de vitesse : cadran de 0 à 100 km/h, aiguille et secteur doré de la marge */
+  const sc = $('#sc-compteur'), CX = 90, CY = 88, R = 70, V_MIN = Number(rg.min), V_MAX = Number(rg.max);
+  const angle = function (v) { return (-210 + 240 * v / 100) * Math.PI / 180; };
+  const pol = function (v, r) { return [CX + r * Math.cos(angle(v)), CY + r * Math.sin(angle(v))]; };
+  const arc = function (v1, v2, r) { const a = pol(v1, r), b = pol(v2, r); return 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + ((v2 - v1) * 2.4 > 180 ? 1 : 0) + ' 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); };
+  el('path', { d: arc(0, 100, R), class: 'tr' }, sc);
+  el('path', { d: arc(LIMITE, 100, R - 5), class: 'rouge', 'stroke-width': 3 }, sc);
+  for (let v = 0; v <= 100; v += 5) {
+    const grand = v % 10 === 0, a = pol(v, R), b = pol(v, R - (grand ? 9 : 5));
+    el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), class: grand ? 'tr' : 'tr-fin' }, sc);
+    if (v % 20 === 0) { const t = pol(v, R - 23); el('text', { x: t[0].toFixed(1), y: (t[1] + 4).toFixed(1), class: 'txt-pt', 'text-anchor': 'middle' }, sc, String(v)); }
+  }
+  const secteur = el('path', { class: 'or-trait', 'stroke-linecap': 'butt', 'stroke-width': 7 }, sc);
+  const aiguille = el('line', { x1: CX, y1: CY, class: 'tr', 'stroke-width': 2.4 }, sc);
+  el('circle', { cx: CX, cy: CY, r: 5, class: 'f-noir' }, sc);
+  const chiffre = el('text', { x: CX, y: CY + 30, class: 'txt-fort', 'text-anchor': 'middle', style: 'font-size:17px' }, sc, '');
+  el('text', { x: CX, y: CY + 40, class: 'txt-mini', 'text-anchor': 'middle' }, sc, 'km/h');
+  function compteur(v) {
+    const b = pol(v, R - 14);
+    aiguille.setAttribute('x2', b[0].toFixed(1)); aiguille.setAttribute('y2', b[1].toFixed(1));
+    secteur.setAttribute('d', arc(v - MARGE, v, R + 6));
+    chiffre.textContent = String(Math.round(v));
+  }
+
+  /* Pédales : maintenir appuyé pour accélérer ou freiner ; la vitesse se maintient entre deux appuis */
+  let vf = vm, sens = 0, tPed = 0, boucle = false;
+  function ticPedale(t) {
+    if (!sens) { boucle = false; return; }
+    const dt = Math.min(0.05, (t - tPed) / 1000); tPed = t;
+    vf = borne(vf + sens * (sens > 0 ? 5 : 8) * dt, V_MIN, V_MAX);
+    compteur(vf);
+    const v = Math.round(vf);
+    if (v !== vm) { vm = v; rg.value = String(v); dessiner(); }
+    requestAnimationFrame(ticPedale);
+  }
+  function pedale(bouton, direction) {
+    const appuyer = function (ev) {
+      if (ev.type === 'keydown' && ev.key !== ' ' && ev.key !== 'Enter') return;
+      if (ev.cancelable) ev.preventDefault();
+      if (sens === direction) return;
+      sens = direction; bouton.classList.add('appuyee');
+      if (ev.pointerId != null) { try { bouton.setPointerCapture(ev.pointerId); } catch (e) { /* capture indisponible */ } }
+      vf = borne(vf + direction * 0.6, V_MIN, V_MAX);          // un appui bref change déjà la vitesse
+      if (!boucle) { boucle = true; tPed = performance.now(); requestAnimationFrame(ticPedale); }
+    };
+    const lacher = function () {
+      bouton.classList.remove('appuyee');
+      if (sens !== direction) return;
+      sens = 0; vf = vm; compteur(vf);
+    };
+    bouton.addEventListener('pointerdown', appuyer);
+    bouton.addEventListener('pointerup', lacher);
+    bouton.addEventListener('pointercancel', lacher);
+    bouton.addEventListener('lostpointercapture', lacher);
+    bouton.addEventListener('keydown', appuyer);
+    bouton.addEventListener('keyup', lacher);
+    bouton.addEventListener('blur', lacher);
+    bouton.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+  }
+  pedale($('#btn-accel'), 1); pedale($('#btn-frein'), -1);
+
+  rg.addEventListener('input', function () { vm = Number(rg.value); vf = vm; compteur(vf); dessiner(); });
+  garer(); compteur(vf); dessiner();
 }
 
 
@@ -1908,6 +2122,70 @@ function initCible() {
 }
 
 /* Résolution et incertitude : l'afficheur avance par pas de 0,01 mm (calcul en micromètres entiers) */
+/* Plan fictif du maillon (vue de dessus et vue de côté) et question de la situation */
+function initPlan() {
+  const s = $('#sc-plan'), K = 7;                       // 7 unités de dessin par millimètre
+  const coteFl = function (x1, y1, x2, y2, texte, o) {  // cote avec deux flèches
+    o = o || {};
+    const c = o.fort ? 'cote-noir' : 'cote';
+    fleche(s, (x1 + x2) / 2, (y1 + y2) / 2, x1, y1, c);
+    fleche(s, (x1 + x2) / 2, (y1 + y2) / 2, x2, y2, c);
+    const vertical = x1 === x2;
+    const t = el('text', { x: vertical ? x1 - 6 : (x1 + x2) / 2, y: vertical ? (y1 + y2) / 2 : y1 - 6, class: (o.fort ? 'txt-fort' : 'txt-pt') + ' halo', 'text-anchor': 'middle' }, s, texte);
+    if (vertical) t.setAttribute('transform', 'rotate(-90 ' + (x1 - 6) + ' ' + (y1 + y2) / 2 + ')');
+  };
+  const axe = function (d) { el('path', { d: d, class: 'tr-fin', 'stroke-dasharray': '9 3 2 3' }, s); };
+  /* Cadre et cartouche */
+  el('rect', { x: 1, y: 1, width: 358, height: 230, class: 'tr-fin' }, s);
+  el('path', { d: 'M1 194 H359 M150 194 V231 M262 194 V231', class: 'tr-fin' }, s);
+  el('text', { x: 8, y: 209, class: 'txt-fort' }, s, 'Maillon de bracelet');
+  el('text', { x: 8, y: 224, class: 'txt-pt' }, s, 'Plan fictif · cotes en mm');
+  el('text', { x: 157, y: 209, class: 'txt-pt' }, s, 'Matière : acier 316L');
+  el('text', { x: 157, y: 224, class: 'txt-pt' }, s, 'Échelle 5 : 1');
+  el('text', { x: 269, y: 209, class: 'txt-pt' }, s, 'Tolérance');
+  el('text', { x: 269, y: 224, class: 'txt-pt' }, s, 'générale : ± 0,1');
+  /* Vue de dessus : 20 × 10 */
+  const x0 = 46, y0 = 46, L = 20 * K, H = 10 * K;
+  el('text', { x: x0, y: 22, class: 'txt-titre' }, s, 'Vue de dessus');
+  el('rect', { x: x0, y: y0, width: L, height: H, class: 'tr f-brume' }, s);
+  [2.5, 7.5].forEach(function (mm) {                    // perçages des goupilles : arêtes cachées et axes
+    const y = y0 + mm * K, r = 0.6 * K;
+    el('path', { d: 'M' + x0 + ' ' + (y - r) + ' H' + (x0 + L) + ' M' + x0 + ' ' + (y + r) + ' H' + (x0 + L), class: 'tr-fin', 'stroke-dasharray': '4 3' }, s);
+    axe('M' + (x0 - 8) + ' ' + y + ' H' + (x0 + L + 8));
+  });
+  el('path', { d: 'M' + x0 + ' ' + (y0 + H) + ' V' + (y0 + H + 34) + ' M' + (x0 + L) + ' ' + (y0 + H) + ' V' + (y0 + H + 34), class: 'rappel' }, s);
+  el('rect', { x: x0 + L / 2 - 46, y: y0 + H + 10, width: 92, height: 18, rx: 3, class: 'f-blanc' }, s);
+  coteFl(x0, y0 + H + 30, x0 + L, y0 + H + 30, '20 ± 0,05', { fort: true });
+  el('text', { x: x0 + L / 2, y: y0 + H + 46, class: 'txt-pt', 'text-anchor': 'middle' }, s, 'cote contrôlée par Noé');
+  el('path', { d: 'M' + x0 + ' ' + y0 + ' H' + (x0 - 24) + ' M' + x0 + ' ' + (y0 + H) + ' H' + (x0 - 24), class: 'rappel' }, s);
+  coteFl(x0 - 18, y0, x0 - 18, y0 + H, '10');
+  /* Vue de côté : 3,2 × 10 */
+  const x1 = 250, E = 3.2 * K;
+  el('text', { x: x1 - 14, y: 22, class: 'txt-titre' }, s, 'Vue de côté');
+  el('rect', { x: x1, y: y0, width: E, height: H, class: 'tr f-brume' }, s);
+  [2.5, 7.5].forEach(function (mm) {
+    const y = y0 + mm * K;
+    el('circle', { cx: x1 + E / 2, cy: y, r: 0.6 * K, class: 'tr f-blanc' }, s);
+    axe('M' + (x1 - 6) + ' ' + y + ' H' + (x1 + E + 6));
+  });
+  axe('M' + (x1 + E / 2) + ' ' + (y0 - 6) + ' V' + (y0 + H + 6));
+  el('path', { d: 'M' + x1 + ' ' + (y0 + H) + ' V' + (y0 + H + 34) + ' M' + (x1 + E) + ' ' + (y0 + H) + ' V' + (y0 + H + 34), class: 'rappel' }, s);
+  el('path', { d: 'M' + (x1 - 16) + ' ' + (y0 + H + 30) + ' H' + (x1 + E + 16), class: 'cote' }, s);
+  fleche(s, x1 - 16, y0 + H + 30, x1, y0 + H + 30, 'cote');
+  fleche(s, x1 + E + 16, y0 + H + 30, x1 + E, y0 + H + 30, 'cote');
+  el('text', { x: x1 + E / 2, y: y0 + H + 24, class: 'txt-pt halo', 'text-anchor': 'middle' }, s, '3,2');
+  el('path', { d: 'M' + (x1 + E / 2 + 3) + ' ' + (y0 + 2.5 * K - 3) + ' L' + (x1 + E + 20) + ' ' + (y0 + 4) + ' H' + (x1 + E + 28), class: 'rappel' }, s);
+  el('text', { x: x1 + E + 30, y: y0 + 8, class: 'txt-pt' }, s, '2 × Ø 1,2');
+
+  const SUITE = ' L’afficheur donne le centième : c’est la résolution. L’incertitude du pied à coulisse vaut ± 0,02 mm. La valeur vraie se trouve très probablement entre 19,99 et 20,03 mm. Cette zone reste dans la tolérance du plan, de 19,95 à 20,05 mm : la pièce est conforme.';
+  $$('#choix-noe button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#choix-noe button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      ecrire('#lu-noe', (b.dataset.rep === 'non' ? 'Exact : Noé se trompe.' : 'Pas tout à fait : Noé se trompe.') + SUITE);
+    });
+  });
+}
+
 function affichage(um) { return Math.floor((um + 5) / 10) * 10; }
 function initResolution() {
   const s = $('#sc-resolution'), rg = $('#rg-cote'), bouton = $('#btn-balayage');
@@ -2291,6 +2569,8 @@ function initMesurer() {
     }
     dessiner(); rendre();
   }
+  /* Écran tactile : le glissement du bec ne doit pas faire défiler la page */
+  gMob.addEventListener('touchstart', function (ev) { if (!occupe && ev.cancelable) ev.preventDefault(); }, { passive: false });
   gMob.addEventListener('pointerup', finGlisse);
   gMob.addEventListener('pointercancel', finGlisse);
 
@@ -2973,7 +3253,7 @@ function initQuiz() {
     zone.appendChild(creer('p', 'quiz__question', score + ' ' + (score > 1 ? 'réponses justes' : 'réponse juste') + ' sur ' + QUESTIONS.length + '.'));
     zone.appendChild(creer('p', '', score === QUESTIONS.length
       ? 'Toutes vos réponses sont justes.'
-      : 'Relisez l’onglet 7 · Théorie pour les questions manquées, puis recommencez.'));
+      : 'Relisez la théorie pour les questions manquées, puis recommencez. Bouton « Théorie », en haut de la page.'));
     const suite = creer('div', 'actions');
     const b = creer('button', 'ehg-btn', 'Recommencer');
     b.type = 'button';
@@ -2985,7 +3265,7 @@ function initQuiz() {
 }
 
 
-/* ================= Onglet 7 : Théorie ================= */
+/* ================= Théorie (bouton en haut de page) ================= */
 
 /* Exemple fictif de la fiche 6 : trois causes de doute pour une mesure au pied à coulisse numérique.
    Formules du GUM (JCGM 100:2008) : limites ± a -> a / √3 ; afficheur de pas q -> q / √12 ; composition quadratique ; U = k × uc. */
@@ -3156,9 +3436,10 @@ function montrer(id, defiler, adresse) {
   VUES.forEach(function (v) {
     const actif = v === id, onglet = $('#tab-' + v);
     $('#vue-' + v).hidden = !actif;
+    if (v === 'theorie') { onglet.setAttribute('aria-pressed', String(actif)); return; }
     onglet.setAttribute('aria-selected', String(actif));
     onglet.tabIndex = actif ? 0 : -1;
-    if (actif && onglet.scrollIntoView) onglet.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (actif && onglet.scrollIntoView) onglet.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
   fluides.forEach(function (f) { f(); });
   relances.forEach(function (f) { f(); });
@@ -3184,6 +3465,13 @@ function initNavigation() {
       montrer(onglets[j].dataset.vue, false, true);
       onglets[j].focus();
     });
+  });
+  /* Bouton « Théorie » du haut de page : ouvre les fiches et amène la vue à l'écran */
+  $('#tab-theorie').addEventListener('click', function () {
+    montrer('theorie', false, true);
+    const vue = $('#vue-theorie');
+    vue.scrollIntoView({ behavior: animActives ? 'smooth' : 'auto', block: 'start' });
+    vue.focus({ preventScroll: true });
   });
   $$('[data-vers]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -3228,7 +3516,7 @@ new MutationObserver(function (mutations) {
 
 initHero(); initRecit();
 initBalance(); initRegle(); initPosition(); initRadar();
-initMots(); initCible(); initResolution();
+initMots(); initCible(); initPlan(); initResolution();
 initMesurer();
 initJustesse(); initEtalonnage(); initChaine();
 initAnnoncer(); initDecider(); initTheorie(); initQuiz();
