@@ -441,6 +441,50 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
 @media (max-width:60rem){.deux-col--plan{grid-template-columns:minmax(0,1fr)}}
 #sc-plan{width:100%;background:var(--ehg-blanc)}
 
+/* Certificat d'étalonnage : spécimen fictif */
+@media (min-width:60.01rem){.deux-col--certif{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.certif__aide{position:sticky;top:4.5rem}.deux-col--etiq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.certif{background:var(--ehg-blanc);border:1px solid var(--ehg-acier);border-radius:var(--ehg-radius);box-shadow:var(--ehg-ombre);padding:.5rem;display:flex;flex-direction:column;gap:.15rem}
+.certif__bandeau{font-family:var(--ehg-font-titre);font-size:.6875rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ehg-graphite);text-align:center;border-bottom:var(--ehg-filet);padding:.15rem 0 .45rem;margin-bottom:.2rem}
+.certif__zone{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:left;font:inherit;font-size:.9375rem;line-height:1.4;color:var(--ehg-noir);background:none;border:1px solid transparent;border-radius:var(--ehg-radius);padding:.45rem .5rem;cursor:pointer;min-height:44px}
+.certif__zone:hover{background:var(--ehg-brume)}
+.certif__zone[aria-pressed="true"]{background:var(--ehg-brume);border-color:var(--ehg-noir)}
+.certif__num{flex:0 0 auto;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--ehg-noir);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.8125rem;background:var(--ehg-blanc)}
+.certif__zone[aria-pressed="true"] .certif__num{background:var(--ehg-noir);color:var(--ehg-blanc)}
+.certif__corps{display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1 1 auto}
+.certif__titre{font-family:var(--ehg-font-titre);font-weight:500;font-size:1.0625rem;letter-spacing:.06em}
+.certif__table{border-collapse:collapse;margin-top:.3rem;font-size:.875rem;width:100%;max-width:24rem}
+.certif__table th,.certif__table td{border:1px solid var(--ehg-perle);padding:.2rem .4rem;text-align:right;font-variant-numeric:tabular-nums}
+.certif__table th{font-weight:600;background:var(--ehg-brume);text-align:center;font-size:.75rem}
+.etapes-certif{margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:.3rem;max-width:46rem}
+.etapes-certif li::marker{font-weight:600}
+.lectures{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.lecture-certif{border:var(--ehg-filet);border-radius:var(--ehg-radius-lg);padding:.75rem;display:flex;flex-direction:column;gap:.6rem}
+.lecture-certif .quiz__question{font-size:1.0625rem}
+.lecture-certif .lecture{min-height:3em;font-size:1rem}
+.etiquette{margin:0;display:inline-grid;grid-template-columns:auto auto;gap:0;border:2px solid var(--ehg-noir);border-radius:var(--ehg-radius);padding:.4rem .7rem;font-size:.9375rem;align-self:flex-start;background:var(--ehg-blanc)}
+.etiquette > div{display:contents}
+.etiquette dt{font-family:var(--ehg-font-titre);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ehg-graphite);padding:.15rem .9rem .15rem 0;align-self:center}
+.etiquette dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;padding:.15rem 0}
+.certif__lire{display:none;margin-top:.35rem;padding:.45rem .6rem;background:var(--ehg-blanc);border-left:2px solid var(--ehg-noir);font-weight:600}
+@media (max-width:60rem){.certif__zone[aria-pressed="true"] .certif__lire{display:block}.certif__aide .idee{display:none}}
+#bloc-certificat h4{margin-top:.5rem;font-size:1.1875rem;font-weight:400}
+
+/* Relevé des valeurs des scènes de l'onglet Ressentir */
+.releve{border:1px solid var(--ehg-perle);border-radius:var(--ehg-radius-lg);background:var(--ehg-blanc)}
+.releve summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;padding:.7rem .9rem;min-height:44px;font-family:var(--ehg-font-titre);font-size:.9375rem;font-weight:500;letter-spacing:.02em;list-style:none}
+.releve summary::-webkit-details-marker{display:none}
+.releve summary::after{content:"";flex:0 0 auto;width:.55rem;height:.55rem;border-right:1.5px solid var(--ehg-noir);border-bottom:1.5px solid var(--ehg-noir);transform:rotate(45deg);margin:0 .2rem .2rem auto;transition:transform .15s}
+.releve[open] summary::after{transform:rotate(-135deg);margin-bottom:-.2rem}
+.releve summary:hover{background:var(--ehg-brume)}
+.releve__titre{flex:0 1 auto}
+.releve__corps{display:flex;flex-direction:column;gap:.6rem;padding:0 .9rem .9rem}
+.releve__synthese{font-size:.9375rem;font-weight:600}
+.releve__defile{max-height:14rem;overflow:auto;border-top:var(--ehg-filet)}
+.releve__defile thead th{position:sticky;top:0;background:var(--ehg-blanc);z-index:1}
+.releve .ehg-tableau td,.releve .ehg-tableau th,.releve .ehg-tableau thead th{white-space:nowrap;vertical-align:bottom}
+.releve .releve__defile{margin:0;padding:0}
+@media (max-width:40rem){.releve__corps{padding:0 .6rem .75rem}.releve .ehg-tableau thead th{letter-spacing:.03em}}
+
 </style>
 </head>
 <body>
@@ -492,6 +536,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
       <li><button type="button" data-scene="scene-atelier"><span class="fil__heure">8&nbsp;h</span><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2.5" y="6.5" width="23" height="5"/><path d="M5 11.5h4v12H7.6L5 15zM14 11.5h4v3.5l-2.6 8.5H14z"/><rect x="13" y="4.5" width="8.5" height="9" rx="1" fill="#fff"/></svg><span class="fil__lieu">Atelier</span></button></li>
     </ol>
     <p class="consigne"><strong>Suivez</strong> Noé d’une scène à l’autre. <strong>Agissez</strong> sur chaque dessin avec les boutons et les curseurs. <strong>Lisez</strong> ensuite l’idée écrite sous le dessin.</p>
+    <p class="note">Sous chaque scène, le « Relevé » garde toutes vos valeurs. Ouvrez-le pour les comparer, ou copiez-le dans un tableur.</p>
     <p class="note">Bouton « Son », en haut de la page : chaque pesée et chaque mesure joue une note. Une valeur plus grande donne une note plus aiguë.</p>
 
     <div class="scenes">
@@ -866,6 +911,66 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
       <p class="idee"><span class="idee__num">Sans réglage possible</span>Corrigez la valeur lue : valeur corrigée = valeur lue − erreur relevée à l’étalonnage.</p>
     </div>
 
+    <div class="bloc" id="bloc-certificat">
+      <h3>Lire un certificat d’étalonnage</h3>
+      <p>Après l’étalonnage, le laboratoire remet un certificat. Ce document donne les erreurs de l’instrument et leur incertitude.</p>
+      <p class="consigne"><strong>Sélectionnez</strong> une zone numérotée du certificat. <strong>Lisez</strong> ce que vous contrôlez dans cette zone.</p>
+      <div class="deux-col deux-col--certif">
+        <div class="colonne">
+          <div class="certif" id="certif" role="group" aria-label="Spécimen fictif de certificat d’étalonnage en 11 zones"></div>
+        </div>
+        <div class="colonne certif__aide">
+          <div class="idee" aria-live="polite"><span class="idee__num" id="certif-zone"></span><span id="certif-lire"></span></div>
+          <div class="actions">
+            <button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" id="btn-certif-prec">Zone précédente</button>
+            <button type="button" class="ehg-btn ehg-btn--petit" id="btn-certif-suiv">Zone suivante</button>
+          </div>
+          <p class="note">Spécimen fictif : laboratoire, client, numéros et résultats sont inventés. Rubriques d’un certificat : norme ISO/IEC 17025, § 7.8.</p>
+          <p class="note">Le laboratoire indique la date du prochain étalonnage seulement à la demande du client. L’entreprise fixe l’échéance.</p>
+        </div>
+      </div>
+
+      <h4>Mode d’emploi : lire un certificat en 8 étapes</h4>
+      <ol class="etapes-certif">
+        <li><strong>Contrôlez</strong> que le certificat correspond à l’instrument : numéro de série ou numéro interne.</li>
+        <li><strong>Contrôlez</strong> l’émetteur : marque d’accréditation ou institut national de métrologie.</li>
+        <li><strong>Relevez</strong> la date d’étalonnage et l’état de l’instrument à la réception.</li>
+        <li><strong>Lisez</strong> les erreurs point par point. <strong>Repérez</strong> la plus grande, sans tenir compte du signe.</li>
+        <li><strong>Lisez</strong> l’incertitude élargie U et le facteur k.</li>
+        <li><strong>Comparez</strong> l’erreur, augmentée de U, à l’EMT de l’instrument.</li>
+        <li><strong>Appliquez</strong> la règle de décision de l’entreprise : conforme, douteux ou non conforme.</li>
+        <li>Après un ajustage, <strong>lisez</strong> aussi les résultats avant réglage : ils concernent les pièces déjà mesurées.</li>
+      </ol>
+
+      <h4>À vous : trois lectures sur le spécimen</h4>
+      <div class="lectures" id="lectures-certif"></div>
+
+      <div class="deux-col deux-col--etiq">
+        <div class="colonne">
+          <h4>L’étiquette d’étalonnage</h4>
+          <p>L’étiquette relie l’instrument à son certificat. Elle porte le numéro de l’instrument, la date d’étalonnage et le numéro du certificat. L’entreprise y note l’échéance.</p>
+          <dl class="etiquette" aria-label="Étiquette fictive">
+            <div><dt>Instrument</dt><dd>PC-014</dd></div>
+            <div><dt>Étalonné le</dt><dd>04.11.2026</dd></div>
+            <div><dt>Certificat</dt><dd>2026-0457</dd></div>
+            <div><dt>Échéance</dt><dd>11.2027</dd></div>
+          </dl>
+          <p class="consigne">Avant de mesurer, <strong>lisez</strong> l’étiquette. Échéance dépassée ou étiquette absente : <strong>remettez</strong> l’instrument au responsable.</p>
+        </div>
+        <div class="colonne">
+          <h4>Instrument non conforme : que faire ?</h4>
+          <ol class="etapes-certif">
+            <li><strong>Arrêtez</strong> d’utiliser l’instrument.</li>
+            <li><strong>Identifiez</strong> l’instrument : étiquette « hors service ».</li>
+            <li><strong>Remettez</strong> l’instrument au responsable ou au service de métrologie.</li>
+            <li><strong>Signalez</strong> les pièces mesurées avec cet instrument depuis le dernier étalonnage conforme.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="idee"><span class="idee__num">Un certificat a une date</span>Le certificat décrit l’instrument le jour de l’étalonnage. Après un choc, faites contrôler l’instrument. Contrôlez le zéro chaque jour.</p>
+      <p class="note">Étiquette fictive. Échéance et intervalle d’étalonnage : fixés par l’entreprise.</p>
+    </div>
+
     <div class="bloc">
       <h3>La chaîne de traçabilité</h3>
       <p class="consigne"><strong>Parcourez</strong> la chaîne, du mètre à la pièce. <strong>Observez</strong> la zone dorée à chaque maillon.</p>
@@ -1196,6 +1301,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
       <li>Un décalage constant se détecte avec un étalon. Contrôlez le zéro avant chaque série de mesures.</li>
       <li>Sur un étalon, l’erreur se calcule : valeur lue − valeur de l’étalon. Le biais est la moyenne des erreurs.</li>
       <li>L’étalonnage relève les erreurs. La vérification les compare à l’EMT. L’ajustage règle l’instrument.</li>
+      <li>Le certificat d’étalonnage donne les erreurs de l’instrument et leur incertitude. Avant de mesurer, lisez l’étiquette.</li>
       <li>Pour décider, comparez la zone du résultat à la tolérance : conforme, douteux ou non conforme.</li>
       <li>Règle du cours pour choisir l’instrument : U ≤ IT / 3.</li>
     </ul>
@@ -1204,7 +1310,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
   <footer class="pied">
     <div class="pied__ligne">
       <span>École d’Horlogerie de Genève – CFPT · PO+TH · Qualité et métrologie</span>
-      <span>Version 1.9 · décembre 2026</span>
+      <span>Version 2.1 · décembre 2026</span>
     </div>
     <details>
       <summary>Sources et éléments fictifs</summary>
@@ -1216,6 +1322,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
         <li>Mitutoyo, guide E11003, p. 20 et 21 : erreur d’inclinaison du bec mobile, f = h × a / ℓ ; exemple de 0,008 mm au bout de becs de 40 mm.</li>
         <li>Mitutoyo, guide E11003, p. 22 et 23, d’après l’ISO 13385-1:2019. Pied à coulisse de 150 mm : 5 points ou plus, sur 90 % ou plus de l’étendue de mesure.</li>
         <li>ILAC-G8:09/2019 : décision de conformité avec une bande de garde égale à U.</li>
+        <li>ISO/IEC 17025:2017, § 7.8 : rubriques d’un certificat d’étalonnage. Contenu lu dans NIST, SOP 1 (NISTIR 6969, 2019) et dans UKAS, LAB 5, édition 5 (2025). <a href="https://www.iso.org/fr/standard/66912.html">https://www.iso.org/fr/standard/66912.html</a>.</li>
         <li>Service d’accréditation suisse (SAS), document 702f, rév. 13 (2026). Le METAS conserve les étalons nationaux. Le SAS accrédite les laboratoires d’étalonnage SCS.</li>
         <li>Chapitre 8 « Les instruments de mesure », support du cours : fig. 8-6-4 (pied à coulisse) et fig. 8-7-4 (micromètre).</li>
         <li>Lamineries Matthey : acier inoxydable 316L, dilatation de 16,5 µm par mètre et par degré. ISO 1:2022 : température de référence de 20 °C.</li>
@@ -1223,7 +1330,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
         <li>Aide Google Maps, « Déterminer votre position et en améliorer la précision dans Google Maps » : <a href="https://support.google.com/maps/answer/2839911?hl=fr">https://support.google.com/maps/answer/2839911?hl=fr</a>.</li>
         <li>Règle U ≤ IT / 3 : règle du cours PO+TH. Décision avec une zone de doute de largeur 2 × U : règle utilisée dans le cours.</li>
         <li>Simulation de l’onglet 3 : modèle pédagogique. Dispersion du geste et effet de la force de serrage : valeurs choisies pour l’exemple.</li>
-        <li>Éléments fictifs : histoire de Noé, pesées, bande de papier, carte et son échelle, maillon, questions. Onglet 4 : pieds à coulisse A, B et C, cales, erreurs, EMT et incertitude. Onglet 2 : situation de Noé à l’atelier et plan du maillon. Onglet 5 : diamètre. Théorie : exemples chiffrés.</li>
+        <li>Éléments fictifs : histoire de Noé, pesées, bande de papier, carte et son échelle, maillon, questions. Onglet 4 : pieds à coulisse A, B et C, cales, erreurs, EMT et incertitude ; spécimen de certificat et étiquette. Onglet 2 : situation de Noé à l’atelier et plan du maillon. Onglet 5 : diamètre. Théorie : exemples chiffrés.</li>
       </ul>
     </details>
     <p>Document élaboré avec l’assistance d’outils d’intelligence artificielle.</p>
@@ -1521,11 +1628,76 @@ function initHero() {
 }
 
 /* Scène 1 : le pèse-personne (valeurs fictives) */
+/* Relevé des valeurs : tableau repliable sous une scène, avec synthèse, copie vers un tableur et remise à zéro */
+function releve(sceneId, titre, colonnes, synthese) {
+  const scene = document.getElementById(sceneId);
+  const html = function (tag, classe, texte, parent) {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const boite = html('details', 'releve');
+  const resume = html('summary', '', null, boite);
+  html('span', 'releve__titre', titre, resume);
+  const compte = html('span', 'ehg-badge', '0', resume);
+  const corps = html('div', 'releve__corps', null, boite);
+  const synth = html('p', 'releve__synthese', '', corps);
+  synth.setAttribute('aria-live', 'polite');
+  const cadreT = html('div', 'defile releve__defile', null, corps);
+  const table = html('table', 'ehg-tableau ehg-tableau--serre', null, cadreT);
+  const tete = html('tr', '', null, html('thead', '', null, table));
+  colonnes.forEach(function (c) { html('th', c.num ? 'num' : '', c.nom, tete); });
+  const tb = html('tbody', '', null, table);
+  const actions = html('div', 'actions', null, corps);
+  const bCopier = html('button', 'ehg-btn ehg-btn--secondaire ehg-btn--petit', 'Copier pour un tableur', actions);
+  const bVider = html('button', 'ehg-btn ehg-btn--secondaire ehg-btn--petit', 'Effacer le relevé', actions);
+  bCopier.type = 'button'; bVider.type = 'button';
+  const info = html('span', 'note', '', actions);
+  info.setAttribute('aria-live', 'polite');
+  scene.insertBefore(boite, scene.querySelector('.idee'));
+
+  let lignes = [];
+  function rendre() {
+    compte.textContent = String(lignes.length);
+    while (tb.firstChild) tb.removeChild(tb.firstChild);
+    lignes.forEach(function (l) {
+      const tr = html('tr', '', null, tb);
+      l.forEach(function (v, j) { html('td', colonnes[j].num ? 'num' : '', v, tr); });
+    });
+    synth.textContent = lignes.length ? synthese(lignes) : 'Aucune valeur relevée pour l’instant.';
+    typoNoeud(boite);
+    cadreT.scrollTop = cadreT.scrollHeight;               // la dernière valeur reste visible
+  }
+  bCopier.addEventListener('click', function () {
+    const texte = [colonnes.map(function (c) { return c.nom; })].concat(lignes)
+      .map(function (l) { return l.join('\t'); }).join('\n');
+    const fini = function (ok) { info.textContent = ok ? 'Relevé copié : collez-le dans un tableur.' : 'Copie impossible : sélectionnez le tableau à la main.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(function () { fini(true); }, function () { fini(false); });
+    else fini(false);
+  });
+  bVider.addEventListener('click', function () { lignes = []; info.textContent = ''; rendre(); });
+  rendre();
+  return {
+    ajouter: function (l) { lignes.push(l.map(String)); if (lignes.length > 200) lignes.shift(); rendre(); },
+    vider: function () { lignes = []; rendre(); },
+    lignes: function () { return lignes; }
+  };
+}
+/* Lecture d'un nombre écrit à la française dans une cellule du relevé */
+function lireNb(t) { return Number(String(t).replace(/[^\d,−-]/g, '').replace('−', '-').replace(',', '.')); }
+
 function initBalance() {
   const s = $('#sc-balance'), bouton = $('#btn-peser');
   const VRAI = 72.46, SIGMA = 0.13, MIN = 72, MAX = 73;
   const X = function (v) { return 30 + (borne(v, MIN, MAX) - MIN) * 300; };
   let pesees = [], total = 0, occupe = false;
+  const rel = releve('scene-balance', 'Relevé des pesées', [{ nom: 'Pesée n°' }, { nom: 'Masse affichée (kg)', num: true }], function (L) {
+    const v = L.map(function (l) { return lireNb(l[1]); }), n = v.length;
+    const moy = v.reduce(function (a, b) { return a + b; }, 0) / n, mi = Math.min.apply(null, v), ma = Math.max.apply(null, v);
+    return n + ' pesée' + (n > 1 ? 's' : '') + '. Moyenne : ' + nb(moy, 2) + ' kg. Plus petite : ' + nb(mi, 1) + ' kg. Plus grande : ' + nb(ma, 1) + ' kg. Étendue : ' + nb(ma - mi, 1) + ' kg.';
+  });
 
   el('rect', { x: 16, y: 10, width: 132, height: 132, rx: 12, class: 'tr f-brume' }, s);
   el('rect', { x: 23, y: 17, width: 118, height: 118, rx: 8, class: 'tr-fin' }, s);
@@ -1596,6 +1768,7 @@ function initBalance() {
     const finir = function () {
       pesees.push(v); total++;
       if (pesees.length > 40) pesees.shift();
+      rel.ajouter([total, nb(v, 1)]);
       if (!silence) jouer(v, MIN, MAX);
       dessiner(!silence);
       occupe = false; bouton.disabled = false;
@@ -1612,7 +1785,7 @@ function initBalance() {
     })();
   }
   bouton.addEventListener('click', function () { peser(false); });
-  $('#btn-peser-raz').addEventListener('click', function () { if (occupe) return; pesees = []; total = 0; peser(true); });
+  $('#btn-peser-raz').addEventListener('click', function () { if (occupe) return; pesees = []; total = 0; rel.vider(); peser(true); });
   for (let i = 0; i < 3; i++) peser(true);
 }
 
@@ -1710,6 +1883,7 @@ function initRegle() {
   }
   function repondre(v) {
     const juste = Math.round(FIN);
+    if (reponse == null) relRegle.ajouter([nbBandes, v + ' mm', juste + ' mm', v === juste ? 'juste' : 'à revoir', 'de ' + N + ' à ' + (N + 1) + ' mm', nb(FIN, 1) + ' mm']);
     reponse = v;
     boutons();
     ecrire('#lu-lecture', (v === juste
@@ -1729,6 +1903,11 @@ function initRegle() {
     dessinerBande(true); textes(Number(rg.value)); dessiner(zVu);
   }
   $('#btn-bande').addEventListener('click', nouvelleBande);
+  /* Relevé : une ligne par bande, à la première réponse */
+  const relRegle = releve('scene-regle', 'Relevé des lectures', [{ nom: 'Bande n°' }, { nom: 'Lecture choisie' }, { nom: 'Trait le plus proche' }, { nom: 'Résultat' }, { nom: 'Intervalle lu' }, { nom: 'Longueur simulée' }], function (L) {
+    const j = L.filter(function (l) { return l[3] === 'juste'; }).length;
+    return L.length + ' bande' + (L.length > 1 ? 's' : '') + ' lue' + (L.length > 1 ? 's' : '') + ' : ' + j + ' lecture' + (j > 1 ? 's' : '') + ' juste' + (j > 1 ? 's' : '') + '. La règle situe chaque longueur dans un intervalle de 1 mm.';
+  });
 
   let zVu = Number(rg.value), arret = null;
   rg.addEventListener('input', function () {
@@ -1744,7 +1923,17 @@ function initRegle() {
 function initPosition() {
   const s = $('#sc-position');
   const VRAI = { x: 190, y: 150 }, RAYON = { degage: 18, immeubles: 52 };
-  let lieu = 'degage', essais = [], dedans = 0, montrer = false, vu = null, arret = null;
+  let lieu = 'degage', essais = [], dedans = 0, montrer = false, vu = null, arret = null, nRech = 0;
+  const NOMS_LIEU = { degage: 'Lieu dégagé', immeubles: 'Entre des immeubles' };
+  const relPos = releve('scene-position', 'Relevé des positions', [{ nom: 'Recherche n°' }, { nom: 'Lieu' }, { nom: 'Rayon du cercle (m)', num: true }, { nom: 'Écart à la position réelle (m)', num: true }, { nom: 'Position réelle dans le cercle' }], function (L) {
+    return Object.keys(NOMS_LIEU).map(function (k) {
+      const l = L.filter(function (x) { return x[1] === NOMS_LIEU[k]; });
+      if (!l.length) return '';
+      const d = l.filter(function (x) { return x[4] === 'oui'; }).length;
+      const moy = l.reduce(function (a, x) { return a + lireNb(x[3]); }, 0) / l.length;
+      return NOMS_LIEU[k] + ' : ' + l.length + ' recherche' + (l.length > 1 ? 's' : '') + ', écart moyen ' + nb(moy, 1) + ' m, position réelle dans le cercle ' + d + ' fois sur ' + l.length + '.';
+    }).filter(Boolean).join(' ');
+  });
 
   el('rect', { x: 0, y: 0, width: 360, height: 236, rx: 6, class: 'carte-fond' }, s);
   [['M0 150 H360', 16], ['M0 60 H360', 10], ['M70 0 V236', 10], ['M190 0 V236', 16], ['M300 0 V236', 10], ['M0 222 L360 196', 10]]
@@ -1791,7 +1980,10 @@ function initPosition() {
   function chercher(anime) {
     const sig = RAYON[lieu] / 2.45;
     const e = { x: VRAI.x + sig * gauss(), y: VRAI.y + sig * gauss() };
-    if (Math.hypot(e.x - VRAI.x, e.y - VRAI.y) <= RAYON[lieu]) dedans++;
+    const ecart = Math.hypot(e.x - VRAI.x, e.y - VRAI.y);      // 1 pixel du dessin vaut 0,5 m
+    if (ecart <= RAYON[lieu]) dedans++;
+    nRech++;
+    relPos.ajouter([nRech, NOMS_LIEU[lieu], nb(RAYON[lieu] / 2, 0), nb(ecart / 2, 1), ecart <= RAYON[lieu] ? 'oui' : 'non']);
     essais.push(e);
     if (essais.length > 30) essais.shift();
     decor();
@@ -1950,6 +2142,23 @@ function initRadar() {
   pedale($('#btn-accel'), 1); pedale($('#btn-frein'), -1);
 
   rg.addEventListener('input', function () { vm = Number(rg.value); vf = vm; compteur(vf); dessiner(); });
+  /* Relevé : une ligne quand l'élève lâche le curseur ou une pédale, si la vitesse a changé */
+  let nPassage = 0, vDerniere = null;
+  const relRadar = releve('scene-radar', 'Relevé des vitesses', [{ nom: 'Mesure n°' }, { nom: 'Vitesse mesurée (km/h)', num: true }, { nom: 'Marge (km/h)', num: true }, { nom: 'Vitesse retenue (km/h)', num: true }, { nom: 'Décision' }], function (L) {
+    const d = L.filter(function (l) { return l[4] !== 'aucun dépassement'; }).length;
+    return L.length + ' mesure' + (L.length > 1 ? 's' : '') + '. Dépassement retenu : ' + d + ' fois. Entre 51 et 55 km/h mesurés, la marge supprime le dépassement.';
+  });
+  function releverVitesse() {
+    if (vm === vDerniere) return;
+    vDerniere = vm; nPassage++;
+    const vr = vm - MARGE;
+    relRadar.ajouter([nPassage, vm, MARGE, vr, vr > LIMITE ? 'dépassement de ' + (vr - LIMITE) + ' km/h' : 'aucun dépassement']);
+  }
+  rg.addEventListener('change', releverVitesse);
+  ['#btn-accel', '#btn-frein'].forEach(function (id) {
+    ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(function (t) { $(id).addEventListener(t, function () { setTimeout(releverVitesse, 0); }); });
+  });
+  releverVitesse();
   garer(); compteur(vf); dessiner();
 }
 
@@ -2946,6 +3155,106 @@ function initEtalonnage() {
 }
 
 /* --- Chaîne de traçabilité : du mètre à la pièce (largeurs schématiques) --- */
+/* Certificat d'étalonnage : spécimen fictif en 11 zones, puis trois lectures (contenu repris de l'application Fiches instruments) */
+function initCertificat() {
+  const U = 0.01, EMT = 0.03;
+  const POINTS = [[10, 10.00], [40, 40.01], [75, 75.00], [110, 110.01], [140, 140.01]];   // valeur de référence, indication (mm)
+  const ZONES = [
+    { nom: 'Titre, numéro et pagination', lignes: ['*CERTIFICAT D’ÉTALONNAGE', 'N° 2026-0457 · Page 1 / 2'],
+      lire: 'Relevez le numéro du certificat : l’étiquette de l’instrument le reprend. Contrôlez que toutes les pages sont présentes.' },
+    { nom: 'Laboratoire et accréditation', lignes: ['Laboratoire de métrologie Exemple SA (fictif), Genève', 'Marque d’accréditation et numéro du laboratoire'],
+      lire: 'Repérez la marque d’accréditation : elle prouve un étalonnage raccordé. En Suisse : laboratoire SCS accrédité par le SAS, ou METAS.' },
+    { nom: 'Client', lignes: ['Client : Atelier Exemple (fictif), Genève'],
+      lire: 'Contrôlez que le certificat est établi pour votre entreprise.' },
+    { nom: 'Instrument étalonné', lignes: ['Objet : pied à coulisse numérique, 0 à 150 mm, résolution 0,01 mm', 'N° de série : 12345678 · N° interne : PC-014', 'État à la réception : propre, sans dommage visible'],
+      lire: 'Comparez le numéro de série au numéro gravé sur l’instrument. Lisez l’état de l’instrument à la réception.' },
+    { nom: 'Dates', lignes: ['Reçu le 02.11.2026 · Étalonné le 04.11.2026 · Émis le 05.11.2026'],
+      lire: 'Relevez la date d’étalonnage. L’entreprise décide de la prochaine échéance et la note sur l’étiquette.' },
+    { nom: 'Méthode et conditions', lignes: ['Méthode : procédure du laboratoire, d’après la norme ISO 13385-1', 'Température : 20,0 °C ± 0,5 °C'],
+      lire: 'Lisez la méthode et la température : proche de 20 °C pour une mesure de longueur.' },
+    { nom: 'Étalons et traçabilité', lignes: ['Étalons : cales étalon n° CE-07, certificat n° 2026-0031', 'Résultats raccordés au Système international d’unités (SI)'],
+      lire: 'Repérez les étalons utilisés et la phrase de raccordement au SI.' },
+    { nom: 'Résultats', lignes: ['Mesure extérieure. Aucun ajustage effectué.'], tableau: true,
+      lire: 'Lisez l’erreur à chaque point : erreur = indication − valeur de référence. Repérez la plus grande erreur. Après un ajustage, le certificat donne les résultats avant et après le réglage.' },
+    { nom: 'Incertitude élargie U', lignes: ['Incertitude élargie : U = 0,01 mm (k = 2, niveau de confiance d’environ 95 %)'],
+      lire: 'Lisez U et le facteur k. Avec k = 2, le niveau de confiance vaut environ 95 %.' },
+    { nom: 'Déclaration de conformité', lignes: ['Spécification : EMT ± 0,03 mm, fixée par le client', 'Règle de décision : conforme si erreur + U ≤ EMT', 'Résultat : conforme'],
+      lire: 'Cherchez trois éléments : les résultats concernés, la spécification et la règle de décision. Sans déclaration, comparez vous-même les erreurs à l’EMT.' },
+    { nom: 'Approbation et mentions', lignes: ['Approuvé par : A. Exemple (fictif), responsable du laboratoire', 'Les résultats concernent uniquement l’objet étalonné.'],
+      lire: 'Contrôlez le nom et la signature de la personne qui approuve le certificat.' }
+  ];
+  const html = function (tag, classe, texte, parent) {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const feuille = $('#certif');
+  html('p', 'certif__bandeau', 'Spécimen · exemple fictif à but pédagogique', feuille);
+  let actif = 7;
+  const boutons = ZONES.map(function (z, i) {
+    const b = html('button', 'certif__zone', null, feuille);
+    b.type = 'button';
+    html('span', 'certif__num', String(i + 1), b);
+    const corps = html('span', 'certif__corps', null, b);
+    z.lignes.forEach(function (l) {
+      if (l.charAt(0) === '*') html('strong', 'certif__titre', l.slice(1), corps); else html('span', '', l, corps);
+    });
+    if (z.tableau) {
+      const t = html('table', 'certif__table', null, corps), tete = html('tr', '', null, html('thead', '', null, t)), tb = html('tbody', '', null, t);
+      ['Valeur de référence (mm)', 'Indication (mm)', 'Erreur (mm)'].forEach(function (c) { html('th', '', c, tete); });
+      POINTS.forEach(function (pt) {
+        const tr = html('tr', '', null, tb);
+        html('td', '', nb(pt[0], 3), tr); html('td', '', nb(pt[1], 2), tr); html('td', '', avecSigne(pt[1] - pt[0], 2).replace('+ 0,00', '0,00'), tr);
+      });
+    }
+    html('span', 'certif__lire', z.lire, corps);          // téléphone : l'explication s'ouvre dans la zone choisie
+    b.addEventListener('click', function () { montrerZone(i, false); });
+    return b;
+  });
+  function montrerZone(i, defiler) {
+    actif = (i + ZONES.length) % ZONES.length;
+    boutons.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === actif)); });
+    ecrire('#certif-zone', 'Zone ' + (actif + 1) + ' sur ' + ZONES.length + ' · ' + ZONES[actif].nom);
+    ecrire('#certif-lire', ZONES[actif].lire);
+    typoNoeud($('#certif-zone')); typoNoeud($('#certif-lire'));
+    if (defiler && boutons[actif].scrollIntoView) boutons[actif].scrollIntoView({ behavior: animActives ? 'smooth' : 'auto', block: 'nearest' });
+  }
+  $('#btn-certif-prec').addEventListener('click', function () { montrerZone(actif - 1, true); });
+  $('#btn-certif-suiv').addEventListener('click', function () { montrerZone(actif + 1, true); });
+  typoNoeud(feuille);
+  montrerZone(actif, false);
+
+  /* Trois lectures : la plus grande erreur, erreur + U, la décision */
+  const errMax = Math.max.apply(null, POINTS.map(function (pt) { return Math.abs(pt[1] - pt[0]); }));
+  const LECTURES = [
+    { q: '1. Quelle est la plus grande erreur du certificat ?', options: ['0,00 mm', '+ 0,01 mm', '+ 0,03 mm'], bonne: 1,
+      retour: 'Zone 8 : la plus grande erreur vaut ' + avecSigne(errMax, 2) + ' mm, aux points 40, 110 et 140 mm.' },
+    { q: '2. Combien vaut l’erreur augmentée de U ?', options: ['0,01 mm', '0,02 mm', '0,04 mm'], bonne: 1,
+      retour: 'Zones 8 et 9 : ' + nb(errMax, 2) + ' + ' + nb(U, 2) + ' = ' + nb(errMax + U, 2) + ' mm.' },
+    { q: '3. L’EMT vaut ± 0,03 mm. Que concluez-vous ?', options: ['Conforme', 'Douteux', 'Non conforme'], bonne: 0,
+      retour: 'Zone 10 : ' + nb(errMax + U, 2) + ' mm ≤ ' + nb(EMT, 2) + ' mm. L’instrument est conforme.' }
+  ];
+  const zoneLectures = $('#lectures-certif');
+  LECTURES.forEach(function (l) {
+    const bloc = html('div', 'lecture-certif', null, zoneLectures);
+    html('p', 'quiz__question', l.q, bloc);
+    const groupe = html('div', 'choix', null, bloc), retour = html('p', 'lecture', '', bloc);
+    groupe.setAttribute('role', 'group'); groupe.setAttribute('aria-label', l.q); retour.setAttribute('aria-live', 'polite');
+    l.options.forEach(function (o, j) {
+      const b = html('button', '', o, groupe);
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        Array.from(groupe.children).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        retour.textContent = (j === l.bonne ? 'Exact. ' : 'Relisez le certificat. ') + l.retour;
+        typoNoeud(retour);
+      });
+    });
+  });
+  typoNoeud(zoneLectures);
+}
+
 function initChaine() {
   const s = $('#sc-chaine'), bouton = $('#btn-chaine');
   const MAILLONS = [
@@ -3157,6 +3466,23 @@ function initDecider() {
       + (U <= IT / 3 ? 'Le ' + I.nom + ' convient.' : 'Le ' + I.nom + ' est inadapté à cette tolérance.'));
   }
   rg.addEventListener('input', function () { dessiner(); textes(); });
+  /* Relevé des décisions : une ligne quand l'élève lâche le curseur ou change d'instrument */
+  $('#verdict').closest('.bloc').id = 'bloc-decider';
+  const NOMS_DEC = { conforme: 'conforme', douteux: 'douteux', 'non-conforme': 'non conforme' };
+  const relDec = releve('bloc-decider', 'Relevé des décisions', [{ nom: 'N°' }, { nom: 'Instrument' }, { nom: 'U (mm)', num: true }, { nom: 'Valeur mesurée (mm)', num: true }, { nom: 'Zone du résultat (mm)' }, { nom: 'Décision' }], function (L) {
+    const c = function (d) { return L.filter(function (l) { return l[5] === d; }).length; };
+    return L.length + ' décision' + (L.length > 1 ? 's' : '') + ' : ' + c('conforme') + ' conforme, ' + c('douteux') + ' douteux, ' + c('non conforme') + ' non conforme. Tolérance : de 19,95 à 20,05 mm.';
+  });
+  let nDec = 0, cleVue = null;
+  function releverDecision() {
+    const I = INSTRUMENTS[inst], U = I.U, v = Number(rg.value), cle = inst + v;
+    if (cle === cleVue) return;
+    cleVue = cle; nDec++;
+    const f = function (u) { return nb(u / 1000, I.dec); };
+    relDec.ajouter([nDec, I.nom.charAt(0).toUpperCase() + I.nom.slice(1), nb(U / 1000, I.dec), f(v), 'de ' + f(v - U) + ' à ' + f(v + U), NOMS_DEC[decision(v, U, LSL, USL)]]);
+  }
+  rg.addEventListener('change', releverDecision);
+  $$('#choix-inst-de button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(releverDecision, 0); }); });
   choixInstrument('#choix-inst-de', function (id) {
     inst = id;
     const u0 = uVu, u1 = INSTRUMENTS[id].U;
@@ -3165,7 +3491,7 @@ function initDecider() {
     arret = animer(420, function (p) { uVu = melange(u0, u1, p); dessiner(); }, null, douce);
   });
   fluides.push(dessiner);
-  dessiner(); textes();
+  dessiner(); textes(); releverDecision();
 }
 
 
@@ -3518,7 +3844,7 @@ initHero(); initRecit();
 initBalance(); initRegle(); initPosition(); initRadar();
 initMots(); initCible(); initPlan(); initResolution();
 initMesurer();
-initJustesse(); initEtalonnage(); initChaine();
+initJustesse(); initEtalonnage(); initCertificat(); initChaine();
 initAnnoncer(); initDecider(); initTheorie(); initQuiz();
 initNavigation(); initSon(); initAnimations();
 montrer(location.hash.slice(1) || VUES[0], false, false);
