@@ -104,6 +104,9 @@ svg{display:block;max-width:100%;height:auto}
 .choix button:hover{border-color:var(--ehg-noir);background:var(--ehg-brume)}
 .choix button[aria-pressed="true"]{background:var(--ehg-noir);border-color:var(--ehg-noir);color:var(--ehg-blanc)}
 .choix--pile{flex-direction:column;align-items:stretch}
+#choix-quiz{margin:0 0 1rem;max-width:60rem}
+#choix-quiz button{font-size:.9375rem}
+.quiz__fiche{font-size:.875rem;color:var(--ehg-graphite)}
 
 /* Réglages */
 .reglage{display:flex;flex-direction:column;gap:.25rem}
@@ -137,7 +140,7 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
 .cle--ok{background:var(--ehg-ok-pale);border:1px solid var(--ehg-ok)}
 .cle--erreur{background:var(--ehg-erreur-pale);border:1px solid var(--ehg-erreur)}
 .cle--point{width:.6rem;height:.6rem;border-radius:50%;background:var(--ehg-noir)}
-.cle--vraie{width:0;height:1rem;border-radius:0;border-left:2px dashed var(--ehg-noir)}
+.cle--vraie{width:0;height:1rem;border-radius:0;border-left:2px dashed var(--ehg-ok)}
 .cle--rouge{height:0;border-radius:0;border-top:2px solid var(--ehg-erreur)}
 
 /* Tableaux */
@@ -328,7 +331,13 @@ input[type="range"]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;b
 .courbe{stroke:var(--ehg-graphite);stroke-width:1.2;fill:none;stroke-linejoin:round}
 .tab-marges .cellule-scene{background:var(--ehg-or-pale);box-shadow:inset 0 0 0 1px var(--ehg-or);font-weight:600}
 .tab-marges caption{font-size:.9375rem}
-.losange-vrai{fill:var(--ehg-blanc);stroke:var(--ehg-noir);stroke-width:1.5;stroke-dasharray:3 2}
+.losange-vrai{fill:var(--ehg-ok-pale);stroke:var(--ehg-ok);stroke-width:1.8;stroke-dasharray:3 2}
+.tr-vrai{stroke:var(--ehg-ok);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+.tr-vrai-plein{stroke:var(--ehg-ok);fill:none;stroke-linecap:round}
+.f-vert{fill:var(--ehg-ok)}
+.anneau--vert{stroke:var(--ehg-ok)}
+.anneau-cible--centre{fill:var(--ehg-ok-pale);stroke:var(--ehg-ok)}
+.experiences__btns{display:flex;flex-wrap:wrap;gap:.4rem}
 .anneau--noir{stroke:var(--ehg-noir)}
 .anneau-cible{fill:var(--ehg-perle);stroke:var(--ehg-acier);stroke-width:1}
 .anneau-cible--clair{fill:var(--ehg-blanc)}
@@ -693,6 +702,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
           </div>
           <p class="lecture" id="lu-cible" aria-live="polite"></p>
           <ul class="legende">
+            <li><span class="cle cle--ok"></span>centre de la cible : la valeur vraie</li>
             <li><span class="cle cle--point"></span>un impact : la pointe d’une fléchette</li>
             <li><span class="cle cle--or"></span>dispersion des impacts</li>
             <li><span class="cle cle--rouge"></span>décalage</li>
@@ -808,6 +818,10 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
             <span class="case__champ"><input type="checkbox" id="ck-zero"><label for="ck-zero">Zéro décalé de + 0,02 mm</label></span>
             <span class="ehg-badge">Machine</span>
           </div>
+          <div class="case">
+            <span class="case__champ"><input type="checkbox" id="ck-tordu"><label for="ck-tordu">Becs tordus : le pied à coulisse est tombé</label></span>
+            <span class="ehg-badge">Machine</span>
+          </div>
           <div class="actions">
             <button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" id="btn-bon-geste">Revenir au bon geste</button>
           </div>
@@ -834,12 +848,13 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
     </div>
 
     <div class="bloc">
-      <h3>Cinq expériences</h3>
+      <h3>Six expériences (consigne)</h3>
       <ol class="experiences">
         <li><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="boutLeger">Préparer : pièce au bout des becs</button><span><strong>Glissez</strong> le bec mobile contre la pièce. <strong>Poussez</strong> de plus en plus fort. <strong>Observez</strong> l’afficheur.</span></li>
         <li><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="bon">Préparer le bon geste</button><span><strong>Mesurez</strong> 10 fois avec le bouton. <strong>Relevez</strong> l’étendue de la série.</span></li>
         <li><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="bout">Préparer : bout des becs, serrage fort</button><span><strong>Mesurez</strong> 10 fois. <strong>Comparez</strong> la dispersion avec la série du bon geste.</span></li>
         <li><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="poussiere">Préparer : bon geste avec une poussière</button><span><strong>Mesurez</strong> 10 fois. <strong>Comparez</strong> la position des points avec la série du bon geste.</span></li>
+        <li><span class="experiences__btns"><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="tordu">Préparer : becs tordus, fond des becs</button><button type="button" class="ehg-btn ehg-btn--secondaire ehg-btn--petit" data-prep="torduBout">Préparer : becs tordus, bout des becs</button></span><span><strong>Mesurez</strong> 10 fois au fond, puis 10 fois au bout des becs. <strong>Comparez</strong> le décalage des deux séries.</span></li>
         <li><span><strong>Cochez</strong> « Montrer la valeur vraie et les effets simulés ». <strong>Nommez</strong> la série la plus proche de la valeur vraie.</span></li>
       </ol>
       <p class="idee"><span class="idee__num">Ce que montrent les séries</span>La dispersion apparaît quand on répète les mesures. Un décalage constant reste caché : seul un étalon le révèle.</p>
@@ -1103,7 +1118,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
     </div>
 
     <div class="suite">
-      <p>Contrôlez vos acquis avec 10 questions. Le bouton « Théorie », en haut de la page, donne les définitions et les formules.</p>
+      <p>Contrôlez vos acquis : des questions pour chaque partie de la théorie, ou un test général. Le bouton « Théorie », en haut de la page, donne les définitions et les formules.</p>
       <button type="button" class="ehg-btn" data-vers="entrainement">Onglet suivant : S’entraîner</button>
     </div>
   </section>
@@ -1297,7 +1312,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
     </div>
 
     <div class="suite">
-      <p>Contrôlez vos acquis avec 10 questions.</p>
+      <p>Contrôlez vos acquis : des questions pour chaque partie de la théorie, ou un test général.</p>
       <button type="button" class="ehg-btn" data-vers="entrainement">Onglet suivant : S’entraîner</button>
     </div>
   </section>
@@ -1305,7 +1320,8 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
   <!-- ===================== 7 · S’ENTRAÎNER ===================== -->
   <section class="vue" id="vue-entrainement" role="tabpanel" aria-labelledby="tab-entrainement" tabindex="-1" hidden>
     <h2>S’entraîner</h2>
-    <p class="consigne"><strong>Répondez</strong> aux 10 questions. Chaque réponse affiche une explication.</p>
+    <p class="consigne"><strong>Choisissez</strong> une partie de la théorie ou le test général. <strong>Répondez</strong> aux questions. Chaque réponse affiche une explication.</p>
+    <div class="choix" id="choix-quiz" role="group" aria-label="Partie de la théorie"></div>
     <div class="bloc quiz" id="quiz"></div>
 
     <h2>En résumé</h2>
@@ -1326,7 +1342,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
   <footer class="pied">
     <div class="pied__ligne">
       <span>École d’Horlogerie de Genève – CFPT · PO+TH · Qualité et métrologie</span>
-      <span>Version 2.4 · décembre 2026</span>
+      <span>Version 2.5 · décembre 2026</span>
     </div>
     <details>
       <summary>Sources et éléments fictifs</summary>
@@ -1590,8 +1606,8 @@ function nuage(svgEl, o) {
 
   if (o.vraie != null) {
     const xv = X(o.vraie);
-    el('line', { x1: xv.toFixed(1), y1: 18, x2: xv.toFixed(1), y2: yAxe, class: 'tr-tirets' }, svgEl);
-    el('text', { x: borne(xv, x0 + 70, x1 - 70).toFixed(1), y: 12, class: 'txt-fort halo', 'text-anchor': 'middle' }, svgEl, 'valeur vraie : ' + nb(o.vraie, o.decVraie) + ' ' + o.unite);
+    el('line', { x1: xv.toFixed(1), y1: 18, x2: xv.toFixed(1), y2: yAxe, class: 'tr-vrai' }, svgEl);
+    el('text', { x: borne(xv, x0 + 70, x1 - 70).toFixed(1), y: 12, class: 'txt-fort txt-vert halo', 'text-anchor': 'middle' }, svgEl, 'valeur vraie : ' + nb(o.vraie, o.decVraie) + ' ' + o.unite);
   }
 }
 
@@ -1987,7 +2003,7 @@ function initPosition() {
     const n = essais.length;
     essais.slice(0, -1).forEach(function (a) { el('circle', { cx: a.x.toFixed(1), cy: a.y.toFixed(1), r: 2.6, class: 'pt-ancien' }, gHist); });
     if (montrer) {
-      el('path', { d: 'M' + (VRAI.x - 7) + ' ' + (VRAI.y - 7) + ' l14 14 M' + (VRAI.x + 7) + ' ' + (VRAI.y - 7) + ' l-14 14', class: 'tr', 'stroke-width': 2.2 }, gVrai);
+      el('path', { d: 'M' + (VRAI.x - 7) + ' ' + (VRAI.y - 7) + ' l14 14 M' + (VRAI.x + 7) + ' ' + (VRAI.y - 7) + ' l-14 14', class: 'tr-vrai-plein', 'stroke-width': 2.6 }, gVrai);
     }
     ecrire('#lu-position', 'Recherche n° ' + n + '. ' + (montrer
       ? 'La croix montre la position réelle : dans le cercle ' + dedans + ' fois sur ' + n + '.'
@@ -2185,7 +2201,7 @@ function initRadar() {
 function initMots() {
   const s = $('#sc-mots');
   const DEFS = {
-    vraie: ['Valeur vraie : la cote exacte de la pièce. Personne ne la connaît : le schéma la montre par un losange vide et un point d’interrogation. Elle se trouve très probablement dans la zone d’incertitude.', 'D’après le VIM, article 2.11.'],
+    vraie: ['Valeur vraie : la cote exacte de la pièce. Personne ne la connaît : le schéma la montre en vert, par un losange vide et un point d’interrogation. Elle se trouve très probablement dans la zone d’incertitude.', 'D’après le VIM, article 2.11.'],
     mesuree: ['Valeur mesurée : la valeur obtenue avec l’instrument pour cette pièce.', ''],
     erreur: ['Erreur de mesure : la valeur mesurée moins une valeur de référence. Elle se calcule avec un étalon.', 'D’après le VIM, article 2.16.'],
     incertitude: ['Incertitude de mesure : le nombre qui chiffre le doute sur le résultat. Elle donne la demi-largeur de la zone des valeurs possibles.', 'VIM 2.26 : « paramètre non négatif qui caractérise la dispersion des valeurs attribuées à un mesurande ».']
@@ -2207,13 +2223,13 @@ function initMots() {
     for (let i = 0; i <= 20; i++) el('line', { x1: x0 + i * L / 20, y1: yA, x2: x0 + i * L / 20, y2: yA + (i % 5 === 0 ? 7 : 4), class: 'tr-fin' }, s);
     /* Valeur vraie : inconnue, donc losange vide, trait en tirets et point d'interrogation */
     const gV = groupe('vraie');
-    mettreEnAvant('vraie', el('line', { x1: xV, y1: 32, x2: xV, y2: yA - 11, class: 'tr-tirets' }, gV), 'a-fondu');
-    el('line', { x1: xV, y1: yA + 11, x2: xV, y2: yA + 22, class: 'tr-tirets' }, gV);
-    if (actif === 'vraie') el('circle', { cx: xV, cy: yA, r: 15, class: 'anneau anneau--noir' }, gV);
+    mettreEnAvant('vraie', el('line', { x1: xV, y1: 32, x2: xV, y2: yA - 11, class: 'tr-vrai' }, gV), 'a-fondu');
+    el('line', { x1: xV, y1: yA + 11, x2: xV, y2: yA + 22, class: 'tr-vrai' }, gV);
+    if (actif === 'vraie') el('circle', { cx: xV, cy: yA, r: 15, class: 'anneau anneau--vert' }, gV);
     mettreEnAvant('vraie', el('polygon', { points: polygone([[xV, yA - 11], [xV + 11, yA], [xV, yA + 11], [xV - 11, yA]]), class: 'losange-vrai' }, gV), 'a-eclore');
-    el('text', { x: xV, y: yA + 4.5, class: 'txt-fort', 'text-anchor': 'middle', style: 'font-size:13px' }, gV, '?');
-    el('text', { x: xV, y: 13, class: 'txt-fort', 'text-anchor': 'middle' }, gV, 'valeur vraie');
-    el('text', { x: xV, y: 26, class: 'txt-pt', 'text-anchor': 'middle' }, gV, 'inconnue');
+    el('text', { x: xV, y: yA + 4.5, class: 'txt-fort txt-vert', 'text-anchor': 'middle', style: 'font-size:13px' }, gV, '?');
+    el('text', { x: xV, y: 13, class: 'txt-fort txt-vert', 'text-anchor': 'middle' }, gV, 'valeur vraie');
+    el('text', { x: xV, y: 26, class: 'txt-pt txt-vert', 'text-anchor': 'middle' }, gV, 'inconnue');
     const gE = groupe('erreur');
     mettreEnAvant('erreur', el('path', { d: 'M' + xV + ' 54 H' + xM + ' M' + xV + ' 48 v12 M' + xM + ' 48 v12', class: 'rouge' }, gE), 'a-etirer');
     el('text', { x: (xV + xM) / 2, y: 44, class: 'txt-fort txt-rouge halo', 'text-anchor': 'middle' }, gE, 'erreur');
@@ -2261,9 +2277,9 @@ function initCible() {
 
   const gCible = el('g', {}, s), gDyn = el('g', {}, s);
   /* Cible : anneaux alternés, du plus grand au plus petit */
-  [112, 84, 56, 28].forEach(function (r, i) { el('circle', { cx: C.x, cy: C.y, r: r, class: i % 2 ? 'anneau-cible anneau-cible--clair' : 'anneau-cible' }, gCible); });
+  [112, 84, 56, 28].forEach(function (r, i) { el('circle', { cx: C.x, cy: C.y, r: r, class: i === 3 ? 'anneau-cible anneau-cible--centre' : i % 2 ? 'anneau-cible anneau-cible--clair' : 'anneau-cible' }, gCible); });
   el('path', { d: 'M' + (C.x - 118) + ' ' + C.y + ' h236 M' + C.x + ' ' + (C.y - 118) + ' v236', class: 'base' }, gCible);
-  el('circle', { cx: C.x, cy: C.y, r: 4, class: 'pt' }, gCible);
+  el('circle', { cx: C.x, cy: C.y, r: 4.5, class: 'f-vert' }, gCible);
 
   /* anime : les fléchettes arrivent une à une, puis les impacts tombent sur l'axe */
   function dessiner(anime) {
@@ -2317,8 +2333,8 @@ function initCible() {
       if (anime) animerClasse(c, 'a-chute', T_AXE + i * 55);
     });
     if (!cache) {
-      el('line', { x1: C.x, y1: yAxe - 76, x2: C.x, y2: yAxe + 8, class: 'tr-tirets' }, gDyn);
-      el('text', { x: C.x, y: yAxe + 22, class: 'txt-pt', 'text-anchor': 'middle' }, gDyn, 'valeur de référence');
+      el('line', { x1: C.x, y1: yAxe - 76, x2: C.x, y2: yAxe + 8, class: 'tr-vrai' }, gDyn);
+      el('text', { x: C.x, y: yAxe + 22, class: 'txt-pt txt-vert', 'text-anchor': 'middle' }, gDyn, 'valeur de référence');
     } else {
       el('text', { x: C.x, y: yAxe + 22, class: 'txt-pt', 'text-anchor': 'middle' }, gDyn, 'valeur de référence cachée');
     }
@@ -2429,15 +2445,15 @@ function initResolution() {
     el('text', { x: x0 + 98, y: 33, class: 'txt-mini', 'text-anchor': 'end' }, s, 'mm');
     el('text', { x: x0 + 114, y: 19, class: 'txt-pt' }, s, 'résolution de l’afficheur :');
     el('text', { x: x0 + 114, y: 34, class: 'txt-fort' }, s, '0,01 mm');
-    el('line', { x1: X(um).toFixed(1), y1: yA - 36, x2: X(um).toFixed(1), y2: yA + 3, class: 'tr-tirets' }, s);
+    el('line', { x1: X(um).toFixed(1), y1: yA - 36, x2: X(um).toFixed(1), y2: yA + 3, class: 'tr-vrai' }, s);
     if (affVu !== null && affVu !== aff) animerClasse(gLcd, 'a-fondu');
     affVu = aff;
 
     const lc = X(aff + 5) - X(aff - 5);
     el('rect', { x: X(aff - 5).toFixed(1), y: yA - 32, width: lc.toFixed(1), height: 32, class: 'tr-fin f-brume' }, s);
     el('text', { x: X(aff).toFixed(1), y: yA - 11, class: 'txt-fort', 'text-anchor': 'middle' }, s, (lc >= 96 ? 'affiché : ' : '') + nb(aff / 1000, 2));
-    el('polygon', { points: polygone([[X(um) - 6, yA - 48], [X(um) + 6, yA - 48], [X(um), yA - 36]]), class: 'f-noir' }, s);
-    el('text', { x: borne(X(um), x0 + 70, x1 - 70).toFixed(1), y: yA - 56, class: 'txt halo', 'text-anchor': 'middle' }, s, 'cote réelle (valeur vraie)');
+    el('polygon', { points: polygone([[X(um) - 6, yA - 48], [X(um) + 6, yA - 48], [X(um), yA - 36]]), class: 'f-vert' }, s);
+    el('text', { x: borne(X(um), x0 + 70, x1 - 70).toFixed(1), y: yA - 56, class: 'txt txt-vert halo', 'text-anchor': 'middle' }, s, 'cote réelle (valeur vraie)');
     el('line', { x1: x0, y1: yA, x2: x1, y2: yA, class: 'tr-fin' }, s);
     for (let u = MIN; u <= MAX; u++) {
       const grand = u % 10 === 0;
@@ -2463,9 +2479,11 @@ function initResolution() {
    - Température : dilatation de 16,5 µm par mètre et par degré (Lamineries Matthey).
    - Pièce de biais : géométrie, largeur × cos θ + hauteur × sin θ.
    - Inclinaison du bec mobile : f = h × a / ℓ, avec a / ℓ = 0,01 / 50 (exemple Mitutoyo E11003), multiplié par la force (choix de la simulation).
-   - Dispersion du geste : écart-type choisi pour l'exemple. */
+   - Dispersion du geste : écart-type choisi pour l'exemple.
+   - Becs tordus (pied à coulisse tombé) : les becs ne sont plus parallèles. Écart choisi pour la simulation :
+     + 0,001 mm par mm de hauteur h (0,005 mm au fond des becs, 0,04 mm au bout). Valeur fictive, non issue d'une source. */
 const PIECE = { largeur: 20.004, hauteur: 6, alpha: 16.5e-6 };
-const BON_GESTE = { h: 5, F: 1, biais: 0, temp: 20, poussiere: false, zero: false };
+const BON_GESTE = { h: 5, F: 1, biais: 0, temp: 20, poussiere: false, zero: false, tordu: false };
 const FORCES = ['léger', 'ferme', 'fort', 'très fort'];
 
 function effets(r) {
@@ -2476,11 +2494,12 @@ function effets(r) {
     biais: w * Math.cos(th) + PIECE.hauteur * Math.sin(th) - w,
     poussiere: r.poussiere ? 0.02 : 0,
     zero: r.zero ? 0.02 : 0,
+    tordu: r.tordu ? 0.001 * r.h : 0,
     temperature: w - PIECE.largeur,
     sigma: 0.003 * (1 + 0.5 * (r.F - 1)) * (1 + r.h / 40)
   };
 }
-function decalage(e) { return e.inclinaison + e.biais + e.poussiere + e.zero + e.temperature; }
+function decalage(e) { return e.inclinaison + e.biais + e.poussiere + e.zero + e.tordu + e.temperature; }
 function lectureAvec(r, z) {
   const e = effets(r);
   return Math.round((PIECE.largeur + decalage(e) + e.sigma * z) * 100) / 100;
@@ -2494,6 +2513,7 @@ function nomReglages(r, aLaMain) {
   if (r.biais > 0) t.push('pièce de biais');
   if (r.poussiere) t.push('poussière');
   if (r.zero) t.push('zéro décalé');
+  if (r.tordu) t.push('becs tordus');
   if (r.temp > 20) t.push('pièce à ' + r.temp + ' °C');
   return t.length ? t.join(', ') : 'bon geste';
 }
@@ -2505,7 +2525,7 @@ function initMesurer() {
   let reg = Object.assign({}, BON_GESTE), series = [], derniere = null, occupe = false, montrerVraie = false, numero = 0;
   let repos = 0, glisse = null, message = '', ajout = null, arretVu = null;
   /* vu : état dessiné. Il glisse vers les réglages quand on les change (pièce, biais, force, poussière). */
-  const vu = { h: reg.h, F: reg.F, biais: reg.biais, pous: 0 };
+  const vu = { h: reg.h, F: reg.F, biais: reg.biais, pous: 0, tordu: 0 };
 
   /* Partie fixe : règle graduée et bec fixe */
   el('rect', { x: 14, y: 32, width: 494, height: 72, class: 'tr f-blanc' }, s);
@@ -2521,7 +2541,14 @@ function initMesurer() {
   el('polygon', { points: '62,32 78,32 78,8 74,8', class: 'tr f-brume' }, s);
 
   const gPiece = el('g', {}, s), gMob = el('g', { class: 'mobile' }, s);
-  el('polygon', { points: '168,104 222,104 222,152 180,284 168,284', class: 'tr f-brume' }, gMob);
+  /* Bec mobile : droit, ou tordu vers le bec fixe sous y = 120 (dessin exagéré) */
+  const TORDU_PX = 12, Y_PLI = 120;
+  const pli = function (y) { return vu.tordu * TORDU_PX * Math.max(0, y - Y_PLI) / (YB - Y_PLI); };
+  const becMob = el('polygon', { class: 'tr f-brume' }, gMob);
+  function dessinerBec() {
+    becMob.setAttribute('points', [[168, 104], [222, 104], [222, Y_PLI], [222 - pli(152), 152], [180 - pli(YB), YB], [168 - pli(YB), YB], [168, Y_PLI]]
+      .map(function (q) { return q[0].toFixed(2) + ',' + q[1]; }).join(' '));
+  }
   el('polygon', { points: '168,24 168,8 172,8 184,24', class: 'tr f-brume' }, gMob);
   el('rect', { x: 168, y: 22, width: 236, height: 92, rx: 6, class: 'tr f-blanc' }, gMob);
   el('rect', { x: 196, y: 40, width: 150, height: 52, rx: 3, class: 'tr f-brume' }, gMob);
@@ -2604,12 +2631,13 @@ function initMesurer() {
     const coins = [[LP / 2, -HP / 2], [LP / 2, HP / 2]].map(function (c) {
       return [cx + c[0] * Math.cos(th) + c[1] * Math.sin(th), yc - c[0] * Math.sin(th) + c[1] * Math.cos(th)];
     });
-    const xFace = Math.max.apply(null, coins.map(function (c) { return c[0] - (c[1] - YR) * tan; }));
+    dessinerBec();
+    const xFace = Math.max.apply(null, coins.map(function (c) { return c[0] - (c[1] - YR) * tan + pli(c[1]); }));
     gMob.setAttribute('transform', 'translate(' + (xFace - 168 + ouv).toFixed(2) + ' 0) rotate(' + (-phi).toFixed(2) + ' 168 ' + YR + ')');
 
     const valeur = o.valeur != null ? o.valeur : ouv > 0 ? Math.round((sansInclinaison() + ouv / PX_MM) * 100) / 100 : derniere;
     if (valeur != null) lcd(gLcd, valeur.toFixed(2), { x: 322, y: 48, k: 1 }); else vide(gLcd);
-    tZero.textContent = reg.zero ? 'zéro décalé' : '';
+    tZero.textContent = [reg.zero ? 'zéro décalé' : '', reg.tordu ? 'becs tordus' : ''].filter(Boolean).join(' · ');
     tForce.textContent = ouv > 0 ? 'becs ouverts' : 'serrage ' + nomForce(F);
     jauge.setAttribute('width', ouv > 0 ? 0 : (76 * (0.12 + 0.88 * (F - 1) / 3)).toFixed(1));
     vide(gFleche);
@@ -2619,8 +2647,8 @@ function initMesurer() {
 
   /* Le dessin rejoint les réglages : en douceur après un changement, d'un coup sinon */
   function versReglages(anime) {
-    const dep = { h: vu.h, F: vu.F, biais: vu.biais, pous: vu.pous };
-    const but = { h: reg.h, F: reg.F, biais: reg.biais, pous: reg.poussiere ? 1 : 0 };
+    const dep = { h: vu.h, F: vu.F, biais: vu.biais, pous: vu.pous, tordu: vu.tordu };
+    const but = { h: reg.h, F: reg.F, biais: reg.biais, pous: reg.poussiere ? 1 : 0, tordu: reg.tordu ? 1 : 0 };
     if (arretVu) arretVu();
     arretVu = animer(anime ? 340 : 0, function (p) {
       for (const k in but) vu[k] = melange(dep[k], but[k], p);
@@ -2684,6 +2712,7 @@ function initMesurer() {
       ligne(tb2, ['Pièce de biais', val(e.biais)]);
       ligne(tb2, ['Poussière sur un bec', val(e.poussiere)]);
       ligne(tb2, ['Zéro décalé', val(e.zero)]);
+      ligne(tb2, ['Becs tordus : pied à coulisse tombé', val(e.tordu)]);
       ligne(tb2, ['Température de la pièce', val(e.temperature)]);
       ligne(tb2, ['Dispersion du geste : écart-type simulé', ['± ' + nb(e.sigma, 3) + ' mm']]);
       ligne(tf2, ['Décalage total des valeurs lues', val(decalage(e))]);
@@ -2781,17 +2810,17 @@ function initMesurer() {
   gMob.addEventListener('pointercancel', finGlisse);
 
   /* Réglages */
-  const champs = { h: $('#rg-h'), F: $('#rg-f'), biais: $('#rg-biais'), temp: $('#rg-temp'), poussiere: $('#ck-poussiere'), zero: $('#ck-zero') };
+  const champs = { h: $('#rg-h'), F: $('#rg-f'), biais: $('#rg-biais'), temp: $('#rg-temp'), poussiere: $('#ck-poussiere'), zero: $('#ck-zero'), tordu: $('#ck-tordu') };
   function afficherReglages() {
     champs.h.value = reg.h; champs.F.value = reg.F; champs.biais.value = reg.biais; champs.temp.value = reg.temp;
-    champs.poussiere.checked = reg.poussiere; champs.zero.checked = reg.zero;
+    champs.poussiere.checked = reg.poussiere; champs.zero.checked = reg.zero; champs.tordu.checked = reg.tordu;
     ecrire('#out-h', 'À ' + reg.h + ' mm de la règle' + (reg.h === 5 ? ' : fond des becs' : reg.h === 40 ? ' : bout des becs' : ''));
     ecrire('#out-f', 'Serrage ' + nomForce(reg.F) + (reg.F === 1 ? ' et régulier' : ''));
     ecrire('#out-biais', reg.biais === 0 ? 'Pièce droite' : 'Pièce de biais de ' + nb(reg.biais, 2) + '°');
     ecrire('#out-temp', reg.temp + ' °C' + (reg.temp === 20 ? ' : température de référence' : ''));
   }
   function lireReglages() {
-    reg = { h: Number(champs.h.value), F: Number(champs.F.value), biais: Number(champs.biais.value), temp: Number(champs.temp.value), poussiere: champs.poussiere.checked, zero: champs.zero.checked };
+    reg = { h: Number(champs.h.value), F: Number(champs.F.value), biais: Number(champs.biais.value), temp: Number(champs.temp.value), poussiere: champs.poussiere.checked, zero: champs.zero.checked, tordu: champs.tordu.checked };
     message = ''; repos = 0;
     afficherReglages(); versReglages(true); rendre();
   }
@@ -2799,7 +2828,7 @@ function initMesurer() {
   Object.keys(champs).forEach(function (k) {
     champs[k].addEventListener(champs[k].type === 'checkbox' ? 'change' : 'input', function () { if (!occupe) lireReglages(); else afficherReglages(); });
   });
-  const PREPARATIONS = { bon: {}, bout: { h: 40, F: 3 }, boutLeger: { h: 40 }, poussiere: { poussiere: true } };
+  const PREPARATIONS = { bon: {}, bout: { h: 40, F: 3 }, boutLeger: { h: 40 }, poussiere: { poussiere: true }, tordu: { tordu: true }, torduBout: { tordu: true, h: 40 } };
   $$('[data-prep]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (occupe) return;
@@ -2869,8 +2898,8 @@ function initJustesse() {
     const b = bilan();
     const bande = el('rect', { x: (X(b.min) - 8).toFixed(1), y: yA - 58, width: (X(b.max) - X(b.min) + 16).toFixed(1), height: 58, rx: 3, class: 'or-zone' }, s);
     if (anime === true) animerClasse(bande, 'a-fondu', tFin);
-    el('line', { x1: X(REF).toFixed(1), y1: 22, x2: X(REF).toFixed(1), y2: yA, class: 'tr-tirets' }, s);
-    el('text', { x: borne(X(REF), x0 + 78, x1 - 78).toFixed(1), y: 14, class: 'txt-fort halo', 'text-anchor': 'middle' }, s, 'cale étalon : 20,000 mm');
+    el('line', { x1: X(REF).toFixed(1), y1: 22, x2: X(REF).toFixed(1), y2: yA, class: 'tr-vrai' }, s);
+    el('text', { x: borne(X(REF), x0 + 78, x1 - 78).toFixed(1), y: 14, class: 'txt-fort txt-vert halo', 'text-anchor': 'middle' }, s, 'cale étalon : 20,000 mm');
     const compte = {}, piles = {};
     valeurs.forEach(function (v) { compte[v] = (compte[v] || 0) + 1; });
     valeurs.forEach(function (v, i) {
@@ -3493,54 +3522,191 @@ function initDecider() {
 
 
 /* ================= Onglet 8 : S'entraîner ================= */
+/* Questions classées par fiche de la théorie (f : id de la fiche) */
+const PARTIES = [
+  { f: 'th-mesurer', n: 1, titre: 'Mesurer : les mots de base' },
+  { f: 'th-erreur', n: 2, titre: 'L’erreur de mesure' },
+  { f: 'th-justesse', n: 3, titre: 'Justesse, fidélité, exactitude' },
+  { f: 'th-resolution', n: 4, titre: 'Résolution et EMT' },
+  { f: 'th-incertitude', n: 5, titre: 'L’incertitude de mesure' },
+  { f: 'th-calcul', n: 6, titre: 'Calculer une incertitude (CFC)' },
+  { f: 'th-ecrire', n: 7, titre: 'Écrire un résultat' },
+  { f: 'th-etalonnage', n: 8, titre: 'Étalonnage et vérification' },
+  { f: 'th-decider', n: 9, titre: 'Décider et choisir l’instrument' }
+];
 const QUESTIONS = [
-  { q: 'Vous mesurez 5 fois la même pièce : 20,01 ; 20,00 ; 20,01 ; 20,02 ; 20,01 mm. Que montrent ces valeurs ?',
-    r: ['Le pied à coulisse est défectueux.', 'Les mesures répétées se dispersent : situation normale.', 'La pièce change de largeur entre deux mesures.'], juste: 1,
-    e: 'Des mesures répétées se dispersent toujours un peu. L’étendue vaut ici 0,02 mm.' },
-  { q: 'Un pied à coulisse numérique affiche au 0,01 mm. Que vaut son incertitude ?',
-    r: ['0,01 mm, comme la résolution.', '0 mm : l’affichage numérique est exact.', 'Une autre valeur, par exemple ± 0,02 mm.'], juste: 2,
-    e: 'La résolution est le pas de l’afficheur. L’incertitude réunit toutes les causes de doute : ± 0,02 mm pour cet instrument.' },
-  { q: 'Résultat annoncé : 12,40 ± 0,02 mm. Où se trouve très probablement la valeur vraie ?',
+  /* 1 · Mesurer : les mots de base */
+  { f: 'th-mesurer', q: 'Vous devez mesurer la largeur d’un maillon, à 20 °C. Comment s’appelle cette grandeur ?',
+    r: ['Le mesurande.', 'La valeur mesurée.', 'La tolérance.'], juste: 0,
+    e: 'Le mesurande est la grandeur que l’on veut mesurer. La valeur mesurée est ce que donne la mesure.' },
+  { f: 'th-mesurer', q: 'Pourquoi la valeur vraie reste-t-elle inconnue ?',
+    r: ['Parce que l’instrument est mal réglé.', 'Parce que chaque mesure comporte un doute : elle s’en approche seulement.', 'Parce que le plan ne l’indique pas.'], juste: 1,
+    e: 'Même avec un bon instrument et un bon geste, il reste un doute. La valeur vraie se trouve très probablement dans la zone d’incertitude.' },
+  { f: 'th-mesurer', q: 'Lequel de ces écrits est un résultat de mesure complet ?',
+    r: ['14,26 mm', '14,26 ± 0,02', '14,26 mm ± 0,02 mm'], juste: 2,
+    e: 'Un résultat complet donne la valeur mesurée, son incertitude et l’unité.' },
+  { f: 'th-mesurer', q: 'Résultat annoncé : 12,40 ± 0,02 mm. Où se trouve très probablement la valeur vraie ?',
     r: ['Exactement à 12,40 mm.', 'Entre 12,38 et 12,42 mm.', 'Entre 12,40 et 12,42 mm.'], juste: 1,
     e: 'La zone du résultat va de 12,40 − 0,02 mm à 12,40 + 0,02 mm.' },
-  { q: 'Dix mesures sont groupées autour de 20,03 mm. Un étalon montre que la pièce mesure 20,00 mm. Quelle erreur domine ?',
+  /* 2 · L'erreur de mesure */
+  { f: 'th-erreur', q: 'Dix mesures sont groupées autour de 20,03 mm. Un étalon montre que la pièce mesure 20,00 mm. Quelle erreur domine ?',
     r: ['L’erreur systématique.', 'L’erreur aléatoire.', 'L’erreur de lecture.'], juste: 0,
     e: 'Les valeurs sont groupées et décalées de 0,03 mm : erreur systématique. L’étalon révèle ce décalage.' },
-  { q: 'Quel geste réduit l’erreur due à l’inclinaison du bec mobile ?',
+  { f: 'th-erreur', q: 'Cale étalon de 20,000 mm. Moyenne de 10 valeurs lues : 20,020 mm. Que vaut le biais ?',
+    r: ['+ 0,020 mm', '− 0,020 mm', '0,010 mm'], juste: 0,
+    e: 'Biais = moyenne des valeurs lues − valeur de l’étalon = 20,020 − 20,000 = + 0,020 mm.' },
+  { f: 'th-erreur', q: 'Biais connu de l’instrument : + 0,02 mm. Valeur lue : 15,34 mm. Quelle est la valeur corrigée ?',
+    r: ['15,36 mm', '15,32 mm', '15,34 mm'], juste: 1,
+    e: 'Valeur corrigée = valeur lue − biais = 15,34 − 0,02 = 15,32 mm.' },
+  { f: 'th-erreur', q: 'L’afficheur indique 15,21 mm. Un élève note 12,51 mm. Est-ce une erreur de mesure ?',
+    r: ['Oui, une erreur aléatoire.', 'Oui, une erreur systématique.', 'Non, c’est une faute de l’opérateur.'], juste: 2,
+    e: 'Une erreur de mesure est un écart chiffré par rapport à une référence. Une inversion de chiffres est une faute : elle se corrige en relisant.' },
+  /* 3 · Justesse, fidélité, exactitude */
+  { f: 'th-justesse', q: 'Vous mesurez 5 fois la même pièce : 20,01 ; 20,00 ; 20,01 ; 20,02 ; 20,01 mm. Que montrent ces valeurs ?',
+    r: ['Le pied à coulisse est défectueux.', 'Les mesures répétées se dispersent : situation normale.', 'La pièce change de largeur entre deux mesures.'], juste: 1,
+    e: 'Des mesures répétées se dispersent toujours un peu. L’étendue vaut ici 0,02 mm.' },
+  { f: 'th-justesse', q: 'Dix valeurs lues sur une cale étalon sont très proches les unes des autres, mais toutes décalées de + 0,04 mm. Comment qualifier l’instrument ?',
+    r: ['Juste et fidèle.', 'Fidèle, peu juste.', 'Juste, peu fidèle.'], juste: 1,
+    e: 'Valeurs groupées : bonne fidélité. Moyenne décalée de la valeur de l’étalon : justesse faible.' },
+  { f: 'th-justesse', q: 'Quel nombre chiffre la fidélité d’une série de mesures ?',
+    r: ['L’écart-type des mesures.', 'Le biais.', 'La résolution.'], juste: 0,
+    e: 'L’écart-type chiffre la fidélité. Le biais chiffre le défaut de justesse.' },
+  { f: 'th-justesse', q: 'Le même opérateur mesure 10 fois la même pièce, avec le même instrument, au même poste, en 5 minutes. Quelle fidélité observe-t-il ?',
+    r: ['La répétabilité.', 'La reproductibilité.', 'La justesse.'], juste: 0,
+    e: 'Mêmes opérateur, instrument et lieu, sur une courte durée : répétabilité. Avec des opérateurs ou des instruments différents : reproductibilité.' },
+  /* 4 · Résolution et EMT */
+  { f: 'th-resolution', q: 'Un pied à coulisse numérique affiche au 0,01 mm. Que vaut son incertitude ?',
+    r: ['0,01 mm, comme la résolution.', '0 mm : l’affichage numérique est exact.', 'Une autre valeur, par exemple ± 0,02 mm.'], juste: 2,
+    e: 'La résolution est le pas de l’afficheur. L’incertitude réunit toutes les causes de doute : ± 0,02 mm pour cet instrument.' },
+  { f: 'th-resolution', q: 'L’afficheur passe de 20,00 mm à 20,01 mm, puis à 20,02 mm. Que vaut sa résolution ?',
+    r: ['0,01 mm', '0,1 mm', '0,02 mm'], juste: 0,
+    e: 'La résolution d’un afficheur est le plus petit écart entre deux valeurs affichées : ici 0,01 mm.' },
+  { f: 'th-resolution', q: 'D’après le tableau du cours, quel instrument a la plus petite résolution ?',
+    r: ['Le pied à coulisse : 0,01 mm.', 'Le micromètre : 0,001 mm.', 'Les deux ont la même résolution.'], juste: 1,
+    e: 'Le micromètre se lit au millième de millimètre : 0,001 mm.' },
+  { f: 'th-resolution', q: 'À quoi s’applique l’erreur maximale tolérée (EMT) ?',
+    r: ['À l’instrument de mesure.', 'À la pièce mesurée.', 'À l’opérateur.'], juste: 0,
+    e: 'L’EMT concerne l’instrument. La tolérance concerne la pièce.' },
+  /* 5 · L'incertitude de mesure */
+  { f: 'th-incertitude', q: 'Dans le résultat 20,01 mm ± 0,02 mm, que représente 0,02 mm ?',
+    r: ['La résolution de l’afficheur.', 'L’incertitude élargie U : la demi-largeur de la zone du résultat.', 'L’erreur de la mesure.'], juste: 1,
+    e: 'U donne la demi-largeur de la zone du résultat : de 19,99 à 20,03 mm.' },
+  { f: 'th-incertitude', q: 'La pièce sort de la machine à 30 °C. Dans quel M des 5M classez-vous cette cause de doute ?',
+    r: ['Milieu.', 'Matière.', 'Méthode.'], juste: 0,
+    e: 'La température fait partie du Milieu. Une pièce chaude est plus longue qu’à 20 °C.' },
+  { f: 'th-incertitude', q: 'Un pied à coulisse est tombé : ses becs sont tordus. Dans quel M classez-vous cette cause ?',
+    r: ['Main-d’œuvre.', 'Machine.', 'Milieu.'], juste: 1,
+    e: 'L’état de l’instrument, son usure et ses défauts font partie de la Machine.' },
+  { f: 'th-incertitude', q: 'Quel geste réduit l’erreur due à l’inclinaison du bec mobile ?',
     r: ['Placer la pièce au bout des becs.', 'Serrer plus fort.', 'Placer la pièce près de la règle et serrer légèrement.'], juste: 2,
     e: 'Près de la règle, l’inclinaison du bec mobile fausse peu la mesure. Un serrage léger limite cette inclinaison.' },
-  { q: 'Tolérance : 20,00 ± 0,05 mm. Incertitude : U = 0,02 mm. Vous mesurez 19,96 mm. Quelle est la décision ?',
-    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 1,
-    e: 'La zone du résultat va de 19,94 à 19,98 mm. Elle chevauche la limite de 19,95 mm : résultat douteux.' },
-  { q: 'Cote : 8,00 ± 0,03 mm. Avec la règle du cours U ≤ IT / 3, quelle incertitude maximale est admise ?',
-    r: ['0,01 mm.', '0,02 mm.', '0,03 mm.'], juste: 1,
-    e: 'IT = 8,03 − 7,97 = 0,06 mm. U ≤ 0,06 / 3 = 0,02 mm.' },
-  { q: 'Que relève un étalonnage ?',
+  { f: 'th-incertitude', q: 'Pourquoi nettoyer les becs et la pièce avant de mesurer ?',
+    r: ['Une poussière ajoute son épaisseur à la valeur lue.', 'Une poussière change la résolution de l’afficheur.', 'Une poussière refroidit la pièce.'], juste: 0,
+    e: 'La poussière se place entre le bec et la pièce. Son épaisseur s’ajoute à la valeur lue.' },
+  /* 6 · Calculer une incertitude élargie (CFC) */
+  { f: 'th-calcul', q: 'Un certificat d’étalonnage donne l’incertitude d’un instrument. Quel type d’évaluation utilisez-vous ?',
+    r: ['Type A : calcul sur des mesures répétées.', 'Type B : une autre source que vos mesures.', 'Aucune : le certificat suffit.'], juste: 1,
+    e: 'Certificat, donnée du fabricant, résolution, expérience : évaluation de type B.' },
+  { f: 'th-calcul', q: 'Afficheur de pas q = 0,01 mm. Que vaut l’incertitude-type due à la résolution ?',
+    r: ['0,01 mm', 'Environ 0,003 mm', '0,005 mm'], juste: 1,
+    e: 'u = q / √12 = 0,29 × 0,01 mm ≈ 0,003 mm.' },
+  { f: 'th-calcul', q: 'Deux causes de doute indépendantes : u1 = 0,003 mm et u2 = 0,004 mm. Que vaut uc ?',
+    r: ['0,007 mm', '0,005 mm', '0,0035 mm'], juste: 1,
+    e: 'uc = √(0,003² + 0,004²) = √0,000025 = 0,005 mm. On n’additionne pas les u directement.' },
+  { f: 'th-calcul', q: 'uc = 0,005 mm. Avec k = 2, que vaut l’incertitude élargie U ?',
+    r: ['0,010 mm', '0,0025 mm', '0,005 mm'], juste: 0,
+    e: 'U = k × uc = 2 × 0,005 = 0,010 mm. Niveau de confiance d’environ 95 %.' },
+  /* 7 · Écrire un résultat */
+  { f: 'th-ecrire', q: 'Moyenne calculée : 8,4567 mm. Incertitude : U = 0,02 mm. Comment écrivez-vous le résultat ?',
+    r: ['8,4567 mm ± 0,02 mm', '8,46 mm ± 0,02 mm', '8,5 mm ± 0,02 mm'], juste: 1,
+    e: 'Arrondissez la valeur mesurée au même rang décimal que U : le centième.' },
+  { f: 'th-ecrire', q: 'Quel écrit respecte les règles du cours ?',
+    r: ['12,3456 mm ± 0,02 mm', '12,35 mm ± 0,02 mm', '12,35 mm ± 0,0213 mm'], juste: 1,
+    e: 'U garde deux chiffres significatifs au plus. La valeur mesurée s’arrondit au même rang décimal que U.' },
+  { f: 'th-ecrire', q: 'U = 0,005 mm. À quel rang décimal arrondissez-vous la valeur mesurée ?',
+    r: ['Au centième de millimètre.', 'Au millième de millimètre.', 'Au dixième de millimètre.'], juste: 1,
+    e: 'U s’arrête au millième de millimètre : la valeur mesurée aussi. Exemple : 3,142 mm ± 0,005 mm.' },
+  { f: 'th-ecrire', q: 'Approfondissement CFC : quelle information ajoutez-vous au résultat ?',
+    r: ['Le facteur d’élargissement, par exemple k = 2.', 'La résolution de l’instrument.', 'Le nombre de pièces du lot.'], juste: 0,
+    e: 'Le facteur k indique comment U a été obtenu à partir de uc.' },
+  /* 8 · Étalon, étalonnage, vérification, ajustage */
+  { f: 'th-etalonnage', q: 'Que relève un étalonnage ?',
     r: ['Le réglage du zéro de l’instrument.', 'Les erreurs de l’instrument, par comparaison avec des étalons.', 'La tolérance de la pièce.'], juste: 1,
     e: 'L’étalonnage compare les valeurs lues aux valeurs des étalons et relève les erreurs. Le réglage du zéro est un ajustage.' },
-  { q: 'Cale étalon de 50,000 mm. Valeur lue : 50,03 mm. Quelle est l’erreur du pied à coulisse à cette longueur ?',
-    r: ['+ 0,03 mm.', '− 0,03 mm.', '0,00 mm.'], juste: 0,
+  { f: 'th-etalonnage', q: 'Cale étalon de 50,000 mm. Valeur lue : 50,03 mm. Quelle est l’erreur du pied à coulisse à cette longueur ?',
+    r: ['+ 0,03 mm', '− 0,03 mm', '0,00 mm'], juste: 0,
     e: 'Erreur = valeur lue − valeur de l’étalon = 50,03 − 50,00 = + 0,03 mm.' },
-  { q: 'Pourquoi nettoyer les becs et la pièce avant de mesurer ?',
-    r: ['Une poussière ajoute son épaisseur à la valeur lue.', 'Une poussière change la résolution de l’afficheur.', 'Une poussière refroidit la pièce.'], juste: 0,
-    e: 'La poussière se place entre le bec et la pièce. Son épaisseur s’ajoute à la valeur lue.' }
+  { f: 'th-etalonnage', q: 'Le technicien règle le zéro du pied à coulisse. Comment s’appelle cette opération ?',
+    r: ['Un ajustage.', 'Une vérification.', 'Un étalonnage.'], juste: 0,
+    e: 'Régler l’instrument est un ajustage. Un nouvel étalonnage suit l’ajustage.' },
+  { f: 'th-etalonnage', q: 'EMT : ± 0,03 mm. Erreur relevée : + 0,01 mm. U = 0,01 mm. Le pied à coulisse est-il conforme ?',
+    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 0,
+    e: '|erreur| + U = 0,01 + 0,01 = 0,02 mm. 0,02 ≤ 0,03 : conforme.' },
+  { f: 'th-etalonnage', q: 'EMT : ± 0,03 mm. Erreur relevée : − 0,05 mm. U = 0,01 mm. Le pied à coulisse est-il conforme ?',
+    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 2,
+    e: '|erreur| − U = 0,05 − 0,01 = 0,04 mm. 0,04 > 0,03 : non conforme. Isolez l’instrument.' },
+  /* 9 · Décider et choisir l'instrument */
+  { f: 'th-decider', q: 'Tolérance : 20,00 ± 0,05 mm. Incertitude : U = 0,02 mm. Vous mesurez 20,02 mm. Quelle est la décision ?',
+    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 0,
+    e: 'La zone du résultat va de 20,00 à 20,04 mm. Elle se trouve entièrement dans la tolérance, de 19,95 à 20,05 mm.' },
+  { f: 'th-decider', q: 'Tolérance : 20,00 ± 0,05 mm. Incertitude : U = 0,02 mm. Vous mesurez 19,96 mm. Quelle est la décision ?',
+    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 1,
+    e: 'La zone du résultat va de 19,94 à 19,98 mm. Elle chevauche la limite de 19,95 mm : résultat douteux.' },
+  { f: 'th-decider', q: 'Tolérance : 20,00 ± 0,05 mm. Incertitude : U = 0,02 mm. Vous mesurez 20,08 mm. Quelle est la décision ?',
+    r: ['Conforme.', 'Douteux.', 'Non conforme.'], juste: 2,
+    e: 'La zone du résultat va de 20,06 à 20,10 mm. Elle se trouve entièrement au-dessus de 20,05 mm.' },
+  { f: 'th-decider', q: 'Cote : 8,00 ± 0,03 mm. Avec la règle du cours U ≤ IT / 3, quelle incertitude maximale est admise ?',
+    r: ['0,01 mm', '0,02 mm', '0,03 mm'], juste: 1,
+    e: 'IT = 8,03 − 7,97 = 0,06 mm. U ≤ 0,06 / 3 = 0,02 mm.' },
+  { f: 'th-decider', q: 'Le résultat est douteux. Que faites-vous d’abord ?',
+    r: ['Je déclare la pièce conforme.', 'Je mesure de nouveau avec un instrument d’incertitude plus petite.', 'Je change la tolérance du plan.'], juste: 1,
+    e: 'Une incertitude plus petite réduit la zone de doute. Sinon, appliquez la règle fixée par l’entreprise.' }
 ];
+const NB_TEST_GENERAL = 10;
 
 function initQuiz() {
-  const zone = $('#quiz');
-  let i = 0, score = 0;
+  const zone = $('#quiz'), choix = $('#choix-quiz');
+  let liste = [], i = 0, score = 0, partie = null, rates = [];
   const creer = function (balise, classe, texte) {
     const n = document.createElement(balise);
     if (classe) n.className = classe;
     if (texte != null) n.textContent = texte;
     return n;
   };
+  const partieDe = function (f) { return PARTIES.find(function (p) { return p.f === f; }); };
+  /* Test général : une question tirée dans chaque partie, puis des questions au hasard jusqu'à 10 */
+  function tirage() {
+    const reste = QUESTIONS.slice(), choisies = [];
+    const prendre = function (q) { choisies.push(q); reste.splice(reste.indexOf(q), 1); };
+    PARTIES.forEach(function (p) {
+      const l = reste.filter(function (q) { return q.f === p.f; });
+      prendre(l[Math.floor(Math.random() * l.length)]);
+    });
+    while (choisies.length < NB_TEST_GENERAL) prendre(reste[Math.floor(Math.random() * reste.length)]);
+    return choisies.sort(function (a, b) { return QUESTIONS.indexOf(a) - QUESTIONS.indexOf(b); });
+  }
+  function demarrer(f) {
+    partie = f;
+    liste = f ? QUESTIONS.filter(function (q) { return q.f === f; }) : tirage();
+    i = 0; score = 0; rates = [];
+    Array.from(choix.children).forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.partie || null) === f)); });
+    question();
+  }
+  const boutonsChoix = [{ f: null, t: 'Test général : ' + NB_TEST_GENERAL + ' questions' }].concat(PARTIES.map(function (p) { return { f: p.f, t: p.n + ' · ' + p.titre }; }));
+  boutonsChoix.forEach(function (c) {
+    const b = creer('button', '', c.t);
+    b.type = 'button';
+    if (c.f) b.dataset.partie = c.f;
+    b.addEventListener('click', function () { demarrer(c.f); zone.querySelector('button') && zone.querySelector('.options button').focus(); });
+    choix.appendChild(b);
+  });
   function question() {
     vide(zone);
-    const Q = QUESTIONS[i];
-    zone.appendChild(creer('p', 'quiz__avance', 'Question ' + (i + 1) + ' sur ' + QUESTIONS.length));
+    const Q = liste[i], P = partieDe(Q.f);
+    zone.appendChild(creer('p', 'quiz__avance', (partie ? 'Partie ' + P.n + ' · ' : 'Test général · ') + 'Question ' + (i + 1) + ' sur ' + liste.length));
+    if (!partie) zone.appendChild(creer('p', 'quiz__fiche', 'Fiche ' + P.n + ' · ' + P.titre));
     zone.appendChild(creer('p', 'quiz__question', Q.q));
-    const liste = creer('div', 'options');
+    const opts = creer('div', 'options');
     const retour = creer('p', 'retour');
     retour.setAttribute('aria-live', 'polite');
     const suite = creer('div', 'actions');
@@ -3551,42 +3717,48 @@ function initQuiz() {
       b.appendChild(creer('span', '', texte));
       b.addEventListener('click', function () {
         const ok = k === Q.juste;
-        if (ok) score++;
-        Array.from(liste.children).forEach(function (x, j) {
+        if (ok) score++; else if (rates.indexOf(Q.f) < 0) rates.push(Q.f);
+        Array.from(opts.children).forEach(function (x, j) {
           x.disabled = true;
           if (j === Q.juste) { x.classList.add('est-juste'); x.firstChild.textContent = 'Juste'; }
           else if (j === k) { x.classList.add('est-faux'); x.firstChild.textContent = 'Faux'; }
         });
         retour.textContent = (ok ? 'Juste. ' : 'Faux. ') + Q.e;
         animerClasse(retour, 'a-fondu');
-        const dernier = i === QUESTIONS.length - 1;
+        const dernier = i === liste.length - 1;
         const nx = creer('button', 'ehg-btn', dernier ? 'Afficher le résultat' : 'Question suivante');
         nx.type = 'button';
         nx.addEventListener('click', function () { if (dernier) bilan(); else { i++; question(); } });
         suite.appendChild(nx);
         nx.focus();
       });
-      liste.appendChild(b);
+      opts.appendChild(b);
     });
-    zone.appendChild(liste); zone.appendChild(retour); zone.appendChild(suite);
+    zone.appendChild(opts); zone.appendChild(retour); zone.appendChild(suite);
   }
   function bilan() {
     vide(zone);
-    zone.appendChild(creer('p', 'quiz__avance', 'Résultat'));
-    zone.appendChild(creer('p', 'quiz__question', score + ' ' + (score > 1 ? 'réponses justes' : 'réponse juste') + ' sur ' + QUESTIONS.length + '.'));
-    zone.appendChild(creer('p', '', score === QUESTIONS.length
-      ? 'Toutes vos réponses sont justes.'
-      : 'Relisez la théorie pour les questions manquées, puis recommencez. Bouton « Théorie », en haut de la page.'));
+    const P = partie ? partieDe(partie) : null;
+    zone.appendChild(creer('p', 'quiz__avance', P ? 'Partie ' + P.n + ' · Résultat' : 'Test général · Résultat'));
+    zone.appendChild(creer('p', 'quiz__question', score + ' ' + (score > 1 ? 'réponses justes' : 'réponse juste') + ' sur ' + liste.length + '.'));
+    zone.appendChild(creer('p', '', score === liste.length
+      ? 'Toutes vos réponses sont justes. Choisissez une autre partie.'
+      : 'Relisez la fiche des questions manquées, puis recommencez.'));
     const suite = creer('div', 'actions');
-    const b = creer('button', 'ehg-btn', 'Recommencer');
+    rates.forEach(function (f) {
+      const q = partieDe(f), b = creer('button', 'ehg-btn ehg-btn--secondaire', 'Relire la fiche ' + q.n + ' · ' + q.titre);
+      b.type = 'button';
+      b.addEventListener('click', function () { allerFiche(f); });
+      suite.appendChild(b);
+    });
+    const b = creer('button', 'ehg-btn', partie ? 'Recommencer la partie' : 'Nouveau test général');
     b.type = 'button';
-    b.addEventListener('click', function () { i = 0; score = 0; question(); });
+    b.addEventListener('click', function () { demarrer(partie); });
     suite.appendChild(b); zone.appendChild(suite);
     b.focus();
   }
-  question();
+  demarrer(null);
 }
-
 
 /* ================= Théorie (bouton en haut de page) ================= */
 
@@ -3616,8 +3788,8 @@ function figErreur() {
   const s = $('#th-fig-erreur'), W = largeurDe(s, 290, 640);
   cadre(s, W, 168); vide(s);
   const x0 = 18, L = W - 36, yA = 116, xR = x0 + 0.2 * L, xM = x0 + 0.6 * L, xV = x0 + 0.8 * L;
-  el('line', { x1: xR, y1: 22, x2: xR, y2: yA + 8, class: 'tr-tirets' }, s);
-  el('text', { x: borne(xR, 62, W - 62), y: 14, class: 'txt-fort', 'text-anchor': 'middle' }, s, 'valeur de référence');
+  el('line', { x1: xR, y1: 22, x2: xR, y2: yA + 8, class: 'tr-vrai' }, s);
+  el('text', { x: borne(xR, 62, W - 62), y: 14, class: 'txt-fort txt-vert', 'text-anchor': 'middle' }, s, 'valeur de référence');
   el('line', { x1: xM, y1: 46, x2: xM, y2: yA - 10, class: 'rappel' }, s);
   el('line', { x1: xV, y1: 46, x2: xV, y2: yA - 8, class: 'rappel' }, s);
   fleche(s, x0, yA, x0 + L + 8, yA, 'cote');
@@ -3652,10 +3824,11 @@ function figCibles() {
     const cx = (i % cols + 0.5) * cw, cy = Math.floor(i / cols) * hCase + r + 8;
     const g = el('g', {}, s), gx = cx + c.dx * r, gy = cy + c.dy * r;
     [1, 0.66, 0.33].forEach(function (k) { el('circle', { cx: cx, cy: cy, r: r * k, class: 'tr-fin' }, g); });
+    el('circle', { cx: cx, cy: cy, r: r * 0.16, class: 'anneau-cible--centre' }, g);
     el('path', { d: 'M' + (cx - r - 4) + ' ' + cy + ' h' + (2 * r + 8) + ' M' + cx + ' ' + (cy - r - 4) + ' v' + (2 * r + 8), class: 'base' }, g);
     el('circle', { cx: gx, cy: gy, r: c.e * r * 1.35 + 5, class: 'or-zone', 'fill-opacity': 0.8 }, g);
     if (c.dx) fleche(g, cx, cy, gx - c.dx * 7, gy - c.dy * 7, 'cote-rouge');
-    el('circle', { cx: cx, cy: cy, r: 2.6, class: 'pt' }, g);
+    el('circle', { cx: cx, cy: cy, r: 3, class: 'f-vert' }, g);
     P.forEach(function (p) { el('circle', { cx: gx + p[0] * c.e * r, cy: gy + p[1] * c.e * r, r: 2.9, class: 'pt-pos', 'stroke-width': 1 }, g); });
     el('text', { x: cx, y: cy + r + 22, class: 'txt-fort', 'text-anchor': 'middle' }, g, c.titre);
     el('text', { x: cx, y: cy + r + 38, class: 'txt-pt ' + (c.dx ? 'txt-rouge' : ''), 'text-anchor': 'middle' }, g, c.l1);
