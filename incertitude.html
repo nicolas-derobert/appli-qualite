@@ -485,6 +485,18 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
 .releve .releve__defile{margin:0;padding:0}
 @media (max-width:40rem){.releve__corps{padding:0 .6rem .75rem}.releve .ehg-tableau thead th{letter-spacing:.03em}}
 
+/* Encadré « Pied à coulisse numérique » : une information par ligne */
+.fiche-inst dl{margin:.35rem 0 0;display:flex;flex-direction:column}
+.fiche-inst dl > div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:baseline;gap:.25rem 1rem;padding:.45rem 0;border-top:1px solid var(--ehg-perle)}
+.fiche-inst dt{font-family:var(--ehg-font-titre);font-weight:500;font-size:.9375rem;color:var(--ehg-graphite)}
+.fiche-inst dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .75rem;font-weight:400}
+.fiche-inst dd strong{font-family:var(--ehg-font-serif);font-weight:400;font-size:1.375rem;line-height:1.1;font-variant-numeric:lining-nums;white-space:nowrap}
+.fiche-inst dd span{font-size:.9375rem;color:var(--ehg-graphite)}
+.fiche-inst__or dd strong{color:var(--ehg-or-fonce)}
+.fiche-inst dd span{line-height:1.35}
+@media (max-width:40rem){.fiche-inst dl > div{grid-template-columns:6.25rem minmax(0,1fr);gap:.2rem .6rem}}
+@media (max-width:22.5rem){.fiche-inst dl > div{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -710,17 +722,21 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
           <p class="lecture" id="lu-noe" aria-live="polite"></p>
         </div>
       </div>
-      <p class="consigne"><strong>Réglez</strong> la cote réelle de la pièce. <strong>Relevez</strong> la valeur affichée.</p>
-      <div class="cadre-svg"><svg id="sc-resolution" role="img" aria-label="Axe gradué au centième de millimètre avec la cote réelle, la valeur affichée et la zone d’incertitude."></svg></div>
+      <p class="consigne"><strong>Réglez</strong> la cote réelle (valeur vraie) de la pièce. <strong>Relevez</strong> la valeur affichée.</p>
+      <div class="cadre-svg"><svg id="sc-resolution" role="img" aria-label="Axe gradué au centième de millimètre avec la cote réelle (valeur vraie), la valeur affichée et la zone d’incertitude."></svg></div>
       <div class="reglage">
-        <div class="reglage__tete"><label for="rg-cote">Cote réelle de la pièce</label><output id="out-cote" for="rg-cote">20,013 mm</output></div>
+        <div class="reglage__tete"><label for="rg-cote">Cote réelle (valeur vraie) de la pièce</label><output id="out-cote" for="rg-cote">20,013 mm</output></div>
         <input type="range" id="rg-cote" min="20000" max="20020" step="1" value="20013">
       </div>
-      <div class="actions">
-        <button type="button" class="ehg-btn ehg-btn--secondaire" id="btn-balayage" aria-pressed="false">Animer la cote</button>
-      </div>
       <p class="lecture" id="lu-resolution" aria-live="polite"></p>
-      <p class="idee"><span class="idee__num">Pied à coulisse numérique</span>Résolution : 0,01 mm. Incertitude : ± 0,02 mm. La zone d’incertitude couvre 4 pas de l’afficheur.</p>
+      <div class="idee fiche-inst">
+        <span class="idee__num">Pied à coulisse numérique</span>
+        <dl>
+          <div><dt>Résolution</dt><dd><strong>0,01 mm</strong><span>le pas de l’afficheur</span></dd></div>
+          <div class="fiche-inst__or"><dt>Incertitude</dt><dd><strong>± 0,02 mm</strong><span>une zone de 0,04 mm de large</span></dd></div>
+          <div><dt>À retenir</dt><dd><strong>4 pas</strong><span>la zone d’incertitude couvre 4 pas de l’afficheur</span></dd></div>
+        </dl>
+      </div>
       <p class="note">Valeurs du cours pour un pied à coulisse numérique. Situation et plan fictifs.</p>
     </div>
 
@@ -1310,7 +1326,7 @@ button,input,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-col
   <footer class="pied">
     <div class="pied__ligne">
       <span>École d’Horlogerie de Genève – CFPT · PO+TH · Qualité et métrologie</span>
-      <span>Version 2.1 · décembre 2026</span>
+      <span>Version 2.4 · décembre 2026</span>
     </div>
     <details>
       <summary>Sources et éléments fictifs</summary>
@@ -2397,8 +2413,8 @@ function initPlan() {
 
 function affichage(um) { return Math.floor((um + 5) / 10) * 10; }
 function initResolution() {
-  const s = $('#sc-resolution'), rg = $('#rg-cote'), bouton = $('#btn-balayage');
-  let balayage = null, affVu = null;
+  const s = $('#sc-resolution'), rg = $('#rg-cote');
+  let affVu = null;
 
   function dessiner() {
     const um = Number(rg.value), aff = affichage(um);
@@ -2414,14 +2430,14 @@ function initResolution() {
     el('text', { x: x0 + 114, y: 19, class: 'txt-pt' }, s, 'résolution de l’afficheur :');
     el('text', { x: x0 + 114, y: 34, class: 'txt-fort' }, s, '0,01 mm');
     el('line', { x1: X(um).toFixed(1), y1: yA - 36, x2: X(um).toFixed(1), y2: yA + 3, class: 'tr-tirets' }, s);
-    if (affVu !== null && affVu !== aff) { animerClasse(gLcd, 'a-fondu'); if (balayage) jouer(aff, 19990, 20030); }
+    if (affVu !== null && affVu !== aff) animerClasse(gLcd, 'a-fondu');
     affVu = aff;
 
     const lc = X(aff + 5) - X(aff - 5);
     el('rect', { x: X(aff - 5).toFixed(1), y: yA - 32, width: lc.toFixed(1), height: 32, class: 'tr-fin f-brume' }, s);
     el('text', { x: X(aff).toFixed(1), y: yA - 11, class: 'txt-fort', 'text-anchor': 'middle' }, s, (lc >= 96 ? 'affiché : ' : '') + nb(aff / 1000, 2));
     el('polygon', { points: polygone([[X(um) - 6, yA - 48], [X(um) + 6, yA - 48], [X(um), yA - 36]]), class: 'f-noir' }, s);
-    el('text', { x: borne(X(um), x0 + 30, x1 - 30).toFixed(1), y: yA - 56, class: 'txt halo', 'text-anchor': 'middle' }, s, 'cote réelle');
+    el('text', { x: borne(X(um), x0 + 70, x1 - 70).toFixed(1), y: yA - 56, class: 'txt halo', 'text-anchor': 'middle' }, s, 'cote réelle (valeur vraie)');
     el('line', { x1: x0, y1: yA, x2: x1, y2: yA, class: 'tr-fin' }, s);
     for (let u = MIN; u <= MAX; u++) {
       const grand = u % 10 === 0;
@@ -2431,30 +2447,11 @@ function initResolution() {
     el('rect', { x: X(aff - 20).toFixed(1), y: yA + 34, width: (X(aff + 20) - X(aff - 20)).toFixed(1), height: 16, rx: 3, class: 'or-zone' }, s);
     el('text', { x: X(aff).toFixed(1), y: yA + 68, class: 'txt-fort txt-or', 'text-anchor': 'middle' }, s, 'zone d’incertitude : ± 0,02 mm');
     ecrire('#out-cote', nb(um / 1000, 3) + ' mm');
-    ecrire('#lu-resolution', 'Cote réelle : ' + nb(um / 1000, 3) + ' mm. Valeur affichée : ' + nb(aff / 1000, 2) + ' mm. '
+    ecrire('#lu-resolution', 'Cote réelle (valeur vraie) : ' + nb(um / 1000, 3) + ' mm. Valeur affichée : ' + nb(aff / 1000, 2) + ' mm. '
       + 'L’afficheur garde cette valeur de ' + nb((aff - 5) / 1000, 3) + ' à ' + nb((aff + 4) / 1000, 3) + ' mm.');
   }
 
-  /* Balayage : la cote réelle monte puis redescend, l'afficheur avance par sauts */
-  function arreter() {
-    if (balayage) { balayage(); balayage = null; }
-    bouton.textContent = 'Animer la cote';
-    bouton.setAttribute('aria-pressed', 'false');
-  }
-  bouton.addEventListener('click', function () {
-    if (balayage) { arreter(); return; }
-    if (!animActives) { rg.value = String(Number(rg.value) >= 20020 ? 20000 : Number(rg.value) + 1); dessiner(); return; }
-    const dep = Number(rg.value), haut = 20020 - dep;
-    bouton.textContent = 'Arrêter l’animation';
-    bouton.setAttribute('aria-pressed', 'true');
-    balayage = animer(9000, function (p) {
-      const d = p * 40;
-      const um = d <= haut ? dep + d : d <= haut + 20 ? 20020 - (d - haut) : 20000 + (d - haut - 20);
-      rg.value = String(Math.round(um));
-      dessiner();
-    }, function () { balayage = null; arreter(); }, lineaire);
-  });
-  rg.addEventListener('input', function () { if (balayage) arreter(); dessiner(); });
+  rg.addEventListener('input', dessiner);
   fluides.push(dessiner);
   dessiner();
 }
