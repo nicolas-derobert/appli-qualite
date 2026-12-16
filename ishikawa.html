@@ -1,1147 +1,1449 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Générateur Ishikawa 5M - Edition Gold & 5 Pourquoi</title>
-    <style>
-        :root {
-            --primary: #1a1a1a;
-            --accent: #cfa346;
-            --accent-light: #f4e8cb;
-            --bg-color: #f8f9fa;
-            --panel-bg: #ffffff;
-            --border-color: #e0e0e0;
-            --text-color: #2d3436;
-            --danger: #e74c3c;
-            --highlight: #e74c3c;
-            
-            --color-m1: #c0392b;
-            --color-m2: #2980b9;
-            --color-m3: #27ae60;
-            --color-m4: #8e44ad;
-            --color-m5: #d35400;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>Ishikawa 5M / 6M – Analyse des causes</title>
+<style>
+:root{
+  --noir:#1a1a1a; --or:#cfa346; --or-fonce:#a07a26; --or-clair:#f4e8cb; --or-pale:#fbf6ea;
+  --fond:#f4f2ee; --bord:#e6e1d8; --texte:#22252a; --texte-2:#5d6168; --texte-3:#8b8f96;
+  --danger:#c0392b; --ok:#2e7d4f;
+  --r:10px; --ombre:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --header-h:60px; --nav-h:0px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--font);color:var(--texte);background:var(--fond);display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
 
-        * { box-sizing: border-box; }
-        html { font-size: 16px; }
+/* ---------- En-tête ---------- */
+.topbar{height:var(--header-h);flex-shrink:0;background:var(--noir);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:2px solid var(--or);position:relative;z-index:30}
+.home{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:var(--or);text-decoration:none;border:1px solid rgba(207,163,70,.35);flex-shrink:0}
+.home:hover{background:rgba(207,163,70,.12)}
+.home svg{width:20px;height:20px;fill:currentColor}
+.brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-size:1.08rem;letter-spacing:.4px;color:var(--or)}
+.brand small{font-size:.74rem;color:#b9b9b9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-state{font-size:.72rem;color:#8f8f8f;margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.save-state::before{content:"";width:7px;height:7px;border-radius:50%;background:#5c9e72}
+.save-state.off::before{background:#c0392b}
+.actions{display:flex;gap:6px;align-items:center}
+.tb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid #3a3a3a;background:#242424;color:#eee;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.tb:hover{border-color:var(--or);color:#fff}
+.tb.gold{background:var(--or);border-color:var(--or);color:var(--noir)}
+.tb.gold:hover{background:#dab55f}
+.tb svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
+select.tb{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23cfa346' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+select.tb option{background:#fff;color:#222}
+.tb-sep{width:1px;height:24px;background:#3a3a3a;margin:0 3px}
+.menu-btn{display:none}
 
-        body {
-            font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
-            margin: 0; padding: 0;
-            background-color: var(--bg-color); color: var(--text-color);
-            height: 100vh; display: flex; flex-direction: column; overflow: hidden;
-        }
+/* ---------- Mise en page ---------- */
+.app{flex:1;display:flex;min-height:0}
+.side{width:380px;flex-shrink:0;background:#faf9f6;border-right:1px solid var(--bord);overflow-y:auto;padding:14px 14px 40px}
+.step{border:1px solid var(--bord);border-radius:var(--r);margin-bottom:12px;background:#fff;box-shadow:var(--ombre);overflow:hidden}
+.step>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:.92rem;user-select:none}
+.step>summary::-webkit-details-marker{display:none}
+.step>summary .num{width:26px;height:26px;border-radius:50%;background:var(--noir);color:var(--or);display:grid;place-items:center;font-size:.8rem;flex-shrink:0}
+.step>summary .st{white-space:nowrap}
+.step>summary .count{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--texte-3);text-align:right}
+.step>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--texte-3);border-bottom:2px solid var(--texte-3);transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s;flex-shrink:0}
+.step>summary .count+span{display:none}
+.step[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.step[open]>summary{border-bottom:1px solid var(--bord);background:var(--or-pale)}
+.step-body{padding:12px 14px 14px}
+.hint{font-size:.8rem;color:var(--texte-2);margin:0 0 10px;line-height:1.45}
+ol.hint{padding-left:18px}
+ol.hint li{margin-bottom:2px}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:.75rem;font-weight:700;color:var(--texte-2);margin-bottom:3px}
+.field label i{font-style:normal;font-weight:400;color:var(--texte-3)}
+.inp{width:100%;padding:8px 10px;border:1px solid #d9d4ca;border-radius:8px;background:#fcfbf9;font-size:.9rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(207,163,70,.18);background:#fff}
+.inp:disabled{background:#f1efea;color:var(--texte-3)}
+textarea.inp{resize:vertical;min-height:40px;line-height:1.35;field-sizing:content;max-height:160px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grid3{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid transparent;font-size:.88rem;font-weight:600;cursor:pointer;background:#efece6;color:var(--texte);white-space:nowrap}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--noir);color:var(--or)}
+.btn.gold{background:var(--or);color:var(--noir)}
+.btn.ghost{background:#fff;border-color:#d9d4ca}
+.btn.danger{background:#fff;color:var(--danger);border-color:#ebc6c1}
+.btn.sm{padding:4px 9px;font-size:.76rem}
+.add-row{display:flex;gap:6px;margin-bottom:10px}
+.switch{display:flex;align-items:center;gap:10px;font-size:.85rem;cursor:pointer;margin-bottom:12px}
+.switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:11px;background:#d6d1c7;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s}
+.switch input:checked{background:var(--or)}
+.switch input:checked::after{left:19px}
+.switch input:disabled{opacity:.5}
 
-        /* --- HEADER --- */
-        header {
-            background-color: var(--primary); color: var(--accent);
-            padding: 0.5rem 1rem; 
-            min-height: 60px;
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex-shrink: 0; z-index: 20;
-            border-bottom: 3px solid var(--accent);
-            flex-wrap: wrap; gap: 10px;
-        }
+/* Réserve */
+.backlog{min-height:70px;border:2px dashed #ddd6c8;border-radius:var(--r);padding:8px;background:#fcfbf8;transition:background .15s,border-color .15s}
+.backlog.drop-hover{background:var(--or-clair);border-color:var(--or)}
+.backlog-empty{color:var(--texte-3);font-size:.8rem;text-align:center;padding:14px 6px}
+.card{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bord);border-left:4px solid var(--or);border-radius:8px;padding:6px 6px 6px 8px;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card:last-child{margin-bottom:0}
+.card.dragging{opacity:.35}
+.grip{color:#b9b2a4;font-size:1.05rem;line-height:1;touch-action:none;padding:4px 2px}
+.card .txt{flex:1;font-size:.88rem;min-width:0;overflow-wrap:anywhere}
+.icon-btn{border:none;background:transparent;width:28px;height:28px;border-radius:6px;cursor:pointer;color:var(--texte-3);display:grid;place-items:center;font-size:1.15rem;padding:0;flex-shrink:0}
+.icon-btn:hover{background:#f1ede6;color:var(--danger)}
 
-        h1 { margin: 0; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-        h1 span { color: white; font-weight: 300; font-size: 0.8rem; opacity: 0.8; }
+/* Hiérarchisation */
+.rank{list-style:none;margin:0;padding:0}
+.rank li{position:relative;display:flex;align-items:center;gap:8px;padding:7px 6px 7px 10px;border:1px solid var(--bord);border-left:4px solid var(--c);border-radius:8px;margin-bottom:6px;overflow:hidden;background:#fff}
+.rank .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(207,163,70,.25),rgba(207,163,70,.07));transition:width .25s}
+.rank li>*:not(.bar){position:relative}
+.rank .main{flex:1;min-width:0;cursor:pointer}
+.rank .t{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
+.rank .t.off{text-decoration:line-through;color:var(--texte-3)}
+.rank .sub{font-size:.72rem;color:var(--texte-3);margin-top:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:1px 7px;border-radius:10px;font-size:.68rem;font-weight:700;border:1px solid;cursor:pointer;background:#fff;white-space:nowrap}
+.chip.averifier{color:#7a5c12;border-color:#e3cf98;background:#fff8e4}
+.chip.confirmee{color:var(--ok);border-color:#a9d3b8;background:#eef8f1}
+.chip.ecartee{color:#6f757a;border-color:#cfd3d6;background:#f3f4f5}
+.stepper{display:flex;align-items:center;border:1px solid #d9d4ca;border-radius:8px;overflow:hidden;background:#fff;flex-shrink:0}
+.stepper button{border:none;background:#f6f3ee;width:28px;height:28px;cursor:pointer;font-weight:700;font-size:1rem;padding:0;line-height:1}
+.stepper button:hover{background:var(--or-clair)}
+.stepper span{min-width:26px;text-align:center;font-weight:700;font-size:.85rem}
+.star{border:none;background:transparent;font-size:1.3rem;line-height:1;cursor:pointer;color:#d3ccbd;padding:2px 4px;flex-shrink:0}
+.star.on{color:var(--or)}
+.star:disabled{opacity:.35;cursor:not-allowed}
+.empty{font-size:.8rem;color:var(--texte-3);text-align:center;padding:10px;border:1px dashed var(--bord);border-radius:8px}
 
-        .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* Cause racine */
+.rc{border:1px solid var(--bord);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:#fff;border-top:3px solid var(--or)}
+.rc h4{margin:0 0 8px;font-size:.88rem;display:flex;gap:7px;align-items:flex-start}
+.rc .dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.rc h4 small{margin-left:auto;font-weight:600;color:var(--texte-3);white-space:nowrap}
+.rc ol{margin:0 0 8px;padding:0;list-style:none}
+.rc ol li{font-size:.8rem;padding:3px 0 3px 30px;position:relative;color:var(--texte-2)}
+.rc ol li span{position:absolute;left:0;top:3px;font-size:.64rem;font-weight:800;color:var(--or-fonce);background:var(--or-pale);border:1px solid var(--or-clair);border-radius:4px;padding:0 4px}
+.rc .root{background:var(--noir);color:#fff;border-radius:8px;padding:7px 10px;font-size:.82rem;margin-bottom:8px}
+.rc .root b{color:var(--or);display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.rc .act{font-size:.8rem;color:var(--texte-2);border-left:3px solid var(--ok);padding-left:8px;margin-bottom:8px}
+.rc .act b{color:var(--texte)}
+.rc .todo{font-size:.78rem;color:#9a6a1c;margin-bottom:8px}
 
-        .toolbar select {
-            padding: 8px; border-radius: 6px; border: 1px solid var(--accent);
-            background-color: #333; color: white; font-size: 0.85rem;
-            cursor: pointer; outline: none; max-width: 150px;
-        }
+/* Zone de travail */
+.work{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
+.strip{display:none}
+.canvas{flex:1;overflow:auto;background-color:#ecebe6;background-image:radial-gradient(#d6d1c6 1px,transparent 1px);background-size:22px 22px;-webkit-overflow-scrolling:touch}
+.canvas-in{min-width:100%;min-height:100%;display:flex;padding:24px}
+#diagram{margin:auto;display:block;background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.05),0 14px 40px rgba(0,0,0,.08);flex-shrink:0}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:2px;background:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:4px;z-index:5;align-items:center}
+.zoom button{width:36px;height:36px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-size:1.15rem;font-weight:700;color:var(--noir);display:grid;place-items:center;padding:0}
+.zoom button:hover{background:#f3efe7}
+.zoom button svg{width:18px;height:18px;fill:currentColor}
+.zoom .zsep{width:1px;height:22px;background:#e6e1d8;min-width:0;margin:0 2px}
+.zoom span{font-size:.74rem;color:var(--texte-3);min-width:42px;text-align:center}
 
-        button {
-            border: none; padding: 8px 12px; border-radius: 6px;
-            cursor: pointer; font-size: 0.85rem; font-weight: 600;
-            transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            display: flex; align-items: center; gap: 5px; white-space: nowrap;
-        }
-        button:active { transform: translateY(1px); box-shadow: none; }
-        
-        .btn-primary { background: var(--accent); color: var(--primary); }
-        .btn-secondary { background: #34495e; color: white; }
-        .btn-danger { background: var(--danger); color: white; }
-        .btn-icon { width: 16px; height: 16px; fill: currentColor; }
-        
-        /* Zoom Toolbar */
-        .zoom-toolbar {
-            position: absolute; bottom: 20px; right: 20px;
-            background: white; padding: 5px; border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; gap: 5px; z-index: 100;
-        }
-        .zoom-btn {
-            width: 32px; height: 32px; display: flex; justify-content: center; align-items: center;
-            background: #f0f0f0; border-radius: 4px; font-weight: bold; color: #333; padding: 0;
-        }
-        .zoom-btn:hover { background: #e0e0e0; }
+#diagram .cause{cursor:grab;touch-action:none}
+#diagram .cause:hover .box{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+#diagram .cause.drop-hover .box{stroke:#cfa346;stroke-width:4px}
+#diagram .cause.dragging{opacity:.3}
+#diagram .zone{fill:transparent}
+body.is-dragging #diagram .zone{fill:rgba(207,163,70,.04);stroke:#e2cd9a;stroke-width:1.5;stroke-dasharray:6 6}
+body.is-dragging #diagram .fam.drop-hover rect{stroke:#1a1a1a;stroke-width:2}
+body.is-dragging #diagram .zone.drop-hover{fill:rgba(207,163,70,.16);stroke:#cfa346}
+#diagram .head,#diagram .fam{cursor:pointer}
+#diagram .fam:hover rect{filter:brightness(1.08)}
+body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.ghost{position:fixed;z-index:9000;pointer-events:none;background:var(--noir);color:#fff;border:2px solid var(--or);padding:7px 12px;border-radius:8px;font-size:.85rem;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:240px;transform:translate(-50%,-135%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-        .btn-sm { padding: 4px 8px; font-size: 0.8rem; margin-right: 5px; background: #eee; color: #333; }
+/* ---------- Fenêtres ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:4000;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.modal.wide{max-width:640px}
+.modal-h{padding:13px 16px 13px 18px;background:var(--noir);display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--or)}
+.modal-h h3{margin:0;font-size:1rem;color:var(--or);flex:1}
+.modal-h .icon-btn{color:#bbb}
+.modal-h .icon-btn:hover{background:#333;color:#fff}
+.modal-b{padding:16px 18px;overflow-y:auto}
+.modal-b p{margin:0 0 6px;line-height:1.45}
+.modal-f{padding:12px 18px;border-top:1px solid var(--bord);display:flex;gap:8px;justify-content:flex-end;background:#faf9f6;flex-wrap:wrap}
+.modal-f .left{margin-right:auto}
+.fs{margin-bottom:16px}
+.fs-t{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--or-fonce);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.fs-t::after{content:"";flex:1;height:1px;background:var(--bord)}
+.seg{display:flex;border:1px solid #d9d4ca;border-radius:9px;overflow:hidden;margin-bottom:8px}
+.seg button{flex:1;border:none;background:#fff;padding:9px 6px;font-size:.84rem;font-weight:600;cursor:pointer;border-right:1px solid #e6e1d8;color:var(--texte-2)}
+.seg button:last-child{border-right:none}
+.seg button.on[data-v=averifier]{background:#fff4d6;color:#7a5c12}
+.seg button.on[data-v=confirmee]{background:#e3f3e9;color:var(--ok)}
+.seg button.on[data-v=ecartee]{background:#eceff1;color:#4f5559}
+.why{margin-bottom:8px;padding-left:calc(var(--i) * 14px);transition:opacity .2s}
+.why.off{opacity:.45}
+.why .q{font-size:.76rem;color:var(--texte-2);margin-bottom:3px;overflow-wrap:anywhere}
+.why .q b{color:var(--or-fonce);margin-right:4px}
+.rootbox{background:var(--noir);color:#fff;border-radius:9px;padding:9px 12px;font-size:.86rem;margin-top:6px}
+.rootbox b{display:block;color:var(--or);font-size:.66rem;letter-spacing:.6px;text-transform:uppercase;margin-bottom:2px}
+.rootbox.wait{background:#f3f0ea;color:var(--texte-3)}
+.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.inline .lb{font-size:.85rem;font-weight:600}
 
-        /* --- LAYOUT --- */
-        .app-container { display: flex; flex: 1; overflow: hidden; position: relative; }
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--nav-h));transform:translate(-50%,16px);background:var(--noir);color:var(--or);padding:10px 20px;border-radius:30px;font-weight:600;font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s;z-index:6000;border:1px solid rgba(207,163,70,.4);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.modal-open #toast{bottom:auto;top:16px}
 
-        aside {
-            width: 340px; background: var(--panel-bg);
-            border-right: 1px solid var(--border-color);
-            display: flex; flex-direction: column; padding: 1rem;
-            flex-shrink: 0; z-index: 10; box-shadow: 2px 0 10px rgba(0,0,0,0.05);
-            overflow-y: auto;
-        }
+/* Menu mobile */
+.sheet{position:fixed;inset:0;z-index:4500;display:none;background:rgba(0,0,0,.45);align-items:flex-end}
+.sheet.open{display:flex}
+.sheet-in{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:8px 12px calc(14px + env(safe-area-inset-bottom));max-height:85dvh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-in h5{margin:10px 8px 4px;font-size:.7rem;text-transform:uppercase;letter-spacing:.7px;color:var(--texte-3)}
+.sheet-in button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 10px;border:none;background:none;font-size:1rem;text-align:left;border-radius:10px;cursor:pointer}
+.sheet-in button:active{background:#f3efe7}
+.sheet-in button svg{width:20px;height:20px;fill:var(--or-fonce);flex-shrink:0}
+.bottomnav{display:none}
 
-        aside h2 {
-            font-size: 1rem; margin: 0 0 0.8rem 0; color: var(--primary);
-            border-bottom: 3px solid var(--accent); padding-bottom: 5px;
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
+#print-area{display:none}
 
-        .sidebar-section {
-            margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;
-        }
-        
-        .sidebar-input-group { margin-bottom: 10px; }
-        .sidebar-input-group label {
-            display: block; font-size: 0.85rem; font-weight: bold; color: #555; margin-bottom: 4px;
-        }
-        .sidebar-input-group input, .sidebar-input-group textarea {
-            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
-            font-family: inherit; font-size: 0.9rem; background: #fafafa;
-        }
-        .sidebar-input-group textarea { resize: vertical; min-height: 60px; }
+@media (max-width:1240px){ .tb .lb{display:none} .tb{padding:0 10px} }
+@media (max-width:820px){
+  :root{--header-h:54px;--nav-h:62px}
+  .actions,.save-state{display:none}
+  .menu-btn{display:inline-flex;margin-left:auto}
+  .side{width:100%;border-right:none;padding:12px 10px 30px}
+  body.v-diagram .side{display:none}
+  body.v-steps .work{display:none}
+  .bottomnav{display:flex;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--noir);border-top:1px solid #333;flex-shrink:0}
+  .bottomnav button{flex:1;border:none;background:none;color:#9a9a9a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.74rem;font-weight:600;cursor:pointer}
+  .bottomnav button svg{width:22px;height:22px;fill:currentColor}
+  .bottomnav button.on{color:var(--or)}
+  .strip{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--bord);align-items:center;flex-shrink:0;min-height:54px;transition:background .15s}
+  .strip.drop-hover{background:var(--or-clair)}
+  .strip .lbl{font-size:.68rem;font-weight:800;color:var(--texte-3);text-transform:uppercase;flex-shrink:0}
+  .strip .chipc{flex-shrink:0;background:#fff;border:1px solid var(--bord);border-left:4px solid var(--or);border-radius:8px;padding:8px 10px;font-size:.85rem;touch-action:pan-x;user-select:none;-webkit-user-select:none;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .strip .chipc.dragging{opacity:.35}
+  .strip .none{font-size:.78rem;color:var(--texte-3);flex-shrink:0}
+  .zoom{right:10px;bottom:10px}
+  .canvas-in{padding:12px}
+  .inp{font-size:16px}
+  .modal-b{padding:14px}
+}
+@media (max-width:420px){ .grid2{grid-template-columns:1fr} .grid3{grid-template-columns:1fr 1fr} .grid3>.field:first-child{grid-column:1/-1} }
 
-        .input-group { display: flex; gap: 5px; margin-bottom: 1rem; }
-        .input-group input {
-            flex: 1; padding: 8px; border: 2px solid var(--border-color); border-radius: 6px; outline: none;
-        }
-
-        #backlog-list {
-            flex: 1; overflow-y: auto; border: 2px dashed #e0e0e0;
-            background: #fdfdfd; padding: 8px; border-radius: 8px; min-height: 100px;
-        }
-        #backlog-list.drag-over { background: var(--accent-light); border-color: var(--accent); }
-
-        #root-causes-list {
-            font-size: 0.9rem; color: var(--danger); font-weight: bold;
-            list-style-type: none; padding: 0; margin: 0;
-        }
-        #root-causes-list li {
-            padding: 5px 0; border-bottom: 1px dashed #eee; display: flex; align-items: center; gap: 5px;
-        }
-
-        .cause-card {
-            background: white; border-left: 4px solid var(--accent);
-            padding: 10px; margin-bottom: 8px; border-radius: 4px;
-            cursor: grab; display: flex; justify-content: space-between;
-            align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 0.95rem;
-        }
-        .cause-card:active { cursor: grabbing; }
-        .cause-text { flex: 1; outline: none; margin-right: 5px; }
-        .card-actions { display: flex; align-items: center; }
-        .card-actions span { cursor: pointer; color: #bdc3c7; font-weight: bold; font-size: 1.2rem; margin-left: 5px;}
-        .card-actions span:hover { color: var(--danger); }
-
-        #workspace {
-            flex: 1; position: relative; background-color: #ffffff;
-            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
-            background-size: 20px 20px;
-            overflow: auto; 
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        #diagram-svg {
-            background: white; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border-radius: 8px; 
-            transition: width 0.2s ease, height 0.2s ease;
-            transform-origin: center center;
-        }
-
-        text { font-family: 'Segoe UI', sans-serif; user-select: none; }
-        .svg-spine { stroke: var(--primary); stroke-width: 6; stroke-linecap: round; }
-        .svg-rib { stroke-width: 4; stroke-linecap: round; }
-        .svg-category-label { font-weight: 700; font-size: 16px; text-anchor: middle; text-transform: uppercase; }
-        .drop-zone { fill: transparent; stroke: transparent; }
-        .drop-zone.drag-over { fill: rgba(207, 163, 70, 0.1); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5; }
-        .cause-group { cursor: pointer; }
-        .cause-text-svg { font-size: 14px; fill: #2d3436; font-weight: 600; pointer-events: none; }
-        .connector-line { stroke-width: 2; }
-        .svg-icon { fill: white; pointer-events: none; }
-        .effect-icon { fill: var(--primary); pointer-events: none; }
-
-        /* Context Menu */
-        .context-menu {
-            display: none; position: absolute; background: white;
-            border: 1px solid #ddd; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            border-radius: 6px; z-index: 3000; min-width: 200px;
-            overflow: hidden; animation: fadeIn 0.1s ease;
-        }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .context-menu ul { list-style: none; margin: 0; padding: 0; }
-        .context-menu li {
-            padding: 12px 15px; cursor: pointer; font-size: 1rem;
-            color: var(--text-color); border-bottom: 1px solid #f0f0f0;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .context-menu li:last-child { border-bottom: none; }
-        .context-menu li:hover { background-color: #f8f9fa; color: var(--primary); }
-        .context-menu li.danger { color: var(--danger); }
-
-        /* Modals */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); z-index: 4000;
-            display: none; justify-content: center; align-items: center; padding: 20px;
-        }
-        .modal-overlay.open { display: flex; }
-        .modal {
-            background: white; padding: 20px; border-radius: 8px; 
-            width: 100%; max-width: 500px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-top: 5px solid var(--accent);
-        }
-        .modal h3 { margin-top: 0; color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
-        .form-group select, .form-group input {
-            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px;
-            font-family: inherit; font-size: 1rem; background: white;
-        }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-        .modal-actions button { padding: 10px 20px; font-size: 1rem; }
-
-        /* 5 Whys Styles in Modal (Indented) */
-        .why-input-container { 
-            margin-bottom: 12px; 
-            opacity: 0.5; 
-            pointer-events: none; 
-            transition: all 0.3s; 
-            position: relative;
-        }
-        .why-input-container.active { opacity: 1; pointer-events: auto; }
-        .why-input-container label { font-size: 0.85rem; color: var(--primary); font-weight: bold; display: block; margin-bottom: 4px;}
-        .why-input-container input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
-        
-        .why-input-container:not(:first-child)::before {
-            content: "↳";
-            position: absolute;
-            left: -15px;
-            top: 28px;
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        /* --- 5 WHYS TOOLTIP (HOVER) --- */
-        #whys-tooltip {
-            position: fixed;
-            background: white;
-            border: 1px solid #ccc;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-            padding: 15px;
-            border-radius: 8px;
-            z-index: 10000;
-            pointer-events: none; /* Allows hover through */
-            display: none;
-            width: 320px;
-            font-size: 0.9rem;
-            color: #333;
-        }
-        .whys-tooltip-header { font-weight: bold; margin-bottom: 8px; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
-        .whys-tree-item {
-            margin-top: 6px;
-            padding-left: 10px;
-            border-left: 2px solid #ccc;
-            position: relative;
-        }
-        .whys-tree-item::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: -2px;
-            width: 8px;
-            height: 2px;
-            background: #ccc;
-        }
-        .whys-question { font-size: 0.75rem; color: #888; text-transform: uppercase; font-weight: bold; margin-bottom: 2px; }
-        .whys-answer { font-weight: 500; color: #2d3436; }
-
-        #toast {
-            visibility: hidden; min-width: 250px; background-color: var(--primary);
-            color: var(--accent); text-align: center; border-radius: 50px;
-            padding: 12px 24px; position: fixed; z-index: 5000; bottom: 30px;
-            left: 50%; transform: translateX(-50%); font-weight: 600; opacity: 0;
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
-
-        @media (max-width: 768px) {
-            html { font-size: 14px; }
-            h1 span { display: none; } 
-            .app-container { flex-direction: column; overflow-y: auto; }
-            aside { width: 100%; min-height: 40vh; order: 1; border-right: none; border-bottom: 2px solid var(--border-color); box-shadow: none; }
-            #workspace { height: 60vh; min-height: 350px; order: 2; align-items: flex-start; overflow-x: auto; }
-            .toolbar { width: 100%; justify-content: space-between; padding-top: 5px;}
-            .toolbar select { max-width: 100%; flex-grow: 1; margin-bottom: 5px; }
-            .toolbar button { flex-grow: 1; justify-content: center; }
-            .card-actions span { padding: 10px; font-size: 1.5rem; }
-            button { padding: 12px; }
-            .zoom-toolbar { bottom: 10px; right: 10px; }
-        }
-    </style>
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block}
+}
+#print-area{font-family:var(--font);color:#111;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print-area .p-page{page-break-after:always;break-after:page}
+#print-area .p-page:last-child{page-break-after:auto;break-after:auto}
+#print-area .p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #cfa346;padding-bottom:4px;margin-bottom:8px;gap:20px}
+#print-area h1{font-size:14pt;margin:0}
+#print-area h2{font-size:11pt;margin:12px 0 6px}
+#print-area .p-svg svg{width:100%;height:auto;max-height:165mm;display:block}
+#print-area table{width:100%;border-collapse:collapse;font-size:8.8pt}
+#print-area th,#print-area td{border:1px solid #9a9a9a;padding:4px 6px;vertical-align:top;text-align:left}
+#print-area th{background:#f4e8cb}
+#print-area td.k{background:#faf6ea;font-weight:700;width:11%}
+#print-area ol{margin:0;padding-left:16px}
+#print-area .root{font-weight:700}
+</style>
 </head>
-<body>
+<body class="v-steps">
 
-<header>
-    <h1>Ishikawa<span>5M</span></h1>
-    <div class="toolbar">
-        <button class="btn-secondary" onclick="window.location.href='index.html'">
-            &larr; Accueil
-        </button>
-        <select id="example-selector" onchange="app.loadExample(this.value)">
-            <option value="">📂 Exemples...</option>
-            <option value="pizza">🍕 Pizza Brûlée</option>
-            <option value="livraison">🚚 Retard Livraison</option>
-        </select>
-        <button class="btn-secondary" onclick="app.requestReset()">
-            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Nouveau
-        </button>
-        <button class="btn-primary" onclick="app.exportImage()">
-            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><circle cx="12" cy="9" r="3.2"/></svg> JPEG
-        </button>
-        <button class="btn-primary" onclick="app.exportExcel()">
-            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Excel
-        </button>
-    </div>
+<header class="topbar">
+  <a class="home" href="index.html" title="Retour à l’accueil" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <div class="brand"><b>Ishikawa</b><small id="brand-sub">Analyse des causes · 5M</small></div>
+  <span class="save-state" id="save-state">Sauvegarde automatique</span>
+  <div class="actions" id="actions"></div>
+  <button class="tb menu-btn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
 </header>
 
-<div class="app-container">
-    <aside>
-        <div class="sidebar-section">
-            <h2>1. Définir le Problème</h2>
-            <div class="sidebar-input-group">
-                <input type="text" id="sb-effect-title" placeholder="Titre du problème..." oninput="app.updateEffectFromSidebar()">
-            </div>
-            <div class="sidebar-input-group">
-                <textarea id="sb-effect-desc" placeholder="Détails (QQOQCP)..." oninput="app.updateEffectFromSidebar()"></textarea>
-            </div>
+<div class="app">
+  <aside class="side" id="side">
+    <details class="step" open id="s0">
+      <summary><span class="num">i</span><span class="st">Identification</span></summary>
+      <div class="step-body">
+        <div class="grid3">
+          <div class="field"><label for="m-nom">Nom et prénom</label><input id="m-nom" class="inp" autocomplete="name"></div>
+          <div class="field"><label for="m-classe">Classe</label><input id="m-classe" class="inp"></div>
+          <div class="field"><label for="m-date">Date</label><input id="m-date" class="inp" type="date"></div>
         </div>
-        <div class="sidebar-section">
-            <h2>2. Réserve de Causes</h2>
-            <div class="input-group">
-                <input type="text" id="new-cause-input" placeholder="Nouvelle cause..." onkeypress="if(event.key === 'Enter') app.addToBacklog()">
-                <button class="btn-primary" onclick="app.addToBacklog()">+</button>
-            </div>
-            <div id="backlog-list" ondragover="event.preventDefault()" ondrop="app.handleDropBacklog(event)"></div>
-            <div style="margin-top: 10px; font-size: 0.8rem; color: #95a5a6; text-align: center;">Utilisez ➡️ pour classer sur mobile.</div>
-        </div>
-        <div class="sidebar-section">
-            <h2>3. Sélection des causes probables</h2>
-            <p style="font-size:0.85rem; color:#666; margin-bottom:10px;">Utilisez le menu (clic) sur une cause pour la sélectionner.</p>
-            <ul id="root-causes-list"></ul>
-        </div>
-    </aside>
+      </div>
+    </details>
 
-    <div id="workspace">
-        <svg id="diagram-svg" viewBox="0 0 1350 700" preserveAspectRatio="xMidYMid meet">
-            <!-- Diagramme JS -->
-        </svg>
-        <div class="zoom-toolbar">
-            <button class="zoom-btn" onclick="app.zoomIn()">+</button>
-            <button class="zoom-btn" onclick="app.zoomOut()">-</button>
-            <button class="zoom-btn" onclick="app.fitToScreen()" title="Ajuster">⛶</button>
-        </div>
+    <details class="step" open id="s1">
+      <summary><span class="num">1</span><span class="st">Décrire le problème</span></summary>
+      <div class="step-body">
+        <div class="field"><label for="e-title">Problème <i>(effet observé)</i></label><input id="e-title" class="inp" placeholder="Ex. : rayures sur les carrures polies"></div>
+        <p class="hint">Complétez le QQOQCP. Le « Pourquoi ? » est l’objet de l’analyse.</p>
+        <div class="grid2" id="qq"></div>
+      </div>
+    </details>
+
+    <details class="step" open id="s2">
+      <summary><span class="num">2</span><span class="st">Lister les causes</span><span class="count" id="c2"></span></summary>
+      <div class="step-body">
+        <label class="switch"><input type="checkbox" id="six"> Ajouter la famille Mesure (6M)</label>
+        <div class="add-row"><input id="new-cause" class="inp" placeholder="Nouvelle cause…" enterkeyhint="done"><button class="btn primary" id="add-cause">Ajouter</button></div>
+        <div class="backlog" id="backlog" data-drop="backlog"></div>
+        <p class="hint" style="margin:8px 0 0">Glissez une cause sur une branche du diagramme. Déposée sur une cause existante, elle devient une sous-cause. Sur smartphone, touchez « Classer ». Pour ajouter une cause directement, cliquez sur le nom d’une famille dans le diagramme.</p>
+      </div>
+    </details>
+
+    <details class="step" open id="s3">
+      <summary><span class="num">3</span><span class="st">Hiérarchiser les causes</span><span class="count" id="c3"></span></summary>
+      <div class="step-body">
+        <ol class="hint">
+          <li>Attribuez des points à chaque cause (vote pondéré : chaque participant répartit ses points).</li>
+          <li>Vérifiez les causes les mieux notées : confirmée ou écartée.</li>
+          <li>Retenez les causes probables avec l’étoile ★.</li>
+        </ol>
+        <ul class="rank" id="rank"></ul>
+      </div>
+    </details>
+
+    <details class="step" open id="s4">
+      <summary><span class="num">4</span><span class="st">Trouver la cause racine</span><span class="count" id="c4"></span></summary>
+      <div class="step-body">
+        <p class="hint">Pour chaque cause probable, complétez les 5 Pourquoi. La dernière réponse est la cause racine. Proposez ensuite une action corrective.</p>
+        <div id="roots"></div>
+      </div>
+    </details>
+  </aside>
+
+  <main class="work" id="work">
+    <div class="strip" id="strip" data-drop="backlog"></div>
+    <div class="canvas" id="canvas">
+      <div class="canvas-in"><svg id="diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme d’Ishikawa"></svg></div>
     </div>
-</div>
-
-<div id="context-menu" class="context-menu">
-    <ul>
-        <li onclick="app.ctxToggleRoot()">👑 Définir comme Cause Probable</li>
-        <li onclick="app.ctx5Whys()">❓ Analyse 5 Pourquoi</li>
-        <li onclick="app.ctxEdit()">✏️ Modifier</li>
-        <li onclick="app.ctxMove()">➡️ Déplacer...</li>
-        <li onclick="app.ctxToBacklog()">↩️ Renvoyer en réserve</li>
-        <li onclick="app.ctxDelete()" class="danger">🗑️ Supprimer</li>
-    </ul>
-</div>
-
-<div id="modal-move" class="modal-overlay">
-    <div class="modal">
-        <h3 id="move-modal-title">Déplacer la cause</h3>
-        <p id="move-cause-label" style="font-style:italic; color:#777; margin-bottom: 15px; font-size: 1rem;"></p>
-        <div class="form-group">
-            <label>Vers la catégorie :</label>
-            <select id="move-category-select"></select>
-        </div>
-        <div class="modal-actions">
-            <button class="btn-secondary" onclick="app.closeMoveModal()">Annuler</button>
-            <button class="btn-primary" onclick="app.confirmMove()">Valider</button>
-        </div>
+    <div class="zoom">
+      <button data-act="undo" title="Annuler la dernière action" aria-label="Annuler la dernière action"><svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg></button>
+      <span class="zsep"></span>
+      <button id="z-out" title="Réduire" aria-label="Réduire">−</button>
+      <span id="z-val">100 %</span>
+      <button id="z-in" title="Agrandir" aria-label="Agrandir">+</button>
+      <button id="z-fit" title="Ajuster à l’écran" aria-label="Ajuster à l’écran"><svg viewBox="0 0 24 24"><path d="M3 5v4h2V5h4V3H5c-1.1 0-2 .9-2 2zm2 10H3v4c0 1.1.9 2 2 2h4v-2H5v-4zm14 4h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zm0-16h-4v2h4v4h2V5c0-1.1-.9-2-2-2z"/></svg></button>
     </div>
+  </main>
 </div>
 
-<!-- MODAL 5 POURQUOI (SAISIE) -->
-<div id="modal-5whys" class="modal-overlay">
-    <div class="modal">
-        <h3>Analyse des 5 Pourquoi</h3>
-        <p style="font-size:0.9rem; color:#666; margin-bottom:15px;">Pour la cause : <strong id="whys-cause-label"></strong></p>
-        <div id="whys-container" style="max-height: 400px; overflow-y: auto;">
-            <!-- Généré par JS -->
+<nav class="bottomnav">
+  <button data-view="steps" class="on"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Étapes</button>
+  <button data-view="diagram"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg>Diagramme</button>
+</nav>
+
+<!-- Fiche d'une cause -->
+<div class="overlay" id="m-fiche">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="f-head">
+    <div class="modal-h"><h3 id="f-head">Fiche de la cause</h3><button class="icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-b">
+      <div class="fs">
+        <div class="fs-t">Cause</div>
+        <div class="field"><label for="f-text">Intitulé</label><textarea id="f-text" class="inp" rows="2"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label for="f-cat">Famille</label><select id="f-cat" class="inp"></select></div>
+          <div class="field"><label for="f-parent">Niveau</label><select id="f-parent" class="inp"></select></div>
         </div>
-        <div class="modal-actions">
-            <button class="btn-secondary" onclick="app.close5WhysModal()">Fermer</button>
-            <button class="btn-primary" onclick="app.save5Whys()">Enregistrer</button>
+        <p class="hint" id="f-hint-backlog" style="margin:0">Choisissez une famille pour classer la cause dans le diagramme.</p>
+      </div>
+      <div id="f-analyse">
+        <div class="fs">
+          <div class="fs-t">Vérification</div>
+          <div class="seg" id="f-status"><button data-v="averifier">À vérifier</button><button data-v="confirmee">Confirmée</button><button data-v="ecartee">Écartée</button></div>
+          <div class="field"><label for="f-verif">Moyen de vérification <i>(observation, mesure, essai…)</i></label><input id="f-verif" class="inp"></div>
         </div>
+        <div class="fs">
+          <div class="fs-t">Hiérarchisation</div>
+          <div class="inline">
+            <span class="lb">Points du vote</span>
+            <div class="stepper"><button data-fd="-1" aria-label="Retirer un point">−</button><span id="f-points">0</span><button data-fd="1" aria-label="Ajouter un point">+</button></div>
+            <label class="switch" style="margin:0"><input type="checkbox" id="f-prob"> Retenir comme cause probable ★</label>
+          </div>
+        </div>
+        <div class="fs" id="f-5p">
+          <div class="fs-t">5 Pourquoi</div>
+          <p class="hint">Répondez à chaque question. Arrêtez-vous quand la réponse désigne une cause sur laquelle l’atelier peut agir : c’est la cause racine.</p>
+          <div id="f-whys"></div>
+          <div class="rootbox" id="f-root"></div>
+        </div>
+        <div class="fs" style="margin-bottom:0">
+          <div class="fs-t">Action corrective</div>
+          <div class="field"><label for="f-aquoi">Action <i>(quoi ?)</i></label><textarea id="f-aquoi" class="inp" rows="2"></textarea></div>
+          <div class="grid2">
+            <div class="field"><label for="f-aqui">Responsable <i>(qui ?)</i></label><input id="f-aqui" class="inp"></div>
+            <div class="field"><label for="f-aquand">Échéance <i>(quand ?)</i></label><input id="f-aquand" class="inp" type="date"></div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
-
-<!-- TOOLTIP 5 POURQUOI (AFFICHAGE SURVOL) -->
-<div id="whys-tooltip"></div>
-
-<div id="modal-confirm" class="modal-overlay">
-    <div class="modal">
-        <h3 id="confirm-title">Confirmation</h3>
-        <p id="confirm-message">Êtes-vous sûr ?</p>
-        <div class="modal-actions">
-            <button class="btn-secondary" onclick="app.closeConfirmModal()">Annuler</button>
-            <button class="btn-primary" onclick="app.onConfirmYes()">Oui, continuer</button>
-        </div>
+    <div class="modal-f">
+      <button class="btn danger left" id="f-del">Supprimer</button>
+      <button class="btn ghost" data-close>Annuler</button>
+      <button class="btn primary" id="f-save">Enregistrer</button>
     </div>
+  </div>
 </div>
 
-<div id="toast">Action effectuée</div>
+<!-- Confirmation -->
+<div class="overlay" id="m-confirm">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="c-title">
+    <div class="modal-h"><h3 id="c-title">Confirmation</h3></div>
+    <div class="modal-b"><p id="c-msg"></p></div>
+    <div class="modal-f"><button class="btn ghost" id="c-no">Annuler</button><button class="btn primary" id="c-yes">Confirmer</button></div>
+  </div>
+</div>
+
+<!-- Saisie rapide -->
+<div class="overlay" id="m-input">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="i-title">
+    <div class="modal-h"><h3 id="i-title">Nouvelle cause</h3><button class="icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-b"><div class="field" style="margin:0"><label for="i-val">Intitulé de la cause</label><input id="i-val" class="inp" enterkeyhint="done"></div></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Annuler</button><button class="btn primary" id="i-ok">Ajouter à la réserve</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheet-in"></div></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print-area"></div>
 
 <script>
-/**
- * APPLICATION ISHIKAWA 5M - Gold Final with Zoom, 5 Whys & Tooltip Tree
- */
-const CONSTANTS = {
-    CATEGORIES: ["Main-d'œuvre", "Méthode", "Matière", "Milieu", "Moyens"],
-    CAT_COLORS: ["#c0392b", "#2980b9", "#27ae60", "#8e44ad", "#d35400"],
-    SVG_W: 1350, SVG_H: 700, 
-    SPINE_Y: 350, SPINE_START: 50, SPINE_END: 1050, 
-    ICONS: {
-        "Main-d'œuvre": "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z", 
-        "Méthode": "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z",
-        "Matière": "M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18-.21 0-.41-.06-.57-.18l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.32-.18.78-.18 1.14 0l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15 6.04 7.5 12 10.85l5.96-3.35L12 4.15zM5 15.91l6 3.38v-6.71L5 9.21v6.7z", 
-        "Milieu": "M19.36 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.64-4.96z", 
-        "Moyens": "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z",
-        "Effect": "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" 
-    }
+"use strict";
+/* =========================================================
+   Ishikawa 5M / 6M – application autonome (sans dépendance)
+   ========================================================= */
+const NS = "http://www.w3.org/2000/svg";
+const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif';
+const STORE_KEY = "ehg-ishikawa-v2";
+
+const CATS = [
+  { id:"mo",      label:"Main-d’œuvre", color:"#b5523b", icon:"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" },
+  { id:"methode", label:"Méthode",      color:"#2f6f9f", icon:"M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" },
+  { id:"matiere", label:"Matière",      color:"#3d8b5f", icon:"M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A.99.99 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.32-.18.78-.18 1.14 0l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15 6.04 7.5 12 10.85l5.96-3.35L12 4.15zM5 15.91l6 3.38v-6.71L5 9.21v6.7z" },
+  { id:"milieu",  label:"Milieu",       color:"#7a5aa6", icon:"M19.36 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.64-4.96z" },
+  { id:"moyens",  label:"Moyens",       color:"#b8791a", icon:"M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" },
+  { id:"mesure",  label:"Mesure",       color:"#2a8585", optional:true, icon:"M1 7h22v10H1V7zm2 2v6h18V9h-2v3h-1.5V9h-2v2H14V9h-2v3h-1.5V9h-2v2H7V9H5v3H3.5V9H3z" }
+];
+const CAT = Object.fromEntries(CATS.map((c,i)=>[c.id,{...c,idx:i}]));
+const STATUS = { averifier:"À vérifier", confirmee:"Confirmée", ecartee:"Écartée" };
+const STATUS_ORDER = ["averifier","confirmee","ecartee"];
+const QQ = [
+  { k:"quoi",    l:"Quoi ?",    h:"Quel défaut, sur quelle pièce ?" },
+  { k:"qui",     l:"Qui ?",     h:"Quel poste, quelle équipe ?" },
+  { k:"ou",      l:"Où ?",      h:"À quelle étape, à quel endroit ?" },
+  { k:"quand",   l:"Quand ?",   h:"Depuis quand, à quel moment ?" },
+  { k:"comment", l:"Comment ?", h:"Comment le défaut est-il détecté ?" },
+  { k:"combien", l:"Combien ?", h:"Nombre de pièces, proportion" }
+];
+const ICON = {
+  plus:"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+  open:"M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z",
+  save:"M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z",
+  image:"M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z",
+  table:"M3 3h18v18H3V3zm2 2v4h6V5H5zm8 0v4h6V5h-6zm-8 6v4h6v-4H5zm8 0v4h6v-4h-6zm-8 6v2h6v-2H5zm8 0v2h6v-2h-6z",
+  print:"M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z",
+  undo:"M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z",
+  book:"M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"
 };
 
-const EXAMPLES = {
-    pizza: {
-        effect: "Pizza Brûlée", details: "La pizza est sortie calcinée après 15min.",
-        causes: { "Main-d'œuvre": ["Inattention", "Oubli minuteur", "Fatigue"], "Méthode": ["Cuisson trop longue", "Température max"], "Matière": ["Pâte trop fine", "Sauce sucrée"], "Milieu": ["Cuisine sombre"], "Moyens": ["Four déréglé", "Thermostat HS"] }
-    },
-    livraison: {
-        effect: "Retard Livraison", details: "Le colis client est arrivé avec 48h de retard.",
-        causes: { "Main-d'œuvre": ["Chauffeur malade", "Erreur d'adresse"], "Méthode": ["Trajet non optimisé"], "Matière": ["Colis fragile", "Étiquette illisible"], "Milieu": ["Embouteillages", "Neige"], "Moyens": ["Camion en panne", "GPS défectueux"] }
-    }
-};
-
-class IshikawaApp {
-    constructor() {
-        this.data = {
-            effect: "Problème à analyser...",
-            effectDetails: "",
-            causes: {}, backlog: [], nextId: 1
-        };
-        CONSTANTS.CATEGORIES.forEach(c => this.data.causes[c] = []);
-        this.dragSource = null;
-        this.ctxItem = null;
-        this.ctxCategory = null;
-        this.confirmCallback = null;
-        this.moveFromBacklog = false; 
-        
-        // Zoom State
-        this.zoomLevel = 1.0;
-
-        document.addEventListener('click', () => {
-            document.getElementById('context-menu').style.display = 'none';
-        });
-
-        this.syncSidebarInputs();
-        this.renderBacklog();
-        this.renderDiagram();
-    }
-
-    generateId() { return this.data.nextId++; }
-
-    // --- ZOOM FUNCTIONS ---
-    zoomIn() { this.setZoom(this.zoomLevel + 0.1); }
-    zoomOut() { this.setZoom(this.zoomLevel - 0.1); }
-    fitToScreen() {
-        const workspace = document.getElementById('workspace');
-        const ratio = (workspace.clientWidth - 40) / CONSTANTS.SVG_W;
-        this.setZoom(Math.min(Math.max(ratio, 0.4), 1.5));
-    }
-    setZoom(level) {
-        this.zoomLevel = Math.max(0.4, Math.min(2.0, level));
-        const svg = document.getElementById('diagram-svg');
-        svg.style.width = `${CONSTANTS.SVG_W * this.zoomLevel}px`;
-        svg.style.height = `${CONSTANTS.SVG_H * this.zoomLevel}px`;
-    }
-
-    // --- 5 WHYS FUNCTIONS & TOOLTIP ---
-    ctx5Whys() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        this.open5WhysModal(this.ctxItem);
-    }
-
-    open5WhysModal(item) {
-        const modal = document.getElementById('modal-5whys');
-        document.getElementById('whys-cause-label').textContent = item.text;
-        const container = document.getElementById('whys-container');
-        container.innerHTML = '';
-
-        if(!item.whys) item.whys = ["", "", "", "", ""];
-
-        for(let i=0; i<5; i++) {
-            const div = document.createElement('div');
-            div.className = 'why-input-container';
-            const prevVal = i > 0 ? item.whys[i-1] : "start";
-            if(prevVal !== "" || item.whys[i] !== "") div.classList.add('active');
-            div.id = `why-box-${i}`;
-            
-            // Indentation visuelle (padding left)
-            div.style.paddingLeft = (i * 20) + 'px';
-            
-            const label = document.createElement('label'); label.textContent = `Pourquoi n°${i+1} ?`;
-            const input = document.createElement('input'); input.type = "text"; input.value = item.whys[i] || ""; input.placeholder = "Réponse...";
-            
-            input.oninput = (e) => {
-                item.whys[i] = e.target.value;
-                if(e.target.value.trim() !== "" && i < 4) { document.getElementById(`why-box-${i+1}`).classList.add('active'); }
-            };
-            div.appendChild(label); div.appendChild(input); container.appendChild(div);
-        }
-        modal.classList.add('open');
-    }
-
-    close5WhysModal() { document.getElementById('modal-5whys').classList.remove('open'); }
-    
-    save5Whys() {
-        this.renderDiagram();
-        this.close5WhysModal();
-        this.showToast("Analyse 5 Pourquoi sauvegardée");
-    }
-
-    // Affichage Info-bulle au survol (Position intelligente)
-    showWhysTooltip(e, item) {
-        if (!item.whys || !item.whys.some(w => w && w.trim() !== "")) return;
-        
-        const tooltip = document.getElementById('whys-tooltip');
-        let html = `<div class="whys-tooltip-header">${item.text}</div>`;
-        
-        item.whys.forEach((w, index) => {
-            if(w && w.trim()) {
-                const marginLeft = index * 15;
-                html += `<div class="whys-tree-item" style="margin-left:${marginLeft}px;">
-                            <div class="whys-question">Pourquoi ${index+1}?</div>
-                            <div class="whys-answer">${w}</div>
-                         </div>`;
-            }
-        });
-        
-        tooltip.innerHTML = html;
-        tooltip.style.display = 'block'; // Afficher pour mesurer
-        
-        // Calcul position intelligente
-        const tooltipWidth = tooltip.offsetWidth;
-        const tooltipHeight = tooltip.offsetHeight;
-        
-        // Position initiale (bas droite du curseur)
-        let left = e.clientX + 20;
-        let top = e.clientY + 20;
-        
-        // Si dépasse à droite, mettre à gauche du curseur
-        if (left + tooltipWidth > window.innerWidth) {
-            left = e.clientX - tooltipWidth - 20;
-        }
-        
-        // Si dépasse en bas, mettre au-dessus du curseur
-        if (top + tooltipHeight > window.innerHeight) {
-            top = e.clientY - tooltipHeight - 20;
-        }
-        
-        // Sécurité pour ne pas être hors écran en haut/gauche
-        if (left < 0) left = 10;
-        if (top < 0) top = 10;
-        
-        tooltip.style.left = left + 'px';
-        tooltip.style.top = top + 'px';
-    }
-
-    hideWhysTooltip() {
-        document.getElementById('whys-tooltip').style.display = 'none';
-    }
-
-    // --- MODAL CONFIRM ---
-    openConfirmModal(msg, actionFn) {
-        document.getElementById('confirm-message').textContent = msg;
-        document.getElementById('modal-confirm').classList.add('open');
-        this.confirmCallback = actionFn;
-    }
-    closeConfirmModal() {
-        document.getElementById('modal-confirm').classList.remove('open');
-        this.confirmCallback = null;
-        const sel = document.getElementById('example-selector');
-        if(sel && sel.value !== "") sel.value = "";
-    }
-    onConfirmYes() { if(this.confirmCallback) this.confirmCallback(); this.closeConfirmModal(); }
-
-    // --- EXAMPLE LOADING ---
-    loadExample(key) {
-        if(!key) return;
-        const example = EXAMPLES[key];
-        if(!example) return;
-        
-        this.openConfirmModal("Charger cet exemple écrasera vos données actuelles. Continuer ?", () => {
-            this.data = { effect: example.effect, effectDetails: example.details, causes: {}, backlog: [], nextId: 1 };
-            CONSTANTS.CATEGORIES.forEach(c => this.data.causes[c] = []);
-            const exCauses = example.causes;
-            for (const [catName, list] of Object.entries(exCauses)) {
-                const targetCat = CONSTANTS.CATEGORIES.find(c => c === catName);
-                if(targetCat && Array.isArray(list)) {
-                    list.forEach(txt => {
-                        this.data.causes[targetCat].push({ id: this.generateId(), text: txt, children: [], isRoot: false, whys: [] });
-                    });
-                }
-            }
-            this.syncSidebarInputs(); this.renderBacklog(); this.renderDiagram(); this.updateRootCauseList();
-            document.getElementById('example-selector').value = ""; this.showToast("Exemple chargé !");
-        });
-    }
-
-    requestReset() {
-        this.openConfirmModal("Voulez-vous vraiment tout effacer et créer un nouveau diagramme ?", () => {
-            this.data = { effect: "Problème à analyser...", effectDetails: "", causes: {}, backlog: [], nextId: 1 };
-            CONSTANTS.CATEGORIES.forEach(c => this.data.causes[c] = []);
-            this.syncSidebarInputs(); this.renderBacklog(); this.renderDiagram(); this.updateRootCauseList();
-            this.showToast("Nouveau diagramme prêt");
-        });
-    }
-
-    // --- LOGIC ---
-    syncSidebarInputs() {
-        const titleInput = document.getElementById('sb-effect-title');
-        const descInput = document.getElementById('sb-effect-desc');
-        if(titleInput) titleInput.value = this.data.effect;
-        if(descInput) descInput.value = this.data.effectDetails;
-    }
-    updateEffectFromSidebar() {
-        const title = document.getElementById('sb-effect-title').value;
-        const desc = document.getElementById('sb-effect-desc').value;
-        this.data.effect = title || "Problème...";
-        this.data.effectDetails = desc;
-        this.renderDiagram();
-    }
-    focusEffectEdit() {
-        const titleInput = document.getElementById('sb-effect-title');
-        if(titleInput) { titleInput.focus(); titleInput.select(); this.showToast("Édition du problème activée"); }
-    }
-
-    showContextMenu(e, item, category) {
-        e.preventDefault(); e.stopPropagation();
-        this.ctxItem = item; this.ctxCategory = category;
-        const menu = document.getElementById('context-menu');
-        if (window.innerWidth < 768) {
-            menu.style.left = '50%'; menu.style.top = '50%'; menu.style.transform = 'translate(-50%, -50%)'; menu.style.position = 'fixed';
-        } else {
-            menu.style.left = `${e.pageX}px`; menu.style.top = `${e.pageY}px`; menu.style.transform = 'none'; menu.style.position = 'absolute';
-        }
-        menu.style.display = 'block';
-    }
-
-    ctxEdit() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        const newTxt = prompt("Modifier le texte :", this.ctxItem.text);
-        if(newTxt !== null && newTxt.trim() !== "") {
-            this.ctxItem.text = newTxt.trim();
-            this.renderDiagram(); this.renderBacklog(); this.updateRootCauseList();
-        }
-    }
-    ctxToggleRoot() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        this.ctxItem.isRoot = !this.ctxItem.isRoot;
-        this.renderDiagram(); this.updateRootCauseList();
-        this.showToast(this.ctxItem.isRoot ? "Cause probable identifiée !" : "Cause probable retirée");
-    }
-    ctxDelete() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        if(confirm(`Supprimer "${this.ctxItem.text}" ?`)) {
-            this.removeItemFromDiagram(this.ctxItem.id);
-            this.renderDiagram(); this.updateRootCauseList();
-        }
-    }
-    ctxToBacklog() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        const removed = this.removeItemFromDiagram(this.ctxItem.id);
-        if(removed) {
-            removed.isRoot = false; this.data.backlog.push(removed);
-            this.renderBacklog(); this.renderDiagram(); this.updateRootCauseList();
-            this.showToast("Renvoyé en réserve");
-        }
-    }
-    ctxMove() {
-        document.getElementById('context-menu').style.display = 'none';
-        if(!this.ctxItem) return;
-        this.moveFromBacklog = false;
-        this.openMoveModalCommon(this.ctxItem, this.ctxCategory);
-    }
-    openMoveModalForBacklog(id) {
-        const item = this.data.backlog.find(i => i.id === id);
-        if(!item) return;
-        this.ctxItem = item; this.moveFromBacklog = true;
-        this.openMoveModalCommon(item, null);
-    }
-    openMoveModalCommon(item, currentCategory) {
-        const modal = document.getElementById('modal-move');
-        const select = document.getElementById('move-category-select');
-        document.getElementById('move-cause-label').textContent = `"${item.text}"`;
-        document.getElementById('move-modal-title').textContent = this.moveFromBacklog ? "Classer la cause" : "Déplacer la cause";
-        select.innerHTML = '';
-        CONSTANTS.CATEGORIES.forEach(cat => {
-            const opt = document.createElement('option'); opt.value = cat; opt.textContent = cat;
-            if(currentCategory && cat === currentCategory) opt.disabled = true;
-            select.appendChild(opt);
-        });
-        modal.classList.add('open');
-    }
-    closeMoveModal() { document.getElementById('modal-move').classList.remove('open'); }
-    confirmMove() {
-        const select = document.getElementById('move-category-select');
-        const targetCat = select.value;
-        if(!this.ctxItem || !targetCat) return;
-        let itemToMove = null;
-        if (this.moveFromBacklog) {
-            this.removeFromBacklog(this.ctxItem.id); itemToMove = this.ctxItem;
-        } else {
-            itemToMove = this.removeItemFromDiagram(this.ctxItem.id);
-        }
-        if(itemToMove) {
-            this.data.causes[targetCat].push(itemToMove);
-            this.renderDiagram(); this.renderBacklog(); this.updateRootCauseList();
-            this.showToast(`Classé dans ${targetCat}`);
-        }
-        this.closeMoveModal();
-    }
-
-    addToBacklog() {
-        const input = document.getElementById('new-cause-input');
-        const text = input.value.trim();
-        if (!text) return;
-        this.data.backlog.push({ id: this.generateId(), text: text, children: [], isRoot: false, whys: [] });
-        input.value = "";
-        this.renderBacklog();
-    }
-    removeFromBacklog(id) { this.data.backlog = this.data.backlog.filter(i => i.id !== id); this.renderBacklog(); }
-    updateBacklogItem(id, newText) {
-        const item = this.data.backlog.find(i => i.id === id); if (item) item.text = newText;
-    }
-    findAndRemove(list, id) {
-        const idx = list.findIndex(i => i.id === id);
-        if (idx !== -1) return list.splice(idx, 1)[0];
-        for (let item of list) {
-            if (item.children) { const found = this.findAndRemove(item.children, id); if (found) return found; }
-        }
-        return null;
-    }
-    removeItemFromDiagram(id) {
-        for (let cat of CONSTANTS.CATEGORIES) { const removed = this.findAndRemove(this.data.causes[cat], id); if (removed) return removed; }
-        return null;
-    }
-    findItem(list, id) {
-        for(let item of list) {
-            if(item.id === id) return item;
-            if(item.children) { const found = this.findItem(item.children, id); if(found) return found; }
-        }
-        return null;
-    }
-    updateRootCauseList() {
-        const listEl = document.getElementById('root-causes-list');
-        listEl.innerHTML = '';
-        let found = false;
-        const scan = (list) => {
-            list.forEach(item => {
-                if(item.isRoot) {
-                    found = true; const li = document.createElement('li'); li.innerHTML = `🎯 ${item.text}`; listEl.appendChild(li);
-                }
-                if(item.children) scan(item.children);
-            });
-        };
-        CONSTANTS.CATEGORIES.forEach(c => scan(this.data.causes[c]));
-        if(!found) listEl.innerHTML = '<li style="color:#aaa; font-weight:normal;">Aucune cause probable sélectionnée</li>';
-    }
-
-    handleDragStart(e, source, item) {
-        this.dragSource = { source, item }; e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', JSON.stringify(item));
-        document.querySelectorAll('.drop-zone').forEach(z => z.style.stroke = "var(--accent)");
-    }
-    handleDragEnd(e) { document.querySelectorAll('.drop-zone').forEach(z => z.style.stroke = "transparent"); this.clearHighlights(); }
-    handleDropCategory(e, category) {
-        e.preventDefault(); e.stopPropagation(); this.clearHighlights();
-        if (!this.dragSource) return;
-        const { source, item } = this.dragSource;
-        let itemToMove = null;
-        if (source === 'backlog') { this.removeFromBacklog(item.id); itemToMove = item; } 
-        else { const removed = this.removeItemFromDiagram(item.id); if(removed) itemToMove = removed; }
-        if(itemToMove) {
-            this.data.causes[category].push(itemToMove);
-            this.renderDiagram(); this.renderBacklog(); this.updateRootCauseList();
-        }
-        this.dragSource = null;
-    }
-    handleDropOnCause(e, targetId, currentDepth, category) {
-        e.preventDefault(); e.stopPropagation(); this.clearHighlights();
-        if (!this.dragSource) return;
-        const { source, item } = this.dragSource;
-        if (source === 'diagram' && item.id === targetId) return;
-        if (currentDepth >= 1) { this.handleDropCategory(e, category); return; }
-        let targetItem = null;
-        for(let cat of CONSTANTS.CATEGORIES) { targetItem = this.findItem(this.data.causes[cat], targetId); if(targetItem) break; }
-        if(!targetItem) return;
-        let itemToMove = null;
-        if (source === 'backlog') { this.removeFromBacklog(item.id); itemToMove = item; } 
-        else { itemToMove = this.removeItemFromDiagram(item.id); }
-        if(itemToMove) {
-            if(!targetItem.children) targetItem.children = [];
-            targetItem.children.push(itemToMove);
-            this.renderDiagram(); this.renderBacklog(); this.updateRootCauseList();
-        }
-        this.dragSource = null;
-    }
-    handleDropBacklog(e) {
-        e.preventDefault(); document.getElementById('backlog-list').classList.remove('drag-over');
-        if (!this.dragSource || this.dragSource.source === 'backlog') return;
-        const removed = this.removeItemFromDiagram(this.dragSource.item.id);
-        if(removed) {
-            removed.isRoot = false; this.data.backlog.push(removed);
-            this.renderBacklog(); this.renderDiagram(); this.updateRootCauseList();
-        }
-        this.dragSource = null;
-    }
-    handleDragOverZone(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-    handleDragLeaveZone(e) { e.currentTarget.classList.remove('drag-over'); }
-    clearHighlights() { document.querySelectorAll('.drop-zone').forEach(el => el.classList.remove('drag-over')); }
-
-    renderBacklog() {
-        const list = document.getElementById('backlog-list');
-        list.innerHTML = '';
-        this.data.backlog.forEach(item => {
-            const div = document.createElement('div');
-            div.className = 'cause-card'; div.draggable = true;
-            div.ondragstart = (e) => this.handleDragStart(e, 'backlog', item);
-            div.ondragend = (e) => this.handleDragEnd(e);
-            div.innerHTML = `
-                <div style="display:flex; align-items:center; flex:1; overflow:hidden;">
-                    <button class="btn-sm" onclick="app.openMoveModalForBacklog(${item.id})">➡️</button>
-                    <div class="cause-text" contenteditable="true" onblur="app.updateBacklogItem(${item.id}, this.innerText)">${item.text}</div>
-                </div>
-                <div class="card-actions"><span onclick="app.removeFromBacklog(${item.id})">×</span></div>
-            `;
-            list.appendChild(div);
-        });
-    }
-
-    renderDiagram() {
-        const svg = document.getElementById('diagram-svg');
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
-        svg.setAttribute('viewBox', `0 0 ${CONSTANTS.SVG_W} ${CONSTANTS.SVG_H}`);
-        
-        const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
-        const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
-        marker.setAttribute("id", "arrowhead"); marker.setAttribute("markerWidth", "10");
-        marker.setAttribute("markerHeight", "7"); marker.setAttribute("refX", "9"); marker.setAttribute("refY", "3.5");
-        marker.setAttribute("orient", "auto");
-        const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-        polygon.setAttribute("points", "0 0, 10 3.5, 0 7"); polygon.setAttribute("fill", "#1a1a1a");
-        marker.appendChild(polygon); defs.appendChild(marker); svg.appendChild(defs);
-
-        this.drawSvgLine(svg, CONSTANTS.SPINE_START, CONSTANTS.SPINE_Y, CONSTANTS.SPINE_END, CONSTANTS.SPINE_Y, 'svg-spine', "#1a1a1a", 'url(#arrowhead)');
-
-        const headGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        headGroup.setAttribute("class", "effect-group");
-        headGroup.setAttribute("transform", `translate(${CONSTANTS.SPINE_END + 10}, ${CONSTANTS.SPINE_Y - 90})`);
-        headGroup.onclick = (e) => { e.stopPropagation(); this.focusEffectEdit(); };
-
-        const headRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        headRect.setAttribute("width", 260); headRect.setAttribute("height", 180);
-        headRect.setAttribute("fill", "white"); headRect.setAttribute("stroke", "#1a1a1a");
-        headRect.setAttribute("stroke-width", "3"); headRect.setAttribute("rx", "8");
-        
-        const iconPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        iconPath.setAttribute("d", CONSTANTS.ICONS["Effect"]);
-        iconPath.setAttribute("transform", "translate(15, 78) scale(1)");
-        iconPath.setAttribute("fill", "#1a1a1a");
-
-        const effectTitle = this.data.effect && this.data.effect.trim() !== "" ? (this.data.effect.length > 25 ? this.data.effect.substring(0,23)+"..." : this.data.effect) : "Saisir un effet...";
-        const headTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        headTitle.textContent = effectTitle;
-        headTitle.setAttribute("x", 130); headTitle.setAttribute("y", 40); 
-        headTitle.setAttribute("text-anchor", "middle"); headTitle.setAttribute("fill", "#1a1a1a");
-        headTitle.setAttribute("font-weight", "bold"); headTitle.setAttribute("font-size", "15px");
-
-        // Helper pour wrap
-        const headDesc = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        headDesc.setAttribute("x", 130); 
-        headDesc.setAttribute("y", 70); 
-        headDesc.setAttribute("text-anchor", "middle"); 
-        headDesc.setAttribute("fill", "#555");
-        headDesc.setAttribute("font-size", "14px");
-        
-        const details = this.data.effectDetails || "Détails (QQOQCP)...";
-        // Simple wrap logic
-        const maxChars = 32; 
-        const words = details.split(' ');
-        let line = '';
-        let dy = 0;
-        
-        words.forEach(word => {
-            const testLine = line + word + ' ';
-            if (testLine.length > maxChars) {
-                const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-                tspan.setAttribute("x", 130);
-                tspan.setAttribute("dy", dy === 0 ? "0" : "1.2em");
-                tspan.textContent = line;
-                headDesc.appendChild(tspan);
-                line = word + ' ';
-                dy += 1;
-            } else {
-                line = testLine;
-            }
-        });
-        const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        tspan.setAttribute("x", 130);
-        tspan.setAttribute("dy", dy === 0 ? "0" : "1.2em");
-        tspan.textContent = line;
-        headDesc.appendChild(tspan);
-
-        headGroup.appendChild(headRect); headGroup.appendChild(iconPath);
-        headGroup.appendChild(headTitle); headGroup.appendChild(headDesc);
-        svg.appendChild(headGroup);
-
-        const spacing = 190; const startX = 200;
-        CONSTANTS.CATEGORIES.forEach((cat, index) => {
-            const isTop = (index % 2 === 0);
-            const color = CONSTANTS.CAT_COLORS[index];
-            const xBase = startX + (index * spacing);
-            const yBase = CONSTANTS.SPINE_Y;
-            const xEnd = xBase - 50;
-            const yEnd = isTop ? 60 : 640;
-
-            this.drawSvgLine(svg, xEnd, yEnd, xBase, yBase, 'svg-rib', color);
-
-            const zone = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            zone.setAttribute("x", xEnd - 100); zone.setAttribute("y", isTop ? 0 : 350);
-            zone.setAttribute("width", 220); zone.setAttribute("height", 350);
-            zone.setAttribute("class", "drop-zone");
-            zone.ondragover = (e) => this.handleDragOverZone(e);
-            zone.ondragleave = (e) => this.handleDragLeaveZone(e);
-            zone.ondrop = (e) => this.handleDropCategory(e, cat);
-            svg.insertBefore(zone, svg.firstChild);
-
-            const labelGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
-            const rectW = 160; const rectH = 34;
-            const labelRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            labelRect.setAttribute("x", xEnd - rectW/2); labelRect.setAttribute("y", isTop ? yEnd - 40 : yEnd + 10);
-            labelRect.setAttribute("width", rectW); labelRect.setAttribute("height", rectH);
-            labelRect.setAttribute("fill", color); labelRect.setAttribute("rx", "4"); labelRect.setAttribute("class", "svg-category-rect");
-            
-            const catIcon = document.createElementNS("http://www.w3.org/2000/svg", "path");
-            catIcon.setAttribute("d", CONSTANTS.ICONS[cat] || "");
-            catIcon.setAttribute("transform", `translate(${xEnd - rectW/2 + 10}, ${isTop ? yEnd - 35 : yEnd + 15}) scale(1)`);
-            catIcon.setAttribute("fill", "white");
-
-            const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            labelText.setAttribute("x", xEnd + 10); labelText.setAttribute("y", isTop ? yEnd - 18 : yEnd + 33);
-            labelText.textContent = cat;
-            labelText.setAttribute("fill", "white"); labelText.setAttribute("font-weight", "bold");
-            labelText.setAttribute("font-size", "16px"); labelText.setAttribute("text-anchor", "middle");
-
-            labelGroup.appendChild(labelRect); labelGroup.appendChild(catIcon);
-            labelGroup.appendChild(labelText);
-            svg.appendChild(labelGroup);
-
-            this.renderCausesRecursive(svg, this.data.causes[cat], xEnd, yEnd, xBase, yBase, isTop, 0, color, cat);
-        });
-    }
-
-    renderCausesRecursive(svg, items, x1, y1, x2, y2, isTop, depth, color, category) {
-        if (!items || items.length === 0) return;
-        const count = items.length;
-        const xStep = (x2 - x1) / (count + 1);
-        items.forEach((item, i) => {
-            const cx = x1 + xStep * (i + 1);
-            const cy = y1 + (y2 - y1)/(count+1)*(i+1);
-            const lineLen = 145; const lx = cx + lineLen; 
-            this.drawSvgLine(svg, cx, cy, lx, cy, 'connector-line', color);
-            this.drawCauseBox(svg, item, lx, cy, depth, color, category);
-            if (item.children && item.children.length > 0) {
-                item.children.forEach((child, j) => {
-                    const sx = cx + 20 + (j * 30);
-                    const sy = cy;
-                    const syEnd = isTop ? cy + 45 : cy - 45;
-                    this.drawSvgLine(svg, sx, sy, sx, syEnd, 'connector-line', color);
-                    this.drawCauseBox(svg, child, sx, syEnd, depth + 1, color, category);
-                });
-            }
-        });
-    }
-
-    drawCauseBox(svg, item, x, y, depth, color, category) {
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", `translate(${x}, ${y})`);
-        g.setAttribute("class", "cause-group");
-        g.draggable = true;
-        g.ondragstart = (e) => { e.stopPropagation(); this.handleDragStart(e, 'diagram', item); };
-        g.ondragend = (e) => this.handleDragEnd(e);
-        g.onclick = (e) => { e.stopPropagation(); app.showContextMenu(e, item, category); };
-        g.oncontextmenu = (e) => { e.preventDefault(); e.stopPropagation(); app.showContextMenu(e, item, category); };
-        
-        g.onmouseenter = (e) => app.showWhysTooltip(e, item);
-        g.onmouseleave = () => app.hideWhysTooltip();
-
-        if (depth < 1) {
-            g.ondragover = (e) => { e.preventDefault(); e.stopPropagation(); };
-            g.ondrop = (e) => this.handleDropOnCause(e, item.id, depth, category);
-        }
-
-        const padding = 8; const charWidth = 8.5; 
-        const width = Math.max(90, item.text.length * charWidth + padding * 2); 
-        const height = 30; 
-        
-        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        rect.setAttribute("x", -5); rect.setAttribute("y", -height/2);
-        rect.setAttribute("width", width); rect.setAttribute("height", height);
-        
-        if(item.isRoot) {
-            rect.setAttribute("fill", "#fff5f5");
-            rect.setAttribute("stroke", "#e74c3c");
-            rect.setAttribute("stroke-width", "3");
-        } else {
-            rect.setAttribute("fill", "white");
-            rect.setAttribute("stroke", color);
-            rect.setAttribute("stroke-width", "1");
-        }
-        rect.setAttribute("rx", "4");
-        
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.textContent = item.text.length > 25 ? item.text.substring(0,23)+"..." : item.text;
-        text.setAttribute("dy", 5); text.setAttribute("dx", 5);
-        text.setAttribute("fill", "#2d3436");
-        text.setAttribute("font-size", "14px"); 
-        text.setAttribute("font-weight", item.isRoot ? "800" : "600");
-        text.setAttribute("pointer-events", "none");
-
-        // INDICATEUR VISUEL (ICON) pour cause probable
-        if(item.isRoot) {
-            const rootIcon = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            rootIcon.textContent = "🎯";
-            rootIcon.setAttribute("x", width - 20);
-            rootIcon.setAttribute("y", 5);
-            rootIcon.setAttribute("font-size", "14px");
-            g.appendChild(rootIcon);
-        }
-
-        // Indicateur 5 pourquoi
-        if(item.whys && item.whys.some(w => w !== "")) {
-            const whyIndicator = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            whyIndicator.textContent = "❓";
-            whyIndicator.setAttribute("x", item.isRoot ? width - 40 : width - 15); // Décalé si icône racine présente
-            whyIndicator.setAttribute("y", -5);
-            whyIndicator.setAttribute("font-size", "12px");
-            g.appendChild(whyIndicator);
-        }
-
-        g.appendChild(rect); g.appendChild(text);
-        g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "title")).textContent = item.text;
-        svg.appendChild(g);
-    }
-
-    drawSvgLine(svg, x1, y1, x2, y2, className, color=null, markerEnd=null) {
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", x1); line.setAttribute("y1", y1);
-        line.setAttribute("x2", x2); line.setAttribute("y2", y2);
-        if(className === 'svg-spine') { line.setAttribute("stroke", "#1a1a1a"); line.setAttribute("stroke-width", "6"); } 
-        else if(className === 'svg-rib') { line.setAttribute("stroke-width", "4"); } 
-        else { line.setAttribute("stroke-width", "2"); }
-        if(color) line.setAttribute("stroke", color);
-        if(markerEnd) line.setAttribute("marker-end", markerEnd);
-        svg.appendChild(line);
-    }
-
-    showToast(msg) {
-        const t = document.getElementById('toast');
-        t.innerText = msg; t.className = "show";
-        setTimeout(() => t.className = "", 3000);
-    }
-
-    exportImage() {
-        const svg = document.getElementById('diagram-svg');
-        const clone = svg.cloneNode(true); 
-        clone.style.transform = "none"; 
-        clone.style.width = `${CONSTANTS.SVG_W}px`;
-        clone.style.height = `${CONSTANTS.SVG_H}px`;
-        
-        const dropZones = clone.querySelectorAll('.drop-zone');
-        dropZones.forEach(el => el.remove());
-
-        const serializer = new XMLSerializer();
-        const svgString = serializer.serializeToString(clone);
-        const img = new Image();
-        const svgBlob = new Blob([svgString], {type: "image/svg+xml;charset=utf-8"});
-        const url = URL.createObjectURL(svgBlob);
-        img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = CONSTANTS.SVG_W * 1.5; 
-            canvas.height = CONSTANTS.SVG_H * 1.5;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = "white"; 
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const a = document.createElement('a');
-            a.download = "ishikawa.jpg"; 
-            a.href = canvas.toDataURL("image/jpeg", 0.9);
-            a.click(); 
-            URL.revokeObjectURL(url);
-            this.showToast("Image JPEG générée");
-        };
-        img.src = url;
-    }
-
-    exportExcel() {
-        let rows = "";
-        const scan = (cat, item, d) => {
-            let row = `<Row><Cell><Data ss:Type="String">${cat}</Data></Cell>`;
-            row += `<Cell><Data ss:Type="String">${d===0?item.text:''}</Data></Cell>`;
-            row += `<Cell><Data ss:Type="String">${d===1?item.text:''}</Data></Cell>`;
-            row += `<Cell><Data ss:Type="String">${item.isRoot ? "OUI" : ""}</Data></Cell>`;
-            const whysText = item.whys ? item.whys.filter(w=>w).join(" -> ") : "";
-            row += `<Cell><Data ss:Type="String">${whysText}</Data></Cell></Row>`;
-            rows += row;
-            if(item.children) item.children.forEach(c => scan(cat, c, d+1));
-        };
-        CONSTANTS.CATEGORIES.forEach(cat => this.data.causes[cat].forEach(i => scan(cat, i, 0)));
-        const tmpl = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Ishikawa"><Table><Row><Cell><Data ss:Type="String">Effet: ${this.data.effect}</Data></Cell></Row><Row><Cell><Data ss:Type="String">QQOQCP: ${this.data.effectDetails}</Data></Cell></Row><Row><Cell><Data ss:Type="String">Famille</Data></Cell><Cell><Data ss:Type="String">Cause</Data></Cell><Cell><Data ss:Type="String">Sous-cause</Data></Cell><Cell><Data ss:Type="String">Racine?</Data></Cell><Cell><Data ss:Type="String">5 Pourquoi</Data></Cell></Row>${rows}</Table></Worksheet></Workbook>`;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([tmpl], {type: "application/vnd.ms-excel"}));
-        a.download = "ishikawa.xls"; a.click();
-    }
+/* ---------- Exemples ---------- */
+function mk(text, o = {}, children = []) {
+  return { text, status:o.s||"averifier", verif:o.v||"", points:o.p||0, probable:!!o.r, whys:o.w||[], action:o.a||{}, children: children.map(c => typeof c === "string" ? mk(c) : c) };
 }
-const app = new IshikawaApp();
-// Init default fit
-window.onload = () => { setTimeout(() => app.fitToScreen(), 100); };
+const EXAMPLES = {
+  carrure: { label:"Horlogerie : rayures sur carrures polies", data:{
+    version:2, sixM:true,
+    effect:{ title:"Rayures sur les carrures polies", q:{
+      quoi:"Rayures fines sur les flancs polis de carrures en acier 316L",
+      qui:"Poste de polissage n° 2, équipe du matin",
+      ou:"Défaut détecté au contrôle esthétique final",
+      quand:"Depuis le 3 novembre, après le changement de pâte",
+      comment:"Contrôle visuel à la loupe 4 ×",
+      combien:"18 carrures rebutées sur 120 (15 %)" } },
+    causes:{
+      mo:[ mk("Pression d’appui trop forte sur le disque",{p:3},[ mk("Opérateur formé depuis moins d’un mois",{p:1}) ]),
+           mk("Disque non changé à la fréquence prévue",{p:2}) ],
+      methode:[ mk("Pas de nettoyage entre le prépolissage et le polissage final",{ s:"confirmee", p:8, r:true,
+                  v:"Observation au poste pendant deux jours : aucun nettoyage entre les deux pâtes",
+                  w:["Le nettoyage intermédiaire ne figure pas dans le mode opératoire.",
+                     "Le mode opératoire n’a pas été mis à jour lors du changement de pâte en octobre.",
+                     "Aucune revue du mode opératoire n’est prévue lors d’un changement de consommable."],
+                  a:{ quoi:"Ajouter le nettoyage intermédiaire au mode opératoire. Prévoir une revue du mode opératoire à chaque changement de consommable.",
+                      qui:"Responsable de l’atelier de terminaison", quand:"2027-01-15" } },
+                  [ mk("Mode opératoire non affiché au poste",{p:2}) ]),
+                mk("Gamme sans contrôle intermédiaire",{p:1}) ],
+      matiere:[ mk("Pâte de polissage contaminée par des grains grossiers",{ p:5, r:true, v:"Examen d’un échantillon de pâte au microscope",
+                  w:["Les pots de pâte restent ouverts à côté du poste de prépolissage."] }),
+                mk("Inclusions dans l’acier 316L",{ s:"ecartee", p:1, v:"Certificat matière conforme, aucune inclusion au contrôle métallographique" }) ],
+      milieu:[ mk("Poussières d’abrasif dans l’air de l’atelier",{p:2}), mk("Éclairage insuffisant au poste de polissage",{p:1}) ],
+      moyens:[ mk("Disque en coton usé ou encrassé",{ s:"confirmee", p:4, v:"Disque du poste 2 comparé à un disque neuf : fibres chargées de pâte" }),
+               mk("Faux-rond de la broche du tour à polir",{ v:"Mesure du faux-rond au comparateur" }) ],
+      mesure:[ mk("Éclairage de contrôle non normalisé",{p:1}), mk("Pas d’étalon visuel des défauts admis",{p:2}) ]
+    },
+    backlog:[ mk("Cadence augmentée en novembre") ]
+  }},
+  pizza: { label:"Pizza brûlée", data:{
+    version:2, effect:{ title:"Pizza brûlée", q:{ quoi:"Pizza calcinée à la sortie du four", quand:"Après 15 min de cuisson" } },
+    causes:{ mo:[mk("Inattention"),mk("Minuteur oublié"),mk("Fatigue")], methode:[mk("Cuisson trop longue"),mk("Température trop élevée")],
+             matiere:[mk("Pâte trop fine"),mk("Sauce trop sucrée")], milieu:[mk("Cuisine mal éclairée")], moyens:[mk("Four déréglé",{},["Thermostat défectueux"])] } }},
+  livraison: { label:"Retard de livraison", data:{
+    version:2, effect:{ title:"Retard de livraison", q:{ quoi:"Colis arrivé chez le client avec 48 h de retard" } },
+    causes:{ mo:[mk("Chauffeur malade"),mk("Erreur d’adresse")], methode:[mk("Trajet non optimisé")], matiere:[mk("Colis fragile"),mk("Étiquette illisible")],
+             milieu:[mk("Embouteillages"),mk("Neige")], moyens:[mk("Camion en panne"),mk("GPS défectueux")] } }}
+};
+
+/* ---------- Utilitaires ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const str = v => (v == null ? "" : String(v));
+const trunc = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${m[3]}.${m[2]}.${m[1]}` : str(s); };
+const pts = n => `${n} pt${n > 1 ? "s" : ""}`;
+const slug = s => (str(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "diagramme");
+
+const mctx = document.createElement("canvas").getContext("2d");
+function tw(s, fs, fw) { mctx.font = `${fw} ${fs}px ${FONT}`; return mctx.measureText(s).width; }
+function wrapText(s, maxW, fs, fw, maxLines) {
+  const words = str(s).replace(/\s+/g, " ").trim().split(" ");
+  const lines = []; let cur = "";
+  for (let w of words) {
+    while (w && tw(w, fs, fw) > maxW) {               // mot trop long : coupure
+      let k = w.length; while (k > 1 && tw(w.slice(0, k), fs, fw) > maxW) k--;
+      if (cur) { lines.push(cur); cur = ""; }
+      lines.push(w.slice(0, k)); w = w.slice(k);
+    }
+    if (!w) continue;
+    const t = cur ? cur + " " + w : w;
+    if (tw(t, fs, fw) <= maxW) cur = t; else { if (cur) lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  if (!lines.length) lines.push("");
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    let last = kept[maxLines - 1] + "…";
+    while (last.length > 2 && tw(last, fs, fw) > maxW) last = last.slice(0, -2) + "…";
+    kept[maxLines - 1] = last; return kept;
+  }
+  return lines;
+}
+function el(tag, attrs, parent, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+  if (text != null) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- Données ---------- */
+function blankData() {
+  const causes = {}; CATS.forEach(c => causes[c.id] = []);
+  return { version:2, meta:{ nom:"", classe:"", date:today() }, effect:{ title:"", q:Object.fromEntries(QQ.map(f=>[f.k,""])) },
+           sixM:false, causes, backlog:[], nextId:1 };
+}
+function blankItem(id, text) {
+  return { id, text, children:[], status:"averifier", verif:"", points:0, probable:false, whys:["","","","",""], action:{ quoi:"", qui:"", quand:"" } };
+}
+/* Accepte le format actuel (version 2) et celui de l'ancienne application. */
+function normalize(raw) {
+  if (!raw || typeof raw !== "object") throw new Error("format");
+  const d = blankData(); let id = 1;
+  const norm = (o, depth) => {
+    o = o || {};
+    const it = blankItem(id++, str(o.text).trim() || "(sans intitulé)");
+    if (o.status in STATUS) it.status = o.status;
+    it.verif = str(o.verif);
+    it.points = Math.max(0, Math.min(999, parseInt(o.points, 10) || 0));
+    it.probable = !!(o.probable || o.isRoot) && it.status !== "ecartee";
+    const w = Array.isArray(o.whys) ? o.whys : [];
+    it.whys = [0,1,2,3,4].map(i => str(w[i]));
+    const a = o.action || {};
+    it.action = { quoi:str(a.quoi), qui:str(a.qui), quand:str(a.quand) };
+    if (depth === 0 && Array.isArray(o.children)) it.children = o.children.map(c => norm(c, 1));
+    return it;
+  };
+  const meta = raw.meta || {};
+  d.meta = { nom:str(meta.nom), classe:str(meta.classe), date:str(meta.date) || today() };
+  if (raw.version === 2) {
+    const e = raw.effect || {}; d.effect.title = str(e.title);
+    QQ.forEach(f => d.effect.q[f.k] = str((e.q || {})[f.k]));
+    CATS.forEach(c => { const L = (raw.causes || {})[c.id]; if (Array.isArray(L)) d.causes[c.id] = L.map(o => norm(o, 0)); });
+    d.sixM = !!raw.sixM;
+  } else {
+    d.effect.title = str(raw.effect) === "Problème à analyser..." ? "" : str(raw.effect);
+    d.effect.q.quoi = str(raw.effectDetails);
+    const map = {}; CATS.forEach(c => { map[c.label] = c.id; map[c.label.replace("’","'")] = c.id; });
+    for (const [k, v] of Object.entries(raw.causes || {})) if (map[k] && Array.isArray(v)) d.causes[map[k]] = v.map(o => norm(o, 0));
+  }
+  d.backlog = (Array.isArray(raw.backlog) ? raw.backlog : []).map(o => norm(o, 1));
+  if (d.causes.mesure.length) d.sixM = true;
+  d.nextId = id;
+  return d;
+}
+const whyCount = it => { let n = 0; while (n < 5 && it.whys[n].trim()) n++; return n; };
+const rootOf = it => { const n = whyCount(it); return n ? it.whys[n - 1].trim() : ""; };
+const hasContent = d => d.effect.title || d.backlog.length || CATS.some(c => d.causes[c.id].length);
+
+/* ---------- Classeur Excel (.xlsx) sans bibliothèque ---------- */
+const XLSX = {
+  crcTable: (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })(),
+  crc(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = XLSX.crcTable[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; },
+  zip(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(f.data), crc = XLSX.crc(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,data.length,true);
+      h.setUint32(22,data.length,true); h.setUint16(26,name.length,true); h.setUint16(28,0,true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true);
+      c.setUint16(28,name.length,true); c.setUint32(42,off,true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const cdSize = central.reduce((s, p) => s + p.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true);
+    e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  },
+  col(n) { let s = ""; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; },
+  x(s) { return str(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); },
+  sheet(rows, widths) {
+    let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+    x += '<cols>' + widths.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("") + '</cols><sheetData>';
+    rows.forEach((r, ri) => {
+      x += `<row r="${ri+1}">`;
+      r.forEach((c, ci) => {
+        if (c == null) return;
+        const o = typeof c === "object" ? c : { v:c }, ref = XLSX.col(ci) + (ri + 1), s = o.s ? ` s="${o.s}"` : "";
+        if (typeof o.v === "number") x += `<c r="${ref}"${s}><v>${o.v}</v></c>`;
+        else if (o.v === "" || o.v == null) { if (o.s) x += `<c r="${ref}"${s}/>`; }
+        else x += `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${XLSX.x(o.v)}</t></is></c>`;
+      });
+      x += '</row>';
+    });
+    return x + '</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape"/></worksheet>';
+  },
+  build(sheets) {
+    const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      sheets.map((s, i) => `<sheet name="${XLSX.x(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("") + '</sheets></workbook>';
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      sheets.map((s, i) => `<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("") +
+      `<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+    const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("") +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+    const root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    const B = '<border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border>';
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF1A1A1A"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFCFA346"/><name val="Calibri"/></font></fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1A1A1A"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4E8CB"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      `<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${B}</borders>` +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+      '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    const files = [
+      { name:"[Content_Types].xml", data:ct }, { name:"_rels/.rels", data:root },
+      { name:"xl/workbook.xml", data:wb }, { name:"xl/_rels/workbook.xml.rels", data:rels }, { name:"xl/styles.xml", data:styles },
+      ...sheets.map((s, i) => ({ name:`xl/worksheets/sheet${i+1}.xml`, data:XLSX.sheet(s.rows, s.widths) }))
+    ];
+    return XLSX.zip(files);
+  }
+};
+
+/* =========================================================
+   Application
+   ========================================================= */
+class App {
+  constructor() {
+    this.d = blankData();
+    this.zoom = 1; this.autoFit = true; this.f = null; this.drag = null;
+    this.canStore = true; this.hist = [];
+    try {
+      const s = localStorage.getItem(STORE_KEY);
+      if (s) this.d = normalize(JSON.parse(s));
+    } catch (e) { this.canStore = false; }
+    this.buildStatic();
+    this.bind();
+    this.syncInputs();
+    this.renderAll();
+    this.last = JSON.stringify(this.d);
+    requestAnimationFrame(() => this.fit());
+  }
+
+  /* ----- Familles actives ----- */
+  activeCats() { return CATS.filter(c => !c.optional || this.d.sixM); }
+  *iter() {
+    for (const c of CATS) for (const it of this.d.causes[c.id]) {
+      yield { it, cat:c, parent:null };
+      for (const ch of it.children) yield { it:ch, cat:c, parent:it };
+    }
+  }
+  locate(id) {
+    for (const c of CATS) {
+      const L = this.d.causes[c.id];
+      for (const it of L) {
+        if (it.id === id) return { it, list:L, cat:c, parent:null };
+        const ch = it.children.find(x => x.id === id);
+        if (ch) return { it:ch, list:it.children, cat:c, parent:it };
+      }
+    }
+    const b = this.d.backlog.find(x => x.id === id);
+    return b ? { it:b, list:this.d.backlog, cat:null, parent:null } : null;
+  }
+  detach(id) { const l = this.locate(id); if (!l) return null; l.list.splice(l.list.indexOf(l.it), 1); return l.it; }
+
+  /* Déplace une cause : vers la réserve, une famille ou sous une cause principale. */
+  moveTo(id, t) {
+    const loc = this.locate(id); if (!loc) return false;
+    if (t.kind === "cause") {
+      let tl = this.locate(t.id);
+      if (!tl || !tl.cat) return false;
+      if (tl.parent) tl = this.locate(tl.parent.id);
+      if (tl.it.id === id) return false;
+      if (loc.parent && loc.parent.id === tl.it.id) return false;
+      if (loc.it.children.length) {
+        this.toast("Une cause qui a des sous-causes reste une cause principale.");
+        t = { kind:"cat", cat:tl.cat.id };
+      } else {
+        this.detach(id); tl.it.children.push(loc.it); return true;
+      }
+    }
+    if (t.kind === "cat") {
+      if (!loc.parent && loc.cat && loc.cat.id === t.cat) return false;
+      this.detach(id); this.d.causes[t.cat].push(loc.it); return true;
+    }
+    if (t.kind === "backlog") {
+      if (!loc.cat) return false;
+      this.detach(id);
+      const it = loc.it, kids = it.children; it.children = [];
+      [it, ...kids].forEach(x => { x.probable = false; this.d.backlog.push(x); });
+      return true;
+    }
+    return false;
+  }
+
+  commit() {
+    const now = JSON.stringify(this.d);
+    if (this.last && this.last !== now) { this.hist.push(this.last); if (this.hist.length > 50) this.hist.shift(); }
+    this.last = now;
+    this.renderAll(); this.scheduleSave();
+  }
+  undo() {
+    if (!this.hist.length) { this.toast("Aucune action à annuler."); return; }
+    this.d = normalize(JSON.parse(this.hist.pop()));
+    this.last = JSON.stringify(this.d);
+    this.syncInputs(); this.renderAll(); this.scheduleSave();
+    this.toast("Dernière action annulée");
+  }
+  scheduleSave() {
+    clearTimeout(this._st);
+    this._st = setTimeout(() => {
+      this.last = JSON.stringify(this.d);
+      try { localStorage.setItem(STORE_KEY, this.last); this.setSaveState(true); }
+      catch (e) { this.setSaveState(false); }
+    }, 300);
+  }
+  setSaveState(ok) {
+    const s = $("#save-state");
+    s.classList.toggle("off", !ok);
+    s.textContent = ok ? "Sauvegarde automatique" : "Sauvegarde automatique indisponible";
+  }
+
+  /* ----- Construction des éléments fixes ----- */
+  buildStatic() {
+    $("#qq").innerHTML = QQ.map(f => `<div class="field"><label for="q-${f.k}">${f.l} <i>${f.h}</i></label><textarea id="q-${f.k}" class="inp" rows="2" data-q="${f.k}"></textarea></div>`).join("");
+    const exOpts = Object.entries(EXAMPLES).map(([k, e]) => `<option value="${k}">${esc(e.label)}</option>`).join("");
+    const b = (act, icon, label, cls = "") => `<button class="tb ${cls}" data-act="${act}" title="${label}"><svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg><span class="lb">${label}</span></button>`;
+    $("#actions").innerHTML =
+      `<select class="tb" id="ex" title="Charger un exemple"><option value="">Exemples…</option>${exOpts}</select>` +
+      b("undo","undo","Annuler") + b("new","plus","Nouveau") + b("open","open","Ouvrir") + b("save","save","Enregistrer") +
+      '<span class="tb-sep"></span>' +
+      b("jpg","image","Image","gold") + b("xlsx","table","Excel","gold") + b("print","print","Imprimer","gold");
+    const s = (act, icon, label) => `<button data-act="${act}"><svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>${label}</button>`;
+    $("#sheet-in").innerHTML =
+      '<h5>Exemples</h5>' + Object.entries(EXAMPLES).map(([k, e]) => `<button data-act="example" data-ex="${k}"><svg viewBox="0 0 24 24"><path d="${ICON.book}"/></svg>${esc(e.label)}</button>`).join("") +
+      '<h5>Fichier</h5>' + s("undo","undo","Annuler la dernière action") + s("new","plus","Nouveau diagramme") + s("open","open","Ouvrir un fichier (.json)") + s("save","save","Enregistrer le fichier (.json)") +
+      '<h5>Exporter</h5>' + s("jpg","image","Image JPEG") + s("xlsx","table","Classeur Excel") + s("print","print","Imprimer ou PDF (A4 paysage)");
+  }
+
+  /* ----- Événements ----- */
+  bind() {
+    // Identification et problème
+    const metaMap = { "m-nom":"nom", "m-classe":"classe", "m-date":"date" };
+    Object.entries(metaMap).forEach(([id, k]) => $("#" + id).addEventListener("input", e => { this.d.meta[k] = e.target.value; this.renderDiagram(); this.scheduleSave(); }));
+    $("#e-title").addEventListener("input", e => { this.d.effect.title = e.target.value; this.renderDiagram(); this.scheduleSave(); });
+    $$("#qq textarea").forEach(t => t.addEventListener("input", e => { this.d.effect.q[e.target.dataset.q] = e.target.value; this.renderDiagram(); this.scheduleSave(); }));
+    $("#six").addEventListener("change", e => this.setSix(e.target.checked));
+    $("#add-cause").addEventListener("click", () => this.addCause());
+    $("#new-cause").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); this.addCause(); } });
+    $("#ex").addEventListener("change", e => { const k = e.target.value; e.target.value = ""; if (k) this.loadExample(k); });
+
+    // Actions (délégation)
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-act]"); if (!a) return;
+      const id = a.dataset.id ? +a.dataset.id : null;
+      switch (a.dataset.act) {
+        case "undo": this.closeSheet(); this.undo(); break;
+        case "new": this.closeSheet(); this.requestNew(); break;
+        case "open": this.closeSheet(); $("#file").click(); break;
+        case "save": this.closeSheet(); this.saveJson(); break;
+        case "jpg": this.closeSheet(); this.exportImage(); break;
+        case "xlsx": this.closeSheet(); this.exportXlsx(); break;
+        case "print": this.closeSheet(); this.print(); break;
+        case "example": this.closeSheet(); this.loadExample(a.dataset.ex); break;
+        case "classer": case "open-fiche": this.openFiche(id, a.dataset.sec); break;
+        case "delb": this.detach(id); this.commit(); break;
+        case "addstrip": this.openInput(null); break;
+        case "pts": this.addPoints(id, +a.dataset.d, a); break;
+        case "cycle": this.cycleStatus(id); break;
+        case "star": this.toggleProbable(id); break;
+      }
+    });
+    $("#menu-btn").addEventListener("click", () => $("#sheet").classList.add("open"));
+    $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") this.closeSheet(); });
+    $("#file").addEventListener("change", e => this.openJson(e.target.files[0]));
+
+    // Vues sur smartphone
+    $$(".bottomnav button").forEach(b => b.addEventListener("click", () => this.setView(b.dataset.view)));
+
+    // Zoom
+    $("#z-in").addEventListener("click", () => this.setZoom(this.zoom * 1.15));
+    $("#z-out").addEventListener("click", () => this.setZoom(this.zoom / 1.15));
+    $("#z-fit").addEventListener("click", () => this.fit());
+    $("#canvas").addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); this.setZoom(this.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); } }, { passive:false });
+    window.addEventListener("resize", () => { if (this.autoFit) this.fit(); });
+
+    // Fenêtres
+    $$(".overlay [data-close]").forEach(b => b.addEventListener("click", () => this.closeModal(b.closest(".overlay"))));
+    $$(".overlay").forEach(o => o.addEventListener("pointerdown", e => { if (e.target === o) o._down = true; }));
+    $$(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o && o._down) this.closeModal(o); o._down = false; }));
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest("input,textarea,select") && !$$(".overlay.open").length) { e.preventDefault(); this.undo(); return; }
+      if (e.key !== "Escape") return;
+      if ($("#sheet").classList.contains("open")) return this.closeSheet();
+      const open = $$(".overlay.open").pop(); if (open) this.closeModal(open);
+    });
+    $("#c-yes").addEventListener("click", () => { const f = this._yes; this._no = null; this.closeModal($("#m-confirm")); if (f) f(); });
+    $("#c-no").addEventListener("click", () => this.closeModal($("#m-confirm")));
+    $("#i-ok").addEventListener("click", () => this.confirmInput());
+    $("#i-val").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); this.confirmInput(); } });
+
+    // Fiche
+    $("#f-cat").addEventListener("change", () => this.fillParent());
+    $$("#f-status button").forEach(b => b.addEventListener("click", () => this.setFicheStatus(b.dataset.v)));
+    $$("[data-fd]").forEach(b => b.addEventListener("click", () => { const d = this.f.draft; d.points = Math.max(0, Math.min(999, d.points + +b.dataset.fd)); $("#f-points").textContent = d.points; }));
+    $("#f-text").addEventListener("input", () => this.refreshWhys());
+    $("#f-save").addEventListener("click", () => this.saveFiche());
+    $("#f-del").addEventListener("click", () => this.deleteFromFiche());
+
+    // Impression
+    window.addEventListener("beforeprint", () => this.buildPrint());
+    window.addEventListener("afterprint", () => { $("#print-area").innerHTML = ""; });
+
+    this.bindDrag();
+  }
+
+  syncInputs() {
+    $("#m-nom").value = this.d.meta.nom; $("#m-classe").value = this.d.meta.classe; $("#m-date").value = this.d.meta.date;
+    $("#e-title").value = this.d.effect.title;
+    QQ.forEach(f => $("#q-" + f.k).value = this.d.effect.q[f.k]);
+    $("#six").checked = this.d.sixM;
+  }
+
+  setView(v) {
+    document.body.classList.toggle("v-steps", v === "steps");
+    document.body.classList.toggle("v-diagram", v === "diagram");
+    $$(".bottomnav button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+    if (v === "diagram") requestAnimationFrame(() => this.fit());
+  }
+  isMobile() { return window.matchMedia("(max-width:820px)").matches; }
+  closeSheet() { $("#sheet").classList.remove("open"); }
+
+  /* ----- Glisser-déposer (souris, stylet et doigt) ----- */
+  bindDrag() {
+    document.addEventListener("pointerdown", e => {
+      if (e.button > 0 || this.drag) return;
+      if (e.target.closest("button,input,textarea,select,a")) return;
+      const src = e.target.closest("[data-drag]"); if (!src) return;
+      this.drag = { id:+src.dataset.drag, src, pid:e.pointerId, x0:e.clientX, y0:e.clientY, started:false, target:null };
+    });
+    window.addEventListener("pointermove", e => {
+      const d = this.drag; if (!d || e.pointerId !== d.pid) return;
+      if (!d.started) {
+        if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6) return;
+        const loc = this.locate(d.id); if (!loc) { this.drag = null; return; }
+        d.started = true;
+        d.ghost = document.createElement("div"); d.ghost.className = "ghost"; d.ghost.textContent = loc.it.text;
+        document.body.appendChild(d.ghost);
+        document.body.classList.add("is-dragging");
+        d.src.classList.add("dragging");
+      }
+      e.preventDefault();
+      d.ghost.style.left = e.clientX + "px"; d.ghost.style.top = e.clientY + "px";
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      let t = hit ? hit.closest("[data-drop]") : null;
+      if (t && t.dataset.drop === "cause:" + d.id) t = hit.parentNode.closest("[data-drop]:not(.cause)") || null;
+      if (t !== d.target) { if (d.target) d.target.classList.remove("drop-hover"); d.target = t; if (t) t.classList.add("drop-hover"); }
+      this.autoScroll(e);
+    }, { passive:false });
+    const end = (e, cancel) => {
+      const d = this.drag; if (!d || e.pointerId !== d.pid) return;
+      this.drag = null;
+      if (!d.started) { if (!cancel) this.openFiche(d.id); return; }
+      d.ghost.remove(); document.body.classList.remove("is-dragging"); d.src.classList.remove("dragging");
+      if (d.target) d.target.classList.remove("drop-hover");
+      if (cancel || !d.target) return;
+      const [kind, val] = d.target.dataset.drop.split(":");
+      const ok = kind === "backlog" ? this.moveTo(d.id, { kind:"backlog" })
+               : kind === "cat"     ? this.moveTo(d.id, { kind:"cat", cat:val })
+               : this.moveTo(d.id, { kind:"cause", id:+val });
+      if (ok) this.commit();
+    };
+    window.addEventListener("pointerup", e => end(e, false));
+    window.addEventListener("pointercancel", e => end(e, true));
+  }
+  autoScroll(e) {
+    const c = $("#canvas"), r = c.getBoundingClientRect(), m = 40, s = 14;
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    if (e.clientX < r.left + m) c.scrollLeft -= s; else if (e.clientX > r.right - m) c.scrollLeft += s;
+    if (e.clientY < r.top + m) c.scrollTop -= s; else if (e.clientY > r.bottom - m) c.scrollTop += s;
+  }
+
+  /* ----- Actions simples ----- */
+  addCause(text) {
+    const inp = $("#new-cause");
+    const t = (text ?? inp.value).trim(); if (!t) return;
+    this.d.backlog.push(blankItem(this.d.nextId++, t));
+    if (text == null) { inp.value = ""; inp.focus(); }
+    this.commit();
+  }
+  addPoints(id, delta, btn) {
+    const l = this.locate(id); if (!l) return;
+    l.it.points = Math.max(0, Math.min(999, l.it.points + delta));
+    const li = btn.closest("li"); if (li) li.querySelector(".stepper span").textContent = l.it.points;
+    this.renderDiagram(); this.renderRoots(); this.scheduleSave();
+    clearTimeout(this._rk); this._rk = setTimeout(() => this.renderRank(), 1200);  // tri différé
+    this.updateRankBars();
+  }
+  updateRankBars() {
+    const all = [...this.iter()]; const max = Math.max(1, ...all.map(r => r.it.points));
+    $$("#rank li").forEach(li => { const l = this.locate(+li.dataset.id); if (l) li.querySelector(".bar").style.width = (100 * l.it.points / max) + "%"; });
+  }
+  cycleStatus(id) {
+    const l = this.locate(id); if (!l) return;
+    l.it.status = STATUS_ORDER[(STATUS_ORDER.indexOf(l.it.status) + 1) % 3];
+    if (l.it.status === "ecartee" && l.it.probable) { l.it.probable = false; this.toast("Cause écartée : retirée des causes probables."); }
+    this.commit();
+  }
+  toggleProbable(id) {
+    const l = this.locate(id); if (!l) return;
+    if (l.it.status === "ecartee") { this.toast("Cause écartée : changez d’abord son statut pour la retenir."); return; }
+    l.it.probable = !l.it.probable;
+    this.commit();
+    if (l.it.probable) this.toast("Cause probable retenue : complétez les 5 Pourquoi (étape 4).");
+  }
+  setSix(on) {
+    if (!on && this.d.causes.mesure.length) {
+      this.confirm("Retirer la famille Mesure", "Les causes de la famille Mesure retournent dans la réserve.", () => {
+        [...this.d.causes.mesure].forEach(it => this.moveTo(it.id, { kind:"backlog" }));
+        this.d.sixM = false; this.commit(); this.fit();
+      }, () => { $("#six").checked = true; }, "Retirer");
+      return;
+    }
+    this.d.sixM = on; this.commit(); this.fit();
+  }
+  loadExample(k) {
+    const ex = EXAMPLES[k]; if (!ex) return;
+    const go = () => {
+      const keep = { nom:this.d.meta.nom, classe:this.d.meta.classe, date:this.d.meta.date || today() };
+      this.d = normalize(JSON.parse(JSON.stringify(ex.data)));
+      this.d.meta = keep;
+      this.syncInputs(); this.commit(); this.fit();
+      this.toast("Exemple chargé : " + ex.label);
+    };
+    if (hasContent(this.d)) this.confirm("Charger un exemple", "L’exemple remplace le diagramme en cours. Enregistrez d’abord votre travail si nécessaire.", go, null, "Charger l’exemple");
+    else go();
+  }
+  requestNew() {
+    this.confirm("Nouveau diagramme", "Le diagramme en cours sera effacé. Le nom et la classe sont conservés.", () => {
+      const keep = { nom:this.d.meta.nom, classe:this.d.meta.classe, date:today() };
+      this.d = blankData(); this.d.meta = keep;
+      this.syncInputs(); this.commit(); this.fit();
+      this.toast("Nouveau diagramme prêt");
+    }, null, "Effacer et recommencer");
+  }
+
+  /* ----- Fenêtres ----- */
+  openModal(o) { o.classList.add("open"); document.body.classList.add("modal-open"); }
+  closeModal(o) {
+    o.classList.remove("open");
+    document.body.classList.toggle("modal-open", $$(".overlay.open").length > 0);
+    if (o.id === "m-confirm" && this._no) { const f = this._no; this._no = null; f(); }
+    if (o.id === "m-fiche") this.f = null;
+  }
+  confirm(title, msg, onYes, onNo, okLabel = "Confirmer") {
+    $("#c-title").textContent = title; $("#c-msg").textContent = msg; $("#c-yes").textContent = okLabel;
+    this._yes = onYes; this._no = onNo || null;
+    this.openModal($("#m-confirm")); $("#c-yes").focus();
+  }
+  openInput(cat) {
+    this._inCat = cat || null;
+    $("#i-title").textContent = cat ? `Nouvelle cause : ${CAT[cat].label}` : "Nouvelle cause";
+    $("#i-ok").textContent = cat ? "Ajouter au diagramme" : "Ajouter à la réserve";
+    $("#i-val").value = ""; this.openModal($("#m-input")); setTimeout(() => $("#i-val").focus(), 50); }
+  confirmInput() {
+    const v = $("#i-val").value.trim(); if (!v) return;
+    this.closeModal($("#m-input"));
+    if (this._inCat) { this.d.causes[this._inCat].push(blankItem(this.d.nextId++, v)); this.commit(); this.toast(`Cause ajoutée : ${CAT[this._inCat].label}`); }
+    else { this.addCause(v); this.toast("Cause ajoutée à la réserve : glissez-la sur le diagramme."); }
+  }
+  toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+  gotoStep(n, focusSel) {
+    if (this.isMobile()) this.setView("steps");
+    const s = $("#s" + n); s.open = true;
+    s.scrollIntoView({ behavior:"smooth", block:"start" });
+    if (focusSel) setTimeout(() => $(focusSel).focus({ preventScroll:true }), 250);
+  }
+
+  /* ----- Fiche d'une cause (travail sur une copie) ----- */
+  openFiche(id, section) {
+    const loc = this.locate(id); if (!loc) return;
+    this.f = { id, draft:JSON.parse(JSON.stringify(loc.it)), parent:loc.parent ? String(loc.parent.id) : "" };
+    const d = this.f.draft;
+    $("#f-head").textContent = loc.cat ? "Fiche de la cause" : "Classer la cause";
+    $("#f-text").value = d.text;
+    $("#f-cat").innerHTML = '<option value="">Réserve (non classée)</option>' + this.activeCats().map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
+    $("#f-cat").value = loc.cat ? loc.cat.id : "";
+    this.fillParent();
+    this.setFicheStatus(d.status);
+    $("#f-verif").value = d.verif;
+    $("#f-points").textContent = d.points;
+    $("#f-prob").checked = d.probable;
+    $("#f-aquoi").value = d.action.quoi; $("#f-aqui").value = d.action.qui; $("#f-aquand").value = d.action.quand;
+    const box = $("#f-whys"); box.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+      const w = document.createElement("div"); w.className = "why"; w.style.setProperty("--i", i);
+      w.innerHTML = `<div class="q"></div><input class="inp" placeholder="Parce que…">`;
+      const inp = w.querySelector("input"); inp.value = d.whys[i];
+      inp.addEventListener("input", () => { d.whys[i] = inp.value; this.refreshWhys(); });
+      box.appendChild(w);
+    }
+    this.refreshWhys();
+    this.openModal($("#m-fiche"));
+    $("#m-fiche .modal-b").scrollTop = 0;
+    if (section === "5p") setTimeout(() => { $("#f-5p").scrollIntoView({ block:"start" }); const first = $$("#f-whys input").find(i => !i.value) || $("#f-whys input"); first.focus(); }, 60);
+    else if (!loc.cat && !this.isMobile()) setTimeout(() => $("#f-cat").focus(), 60);
+  }
+  fillParent() {
+    const cat = $("#f-cat").value, sel = $("#f-parent"), d = this.f.draft;
+    if (!cat) { sel.innerHTML = '<option value="">—</option>'; sel.disabled = true; }
+    else {
+      const opts = this.d.causes[cat].filter(x => x.id !== d.id);
+      sel.innerHTML = '<option value="">Cause principale</option>' + opts.map(x => `<option value="${x.id}">Sous-cause de : ${esc(trunc(x.text, 38))}</option>`).join("");
+      sel.disabled = d.children.length > 0 || !opts.length;
+      sel.value = opts.some(o => String(o.id) === this.f.parent) ? this.f.parent : "";
+    }
+    $("#f-analyse").style.display = cat ? "" : "none";
+    $("#f-hint-backlog").style.display = cat ? "none" : "";
+  }
+  setFicheStatus(v) {
+    this.f.draft.status = v;
+    $$("#f-status button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+    const p = $("#f-prob");
+    p.disabled = v === "ecartee";
+    if (v === "ecartee") p.checked = false;
+  }
+  refreshWhys() {
+    if (!this.f) return;
+    const d = this.f.draft; let prev = $("#f-text").value.trim() || "…";
+    $$("#f-whys .why").forEach((w, i) => {
+      const on = i === 0 || d.whys[i - 1].trim() !== "";
+      const ok = on && $$("#f-whys .why").slice(0, i).every((_, j) => d.whys[j].trim());
+      w.classList.toggle("off", !ok); w.querySelector("input").disabled = !ok;
+      w.querySelector(".q").innerHTML = `<b>P${i + 1}</b>Pourquoi « ${esc(trunc(prev, 110))} » ?`;
+      prev = d.whys[i].trim() || "…";
+    });
+    const r = rootOf(d), rb = $("#f-root");
+    rb.classList.toggle("wait", !r);
+    rb.innerHTML = r ? `<b>Cause racine</b>${esc(r)}` : "<b>Cause racine</b>Répondez au moins au premier Pourquoi.";
+  }
+  saveFiche() {
+    const f = this.f; if (!f) return;
+    const text = $("#f-text").value.trim();
+    if (!text) { this.toast("Saisissez l’intitulé de la cause."); $("#f-text").focus(); return; }
+    const loc = this.locate(f.id); if (!loc) return this.closeModal($("#m-fiche"));
+    const it = loc.it, d = f.draft;
+    it.text = text; it.status = d.status; it.verif = $("#f-verif").value.trim(); it.points = d.points;
+    it.probable = $("#f-prob").checked && d.status !== "ecartee";
+    it.whys = d.whys.map(s => s.trim());
+    it.action = { quoi:$("#f-aquoi").value.trim(), qui:$("#f-aqui").value.trim(), quand:$("#f-aquand").value };
+    const cat = $("#f-cat").value, par = $("#f-parent").disabled ? "" : $("#f-parent").value;
+    const curCat = loc.cat ? loc.cat.id : "", curPar = loc.parent ? String(loc.parent.id) : "";
+    if (cat !== curCat || par !== curPar) {
+      if (!cat) this.moveTo(f.id, { kind:"backlog" });
+      else if (par) this.moveTo(f.id, { kind:"cause", id:+par });
+      else this.moveTo(f.id, { kind:"cat", cat });
+    }
+    this.closeModal($("#m-fiche"));
+    this.commit();
+    this.toast(cat && !curCat ? `Cause classée : ${CAT[cat].label}` : "Fiche enregistrée");
+  }
+  deleteFromFiche() {
+    const f = this.f; if (!f) return;
+    const loc = this.locate(f.id); if (!loc) return;
+    const n = loc.it.children.length;
+    this.confirm("Supprimer la cause", `Supprimer « ${loc.it.text} »${n ? ` et ses ${n} sous-cause${n > 1 ? "s" : ""}` : ""} ?`, () => {
+      this.detach(f.id); this.closeModal($("#m-fiche")); this.commit(); this.toast("Cause supprimée");
+    }, null, "Supprimer");
+  }
+
+  /* ----- Rendu des panneaux ----- */
+  renderAll() {
+    this.renderBacklog(); this.renderRank(); this.renderRoots(); this.renderCounts(); this.renderDiagram();
+    $("#brand-sub").textContent = "Analyse des causes · " + (this.d.sixM ? "6M" : "5M");
+  }
+  renderBacklog() {
+    const B = this.d.backlog;
+    $("#backlog").innerHTML = B.length ? B.map(it => `<div class="card" data-drag="${it.id}"><span class="grip" aria-hidden="true">⠿</span><span class="txt">${esc(it.text)}</span><button class="btn sm ghost" data-act="classer" data-id="${it.id}">Classer</button><button class="icon-btn" data-act="delb" data-id="${it.id}" title="Supprimer" aria-label="Supprimer">×</button></div>`).join("")
+      : '<div class="backlog-empty">Réserve vide. Ajoutez les causes trouvées au brainstorming.</div>';
+    $("#strip").innerHTML = '<span class="lbl">Réserve</span>' +
+      (B.length ? B.map(it => `<div class="chipc" data-drag="${it.id}">${esc(it.text)}</div>`).join("") : '<span class="none">vide</span>') +
+      '<button class="btn sm gold" data-act="addstrip">+ Cause</button>';
+  }
+  renderRank() {
+    clearTimeout(this._rk);
+    const rows = [...this.iter()].sort((a, b) => b.it.points - a.it.points || a.cat.idx - b.cat.idx);
+    const max = Math.max(1, ...rows.map(r => r.it.points));
+    $("#rank").innerHTML = rows.length ? rows.map(({ it, cat, parent }) => `
+      <li data-id="${it.id}" style="--c:${cat.color}">
+        <div class="bar" style="width:${100 * it.points / max}%"></div>
+        <div class="main" data-act="open-fiche" data-id="${it.id}">
+          <div class="t ${it.status === "ecartee" ? "off" : ""}">${parent ? "↳ " : ""}${esc(it.text)}</div>
+          <div class="sub">${esc(cat.label)}<span class="chip ${it.status}" data-act="cycle" data-id="${it.id}" title="Changer le statut">${STATUS[it.status]}</span></div>
+        </div>
+        <div class="stepper"><button data-act="pts" data-d="-1" data-id="${it.id}" aria-label="Retirer un point">−</button><span>${it.points}</span><button data-act="pts" data-d="1" data-id="${it.id}" aria-label="Ajouter un point">+</button></div>
+        <button class="star ${it.probable ? "on" : ""}" data-act="star" data-id="${it.id}" title="Retenir comme cause probable" ${it.status === "ecartee" ? "disabled" : ""}>★</button>
+      </li>`).join("") : '<div class="empty">Classez des causes dans le diagramme pour les hiérarchiser.</div>';
+  }
+  renderRoots() {
+    const P = [...this.iter()].filter(r => r.it.probable).sort((a, b) => b.it.points - a.it.points);
+    $("#roots").innerHTML = P.length ? P.map(({ it, cat }) => {
+      const n = whyCount(it), r = rootOf(it), a = it.action;
+      return `<div class="rc"><h4><span class="dot" style="background:${cat.color}"></span><span>${esc(it.text)}</span><small>${pts(it.points)}</small></h4>
+        ${n ? `<ol>${it.whys.slice(0, n).map((w, i) => `<li><span>P${i + 1}</span>${esc(w)}</li>`).join("")}</ol>` : ""}
+        ${r ? `<div class="root"><b>Cause racine</b>${esc(r)}</div>` : '<div class="todo">5 Pourquoi à compléter.</div>'}
+        ${a.quoi ? `<div class="act"><b>Action :</b> ${esc(a.quoi)}${a.qui ? `<br><b>Responsable :</b> ${esc(a.qui)}` : ""}${a.quand ? `<br><b>Échéance :</b> ${fmtDate(a.quand)}` : ""}</div>` : (r ? '<div class="todo">Action corrective à définir.</div>' : "")}
+        <button class="btn sm ghost" data-act="open-fiche" data-id="${it.id}" data-sec="5p">Compléter l’analyse</button></div>`;
+    }).join("") : '<div class="empty">Aucune cause probable retenue. Retenez une cause avec ★ à l’étape 3.</div>';
+  }
+  renderCounts() {
+    const all = [...this.iter()], P = all.filter(r => r.it.probable);
+    $("#c2").textContent = `${this.d.backlog.length} en réserve · ${all.length} classée${all.length > 1 ? "s" : ""}`;
+    $("#c3").textContent = P.length ? `${P.length} retenue${P.length > 1 ? "s" : ""}` : "";
+    $("#c4").textContent = P.length ? `${P.filter(r => rootOf(r.it)).length} / ${P.length} analysée${P.length > 1 ? "s" : ""}` : "";
+  }
+
+  /* ----- Diagramme ----- */
+  measureHead(W) {
+    const tl = wrapText(this.d.effect.title || "Décrivez le problème (étape 1)", W - 36, 16, 700, 4);
+    const ql = [];
+    QQ.forEach(f => { const v = this.d.effect.q[f.k].trim(); if (v) wrapText(`${f.l.replace(" ?", "")} : ${v}`, W - 36, 12, 400, 2).forEach(l => ql.push(l)); });
+    const q = ql.slice(0, 12);
+    return { tl, q, h:Math.max(130, 40 + tl.length * 20 + (q.length ? 14 + q.length * 16 : 0) + 14) };
+  }
+  renderDiagram() {
+    const svg = $("#diagram"); svg.textContent = "";
+    const cats = this.activeCats();
+    const P = { metaH:58, pad:30, labelH:34, labelW:172, ribGap:10, ribPad:22, conn:24, childInd:24, colGap:40, legendH:44, headW:290 };
+    const M = new Map();
+    const meas = (it, sub) => {
+      const fs = sub ? 12 : 13, fw = sub ? 500 : 600, lh = sub ? 15 : 17, maxW = sub ? 170 : 200;
+      const lines = wrapText(it.text, maxW, fs, fw, 3);
+      const w = Math.max(sub ? 64 : 84, Math.max(...lines.map(l => tw(l, fs, fw))) + 24);
+      const m = { lines, w, h:lines.length * lh + 18, fs, fw, lh }; M.set(it.id, m); return m;
+    };
+    const info = cats.map((c, i) => {
+      const items = this.d.causes[c.id]; let need = 120;
+      const blocks = items.map(it => {
+        const m = meas(it, false); let bh = m.h; need = Math.max(need, m.w);
+        it.children.forEach(ch => { const mc = meas(ch, true); bh += 8 + mc.h; need = Math.max(need, mc.w + P.childInd); });
+        return bh;
+      });
+      const sum = blocks.reduce((a, b) => a + b, 0);
+      return { c, top:i % 2 === 0, col:Math.floor(i / 2), items, blocks, sum, stack:sum + Math.max(0, items.length - 1) * 14, need };
+    });
+    const head = this.measureHead(P.headW);
+    const bandOf = top => Math.max(230, head.h / 2 + 34, ...info.filter(o => o.top === top).map(o => o.stack + 2 * P.ribPad + P.labelH + P.ribGap + 8));
+    const bandT = bandOf(true), bandB = bandOf(false);
+    const dx = Math.round(Math.min(150, 0.26 * Math.max(bandT, bandB)));
+    const ncol = Math.ceil(cats.length / 2), cols = [];
+    let x = P.pad;
+    for (let k = 0; k < ncol; k++) {
+      const need = Math.max(...info.filter(o => o.col === k).map(o => o.need));
+      const xBase = Math.max(x + need + P.conn + dx + 14, x + dx + P.labelW / 2);
+      cols.push({ left:x, xBase }); x = xBase + P.colGap;
+    }
+    const headX = x + 6, W = Math.round(headX + P.headW + P.pad);
+    const spineY = P.metaH + bandT, H = Math.round(spineY + bandB + P.legendH);
+    this.W = W; this.H = H;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("font-family", FONT);
+    this.applyZoom();
+
+    // Zones de dépôt (derrière)
+    const zones = el("g", {}, svg);
+    info.forEach(o => {
+      const col = cols[o.col];
+      el("rect", { class:"zone", "data-drop":"cat:" + o.c.id, x:col.left - 12, y:o.top ? P.metaH - 6 : spineY, width:col.xBase - col.left + 24, height:(o.top ? bandT + 6 : bandB) , rx:10 }, zones);
+    });
+
+    // Cartouche
+    const m = this.d.meta;
+    el("text", { x:P.pad, y:32, "font-size":17, "font-weight":700, fill:"#1a1a1a" }, svg, `Diagramme d’Ishikawa · ${this.d.sixM ? "6M" : "5M"}`);
+    el("rect", { x:P.pad, y:42, width:46, height:3, rx:1.5, fill:"#cfa346" }, svg);
+    const metaTxt = [m.nom && `Nom : ${m.nom}`, m.classe && `Classe : ${m.classe}`, m.date && `Date : ${fmtDate(m.date)}`].filter(Boolean).join("     ");
+    if (metaTxt) el("text", { x:W - P.pad, y:32, "font-size":12.5, fill:"#5d6168", "text-anchor":"end" }, svg, metaTxt);
+
+    // Arête centrale
+    el("line", { x1:P.pad - 4, y1:spineY, x2:headX - 16, y2:spineY, stroke:"#1a1a1a", "stroke-width":7, "stroke-linecap":"round" }, svg);
+    el("polygon", { points:`${headX - 22},${spineY - 12} ${headX + 1},${spineY} ${headX - 22},${spineY + 12}`, fill:"#1a1a1a" }, svg);
+
+    // Branches
+    info.forEach(o => {
+      const { c } = o, col = cols[o.col], xb = col.xBase;
+      const ribEnd = o.top ? P.metaH + P.labelH + P.ribGap : spineY + bandB - P.labelH - P.ribGap;
+      const xr = xb - dx;
+      const ribX = y => xb - dx * Math.abs(y - spineY) / Math.abs(ribEnd - spineY);
+      el("line", { x1:xr, y1:ribEnd, x2:xb, y2:spineY, stroke:c.color, "stroke-width":4.5, "stroke-linecap":"round" }, svg);
+      el("circle", { cx:xb, cy:spineY, r:6, fill:c.color, stroke:"#fff", "stroke-width":2 }, svg);
+      // Étiquette de famille
+      const ly = o.top ? P.metaH : ribEnd + P.ribGap;
+      const lg = el("g", { class:"fam", "data-drop":"cat:" + c.id }, svg);
+      lg.addEventListener("click", () => this.openInput(c.id));
+      el("title", {}, lg, `Ajouter une cause : ${c.label}`);
+      el("rect", { x:xr - P.labelW / 2, y:ly, width:P.labelW, height:P.labelH, rx:P.labelH / 2, fill:c.color }, lg);
+      el("path", { d:c.icon, fill:"#fff", transform:`translate(${xr - P.labelW / 2 + 12},${ly + 8}) scale(0.75)` }, lg);
+      el("text", { x:xr + 10, y:ly + 22, "text-anchor":"middle", fill:"#fff", "font-size":13, "font-weight":700, "letter-spacing":0.8 }, lg, c.label.toUpperCase());
+      const n = o.items.length + o.items.reduce((s, it) => s + it.children.length, 0);
+      if (n) {
+        const bx = xr + P.labelW / 2 - 4, by = ly + 2;
+        el("circle", { cx:bx, cy:by, r:10, fill:"#1a1a1a", stroke:"#fff", "stroke-width":2 }, lg);
+        el("text", { x:bx, y:by + 4, "text-anchor":"middle", "font-size":10.5, "font-weight":700, fill:"#cfa346" }, lg, n);
+      }
+      // Causes
+      const regTop = o.top ? ribEnd + P.ribPad : spineY + P.ribPad;
+      const regBot = o.top ? spineY - P.ribPad : ribEnd - P.ribPad;
+      const avail = regBot - regTop, k = o.items.length;
+      const gap = k > 1 ? Math.max(14, (avail - o.sum) / (k + 1)) : 0;
+      let y = regTop + (avail - (o.sum + gap * Math.max(0, k - 1))) / 2;
+      o.items.forEach((it, i) => {
+        const mm = M.get(it.id), cy = y + mm.h / 2, rx = ribX(cy), right = rx - P.conn;
+        el("line", { x1:right, y1:cy, x2:rx, y2:cy, stroke:c.color, "stroke-width":2 }, svg);
+        el("circle", { cx:rx, cy, r:3, fill:c.color }, svg);
+        let yy = y + mm.h + 8;
+        it.children.forEach(ch => {
+          const mc = M.get(ch.id), ccy = yy + mc.h / 2, cr = right - P.childInd;
+          el("path", { d:`M${right - 12},${y + mm.h} V${ccy} H${cr}`, fill:"none", stroke:c.color, "stroke-width":1.5, "stroke-opacity":0.8 }, svg);
+          this.drawCause(svg, ch, cr - mc.w, yy, mc, c.color);
+          yy += mc.h + 8;
+        });
+        this.drawCause(svg, it, right - mm.w, y, mm, c.color);
+        y += o.blocks[i] + gap;
+      });
+    });
+
+    // Tête (effet)
+    const hg = el("g", { class:"head", transform:`translate(${headX},${spineY - head.h / 2})` }, svg);
+    hg.addEventListener("click", () => this.gotoStep(1, "#e-title"));
+    el("rect", { width:P.headW, height:head.h, rx:12, fill:"#1a1a1a", stroke:"#cfa346", "stroke-width":2 }, hg);
+    el("text", { x:18, y:26, "font-size":10.5, "font-weight":800, fill:"#cfa346", "letter-spacing":1.6 }, hg, "PROBLÈME (EFFET)");
+    let hy = 52;
+    head.tl.forEach(l => { el("text", { x:18, y:hy, "font-size":16, "font-weight":700, fill:this.d.effect.title ? "#ffffff" : "#8a8a8a" }, hg, l); hy += 20; });
+    if (head.q.length) {
+      el("line", { x1:18, y1:hy - 6, x2:P.headW - 18, y2:hy - 6, stroke:"#cfa346", "stroke-opacity":0.45 }, hg);
+      hy += 12;
+      head.q.forEach(l => { el("text", { x:18, y:hy, "font-size":12, fill:"#e8dcbc" }, hg, l); hy += 16; });
+    }
+    el("title", {}, hg, "Modifier le problème (étape 1)");
+
+    if (![...this.iter()].length) {
+      el("text", { x:P.pad + tw(`Diagramme d’Ishikawa · ${this.d.sixM ? "6M" : "5M"}`, 17, 700) + 24, y:31, "font-size":12.5, "font-style":"italic", fill:"#8b8f96" }, svg,
+        "Cliquez sur le nom d’une famille pour ajouter une cause, ou glissez une cause de la réserve.");
+    }
+    this.drawLegend(svg, P.pad, H - 18);
+  }
+  drawCause(svg, it, x, y, m, color) {
+    const g = el("g", { class:"cause", "data-drag":it.id, "data-drop":"cause:" + it.id, transform:`translate(${x},${y})` }, svg);
+    let fill = "#ffffff", stroke = color, sw = 1.6, dash = null, tcol = "#22252a";
+    if (it.status === "confirmee") sw = 2.6;
+    if (it.status === "ecartee") { fill = "#f3f3f1"; stroke = "#b4b4b4"; dash = "4 3"; tcol = "#999999"; }
+    if (it.probable) { fill = "#fbf3df"; stroke = "#cfa346"; sw = 3; }
+    el("rect", { class:"box", width:m.w, height:m.h, rx:7, fill, stroke, "stroke-width":sw, "stroke-dasharray":dash }, g);
+    m.lines.forEach((l, i) => el("text", { x:12, y:11 + m.fs + i * m.lh - 1, "font-size":m.fs, "font-weight":m.fw, fill:tcol, "text-decoration":it.status === "ecartee" ? "line-through" : null }, g, l));
+    // Pastilles
+    let bx = m.w - 4;
+    const badge = (bg, fg, ch) => { el("circle", { cx:bx, cy:0, r:9, fill:bg, stroke:"#fff", "stroke-width":1.5 }, g); el("text", { x:bx, y:4, "text-anchor":"middle", "font-size":11, "font-weight":700, fill:fg }, g, ch); bx -= 21; };
+    if (it.probable) badge("#cfa346", "#1a1a1a", "★");
+    if (it.status === "confirmee") badge("#2e7d4f", "#fff", "✓");
+    if (it.status === "ecartee") badge("#9aa0a6", "#fff", "✕");
+    const n = whyCount(it);
+    if (n) { const w = 24; el("rect", { x:bx - w / 2 - 2, y:-8, width:w + 4, height:16, rx:8, fill:"#1a1a1a", stroke:"#fff", "stroke-width":1.5 }, g); el("text", { x:bx, y:4, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:"#cfa346" }, g, "P" + n); }
+    if (it.points) {
+      const t = pts(it.points), w = tw(t, 10, 700) + 12;
+      el("rect", { x:-6, y:-8, width:w, height:16, rx:8, fill:"#1a1a1a", stroke:"#fff", "stroke-width":1.5 }, g);
+      el("text", { x:-6 + w / 2, y:4, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:"#ffffff" }, g, t);
+    }
+    const tip = [it.text, STATUS[it.status], it.verif && "Vérification : " + it.verif, rootOf(it) && "Cause racine : " + rootOf(it)].filter(Boolean).join("\n");
+    el("title", {}, g, tip);
+  }
+  drawLegend(svg, x, y) {
+    const g = el("g", {}, svg), fs = 11.5;
+    const item = (draw, label, off = 20) => { draw(x); el("text", { x:x + off, y:y + 4, "font-size":fs, fill:"#5d6168" }, g, label); x += off + tw(label, fs, 400) + 26; };
+    const circ = (bg, fg, ch) => cx => { el("circle", { cx:cx + 7, cy:y, r:8, fill:bg }, g); el("text", { x:cx + 7, y:y + 4, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:fg }, g, ch); };
+    el("text", { x, y:y + 4, "font-size":fs, "font-weight":700, fill:"#1a1a1a" }, g, "Légende");
+    x += tw("Légende", fs, 700) + 18;
+    item(circ("#cfa346", "#1a1a1a", "★"), "Cause probable retenue");
+    item(circ("#2e7d4f", "#fff", "✓"), "Confirmée");
+    item(circ("#9aa0a6", "#fff", "✕"), "Écartée");
+    item(cx => { el("rect", { x:cx - 3, y:y - 8, width:22, height:16, rx:8, fill:"#1a1a1a" }, g); el("text", { x:cx + 8, y:y + 4, "text-anchor":"middle", "font-size":9.5, "font-weight":700, fill:"#cfa346" }, g, "P3"); }, "Nombre de Pourquoi renseignés", 26);
+    item(cx => { el("rect", { x:cx - 3, y:y - 8, width:22, height:16, rx:8, fill:"#1a1a1a" }, g); el("text", { x:cx + 8, y:y + 4, "text-anchor":"middle", "font-size":9.5, "font-weight":700, fill:"#fff" }, g, "4"); }, "Points du vote", 26);
+  }
+
+  /* ----- Zoom ----- */
+  applyZoom() {
+    const svg = $("#diagram");
+    svg.setAttribute("width", Math.round(this.W * this.zoom));
+    svg.setAttribute("height", Math.round(this.H * this.zoom));
+    $("#z-val").textContent = Math.round(this.zoom * 100) + " %";
+  }
+  setZoom(z) { this.autoFit = false; this.zoom = Math.max(0.25, Math.min(2.5, z)); this.applyZoom(); }
+  fit() {
+    const c = $("#canvas"); if (!c.clientWidth || !this.W) return;
+    const pad = this.isMobile() ? 24 : 48;
+    let z = Math.min((c.clientWidth - pad) / this.W, (c.clientHeight - pad) / this.H);
+    if (this.isMobile()) z = Math.max(z, Math.min(0.55, (c.clientHeight - pad) / this.H)); // lisible sur smartphone
+    this.zoom = Math.max(0.25, Math.min(1.4, z)); this.autoFit = true; this.applyZoom();
+  }
+
+  /* ----- Exports ----- */
+  fileBase() { return `ishikawa-${slug(this.d.effect.title)}-${this.d.meta.date || today()}`; }
+  exportSvgNode() {
+    const s = $("#diagram").cloneNode(true);
+    s.querySelectorAll(".zone").forEach(n => n.remove());
+    s.querySelectorAll(".drop-hover,.dragging").forEach(n => n.classList.remove("drop-hover", "dragging"));
+    s.setAttribute("xmlns", NS); s.setAttribute("width", this.W); s.setAttribute("height", this.H);
+    s.removeAttribute("style"); s.removeAttribute("id");
+    s.insertBefore(el("rect", { width:this.W, height:this.H, fill:"#ffffff" }), s.firstChild);
+    return s;
+  }
+  exportImage() {
+    const src = new XMLSerializer().serializeToString(this.exportSvgNode());
+    const img = new Image();
+    img.onload = () => {
+      const k = 2, cv = document.createElement("canvas");
+      cv.width = this.W * k; cv.height = this.H * k;
+      const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      cv.toBlob(b => { download(b, this.fileBase() + ".jpg"); this.toast("Image JPEG enregistrée"); }, "image/jpeg", 0.92);
+    };
+    img.onerror = () => this.toast("Export de l’image impossible dans ce navigateur.");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+  }
+  exportXlsx() {
+    const d = this.d, H = s => ({ v:s, s:1 }), C = v => ({ v:v ?? "", s:2 }), L = s => ({ v:s, s:4 });
+    const r1 = [
+      [{ v:"Analyse des causes – diagramme d’Ishikawa (" + (d.sixM ? "6M" : "5M") + ")", s:3 }], [],
+      [L("Nom et prénom"), d.meta.nom], [L("Classe"), d.meta.classe], [L("Date"), fmtDate(d.meta.date)],
+      [L("Problème"), d.effect.title],
+      ...QQ.map(f => [L(f.l), d.effect.q[f.k]]), [],
+      ["Famille","Niveau","Cause","Statut","Moyen de vérification","Points","Cause probable","Pourquoi 1","Pourquoi 2","Pourquoi 3","Pourquoi 4","Pourquoi 5","Cause racine","Action corrective","Responsable","Échéance"].map(H)
+    ];
+    const row = (fam, niv, it) => [C(fam), C(niv), C(it.text), C(STATUS[it.status]), C(it.verif), { v:it.points, s:2 }, C(it.probable ? "Oui" : ""),
+      ...it.whys.map(C), it.probable || rootOf(it) ? { v:rootOf(it), s:5 } : C(rootOf(it)), C(it.action.quoi), C(it.action.qui), C(fmtDate(it.action.quand))];
+    for (const { it, cat, parent } of this.iter()) r1.push(row(cat.label, parent ? "Sous-cause" : "Cause", it));
+    d.backlog.forEach(it => r1.push(row("Réserve (non classée)", "", it)));
+    const P = [...this.iter()].filter(r => r.it.probable).sort((a, b) => b.it.points - a.it.points);
+    const r2 = [
+      [{ v:"Plan d’actions – causes probables", s:3 }], [], [L("Problème"), d.effect.title], [],
+      ["N°","Famille","Cause probable","Points","Statut","Moyen de vérification","5 Pourquoi","Cause racine","Action corrective","Responsable","Échéance"].map(H),
+      ...P.map(({ it, cat }, i) => [{ v:i + 1, s:2 }, C(cat.label), C(it.text), { v:it.points, s:2 }, C(STATUS[it.status]), C(it.verif),
+        C(it.whys.slice(0, whyCount(it)).map((w, j) => `${j + 1}. ${w}`).join("\n")), { v:rootOf(it), s:5 }, C(it.action.quoi), C(it.action.qui), C(fmtDate(it.action.quand))])
+    ];
+    const blob = XLSX.build([
+      { name:"Diagramme", rows:r1, widths:[18,12,38,12,30,8,10,28,28,28,28,28,32,38,22,12] },
+      { name:"Plan d’actions", rows:r2, widths:[6,16,36,8,12,30,50,34,40,22,12] }
+    ]);
+    download(blob, this.fileBase() + ".xlsx");
+    this.toast("Classeur Excel enregistré");
+  }
+  saveJson() {
+    download(new Blob([JSON.stringify(this.d, null, 2)], { type:"application/json" }), this.fileBase() + ".json");
+    this.toast("Fichier enregistré : rouvrez-le avec « Ouvrir »");
+  }
+  openJson(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      $("#file").value = "";
+      let nd;
+      try { nd = normalize(JSON.parse(r.result)); } catch (e) { this.toast("Fichier illisible : choisissez un fichier .json enregistré par cette application."); return; }
+      const go = () => { this.d = nd; this.syncInputs(); this.commit(); this.fit(); this.toast("Diagramme ouvert"); };
+      if (hasContent(this.d)) this.confirm("Ouvrir un fichier", "Le fichier ouvert remplace le diagramme en cours.", go, null, "Ouvrir");
+      else go();
+    };
+    r.readAsText(file);
+  }
+  buildPrint() {
+    const d = this.d, m = d.meta;
+    const meta = [m.nom && `Nom : ${esc(m.nom)}`, m.classe && `Classe : ${esc(m.classe)}`, m.date && `Date : ${fmtDate(m.date)}`].filter(Boolean).join(" &nbsp;·&nbsp; ");
+    const headHtml = t => `<div class="p-head"><h1>${t}</h1><div>${meta}</div></div>`;
+    const P = [...this.iter()].filter(r => r.it.probable).sort((a, b) => b.it.points - a.it.points);
+    const q = QQ.map(f => [f.l, d.effect.q[f.k]]);
+    const qRows = [0, 2, 4].map(i => `<tr><td class="k">${q[i][0]}</td><td>${esc(q[i][1])}</td><td class="k">${q[i + 1][0]}</td><td>${esc(q[i + 1][1])}</td></tr>`).join("");
+    const pRows = P.length ? P.map(({ it, cat }) => `<tr>
+        <td><b>${esc(it.text)}</b><br>${esc(cat.label)} · ${pts(it.points)}</td>
+        <td>${STATUS[it.status]}${it.verif ? `<br>${esc(it.verif)}` : ""}</td>
+        <td>${whyCount(it) ? `<ol>${it.whys.slice(0, whyCount(it)).map(w => `<li>${esc(w)}</li>`).join("")}</ol>` : ""}</td>
+        <td class="root">${esc(rootOf(it))}</td>
+        <td>${esc(it.action.quoi)}${it.action.qui ? `<br><i>Responsable :</i> ${esc(it.action.qui)}` : ""}${it.action.quand ? `<br><i>Échéance :</i> ${fmtDate(it.action.quand)}` : ""}</td></tr>`).join("")
+      : '<tr><td colspan="5">Aucune cause probable retenue.</td></tr>';
+    const pa = $("#print-area");
+    pa.innerHTML = `<div class="p-page">${headHtml("Diagramme d’Ishikawa – analyse des causes")}<div class="p-svg"></div></div>
+      <div class="p-page">${headHtml("Problème, causes probables et actions")}
+        <h2>Problème : ${esc(d.effect.title)}</h2><table>${qRows}</table>
+        <h2>Causes probables, causes racines et actions correctives</h2>
+        <table><thead><tr><th style="width:20%">Cause probable</th><th style="width:15%">Vérification</th><th style="width:27%">5 Pourquoi</th><th style="width:16%">Cause racine</th><th>Action corrective</th></tr></thead><tbody>${pRows}</tbody></table></div>`;
+    const s = this.exportSvgNode(); s.removeAttribute("width"); s.removeAttribute("height");
+    pa.querySelector(".p-svg").appendChild(s);
+  }
+  print() { this.buildPrint(); window.print(); }
+}
+
+const app = new App();
 </script>
 </body>
 </html>
